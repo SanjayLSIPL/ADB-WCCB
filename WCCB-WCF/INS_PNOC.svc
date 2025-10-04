@@ -1,0 +1,1 @@
+﻿<%@ ServiceHost Language="C#" Debug="true" Service="INS_PNOC" CodeBehind="~/App_Code/INS_PNOC.cs" %>

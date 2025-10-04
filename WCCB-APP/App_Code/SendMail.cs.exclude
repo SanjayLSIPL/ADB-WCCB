@@ -1,0 +1,136 @@
+using System;
+using System.Data;
+using System.Configuration;
+using System.Web;
+using System.Web.Security;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Web.UI.WebControls.WebParts;
+using System.Web.UI.HtmlControls;
+using System.Net.NetworkInformation;
+using System.Web.Mail;
+using System.Net;
+using System.Net.Mail;
+using System.IO;
+using System.Collections;
+using System.Text;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Drawing;
+using System.Linq;
+using System.Xml.Linq;
+using System.Threading;
+using System.Globalization;
+using System.Resources;
+using System.Reflection;
+using System.Data.SqlClient;
+using FSSAI_ImportLogin;
+
+
+
+/// <summary>
+/// Summary description for SendMail
+/// </summary>
+public class SendMail
+{
+	public SendMail()
+	{
+		//
+		// TODO: Add constructor logic here
+		//
+	}
+
+
+    public void Mail(string ToEmailID, string subject, string message)
+    {
+        try
+        {
+            string pGmailEmail = ConfigurationManager.AppSettings["SupportEmailID"].ToString();
+            string pGmailPassword = ConfigurationManager.AppSettings["MailServerPassword"].ToString();
+            System.Net.Mail.MailMessage myMail = new System.Net.Mail.MailMessage();
+            MailAddress fromGmailEmail = new MailAddress(pGmailEmail);
+            myMail.From = fromGmailEmail;
+            myMail.To.Add(ToEmailID);
+            myMail.Subject = subject;
+            myMail.IsBodyHtml = true;
+            myMail.Body = message;
+            myMail.Priority = System.Net.Mail.MailPriority.High;
+            SmtpClient mSmtpClient = new SmtpClient();
+            string host = ConfigurationManager.AppSettings["SMTPServerIP"].ToString();
+            IPHostEntry he = Dns.GetHostEntry(host);
+            IPAddress[] ip_addrs = he.AddressList;
+            if (ip_addrs.Length > 0)
+            {
+                mSmtpClient.Host = ip_addrs[0].ToString();
+            }
+            else
+            {
+                mSmtpClient.Host = host;
+            }
+            mSmtpClient.Port = 25;
+            mSmtpClient.DeliveryMethod = SmtpDeliveryMethod.Network;
+            mSmtpClient.Credentials = new NetworkCredential(pGmailEmail, pGmailPassword);
+            mSmtpClient.Send(myMail);
+            EmailLog(ToEmailID, subject, message, "Y", "Success");
+          
+        }
+        catch (Exception ex)
+        {
+            EmailLog(ToEmailID, subject, message, "N", "Following Error(s) Occurred : " + ex.Message.ToString());
+           
+        }
+    }
+
+    public void SendSMS(string Mobileno, string textmessage)
+    {
+        string msg = textmessage.ToString(); 
+        string smsto = Mobileno.ToString();
+        string url = "http://smsgw.nic.in/sendsms_nic/sendmsg.php?uname=fssai.auth&pass=FSSai@*!982&send=FSSAI&dest=" + smsto + "&msg=" + msg;
+        HttpWebRequest httpreq = (HttpWebRequest)WebRequest.Create(url);
+        try
+        {
+            HttpWebResponse httpres = (HttpWebResponse)httpreq.GetResponse();
+            StreamReader sr = new StreamReader(httpres.GetResponseStream());
+            string results = sr.ReadToEnd();
+            sr.Close();
+            SMSLog(smsto, msg, "Y", "Success");
+        }
+        catch (Exception ex)
+        {
+            SMSLog(smsto, msg, "N", "Following Error(s) Occurred : " + ex.Message.ToString());
+        }
+    }
+
+    void EmailLog(string Email, string Subject, string Message, string status, string Error)
+    {
+        try
+        {
+            FSSAI_ImportLoginClient client = new FSSAI_ImportLoginClient();
+            client.Open();
+            int Result = client.EmailLog(Email, Subject, Message, status, Error);
+            client.Close();
+        }
+        catch (Exception)
+        {
+            
+           
+        }
+        
+    }
+    void SMSLog(string Mobile, string Message, string Status, string Error)
+    {
+        try
+        {
+            FSSAI_ImportLoginClient client = new FSSAI_ImportLoginClient();
+            client.Open();
+            int Result = client.SMSLog(Mobile, Message, Status, Error);
+            client.Close();
+        }
+        catch (Exception)
+        {
+            
+           
+        }
+    
+    }
+}

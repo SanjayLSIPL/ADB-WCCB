@@ -1,0 +1,28 @@
+@CHARSET "UTF-8";
+
+
+
+
+
+
+
+
+head .headText {  }
+
+#examples #exampleSimple, #examples code, #examples .exampleMenu, #examples #exampleMulti { float: left; }
+#examples .exampleMenu { width: 610px; }
+
+#examples .exampleMenu a { display: block; font-size: 14px; width: 610px; }
+#examples code { display: none; width: 610px; background: none; float: left; }
+#examples h2 { padding-bottom: 10px; }
+
+
+/*--- shared */
+
+
+
+
+
+
+
+

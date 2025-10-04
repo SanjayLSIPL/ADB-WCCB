@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="fcb7393c-a3ea-47bf-8b06-f9c46f8e0251" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost:60626/FICS-WCF/Email.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="Email2.wsdl" MetadataType="Wsdl" ID="d4523b81-cfd3-495f-9680-ba6649719bd4" SourceId="1" SourceUrl="http://localhost:60626/FICS-WCF/Email.svc?wsdl" />
+    <MetadataFile FileName="Email2.disco" MetadataType="Disco" ID="a11f20d9-154b-4c65-aaad-3cd25e09d036" SourceId="1" SourceUrl="http://localhost:60626/FICS-WCF/Email.svc?disco" />
+    <MetadataFile FileName="Email2.xsd" MetadataType="Schema" ID="a63f6227-571e-4dbf-b9f5-be130cdc5886" SourceId="1" SourceUrl="http://localhost:60626/FICS-WCF/Email.svc?xsd=xsd0" />
+    <MetadataFile FileName="Email3.xsd" MetadataType="Schema" ID="2f55dfb7-0841-4a77-9917-9f6d7592d101" SourceId="1" SourceUrl="http://localhost:60626/FICS-WCF/Email.svc?xsd=xsd1" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

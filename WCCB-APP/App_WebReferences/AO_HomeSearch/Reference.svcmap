@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="1cf42768-f839-40f6-af30-f0bc66b02c4a" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost:50612/wcf-fssai/AO_HomeSearch.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="AO_HomeSearch2.disco" MetadataType="Disco" ID="8bf29faf-a43d-4d39-a0f5-b36a57bf1b93" SourceId="1" SourceUrl="http://localhost:50612/wcf-fssai/AO_HomeSearch.svc?disco" />
+    <MetadataFile FileName="AO_HomeSearch4.xsd" MetadataType="Schema" ID="f89c419e-3d25-4589-8721-ece239c869d6" SourceId="1" SourceUrl="http://localhost:50612/wcf-fssai/AO_HomeSearch.svc?xsd=xsd0" />
+    <MetadataFile FileName="AO_HomeSearch5.xsd" MetadataType="Schema" ID="627ee7ab-bb5c-42dd-bd5d-6e42296ab7bd" SourceId="1" SourceUrl="http://localhost:50612/wcf-fssai/AO_HomeSearch.svc?xsd=xsd2" />
+    <MetadataFile FileName="AO_HomeSearch2.wsdl" MetadataType="Wsdl" ID="daca4789-4f2a-42eb-96dd-2be4260e917f" SourceId="1" SourceUrl="http://localhost:50612/wcf-fssai/AO_HomeSearch.svc?wsdl" />
+    <MetadataFile FileName="AO_HomeSearch6.xsd" MetadataType="Schema" ID="3e19e6ff-f3b6-4b13-bd7f-3e8132e3c832" SourceId="1" SourceUrl="http://localhost:50612/wcf-fssai/AO_HomeSearch.svc?xsd=xsd1" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

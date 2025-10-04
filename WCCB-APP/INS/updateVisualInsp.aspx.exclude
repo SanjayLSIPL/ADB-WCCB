@@ -1,0 +1,139 @@
+﻿<%@ Page Language="C#" MasterPageFile="~/MasterPage.master" AutoEventWireup="true"
+    CodeFile="updateVisualInsp.aspx.cs" Inherits="InspectionOfficer_updateVisualInsp" %>
+
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="cc2" %>
+<%@ Register Assembly="obout_Grid_NET" Namespace="Obout.Grid" TagPrefix="cc1" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolderMain" runat="Server">
+    <table align="center" width="100%" style="border: 0px solid #808080">
+        <asp:ScriptManager ID="ScriptManager1" runat="server">
+        </asp:ScriptManager>
+        <tr>
+            <td class="tagheader" height="25px">
+                List of Application(s) - For Visual Inspection
+            </td>
+        </tr>
+        <%--  <tr>
+            <td align="center">
+                <center>
+                    Search By
+                    <asp:DropDownList runat="server" ID="drpdwn_SearchBy" Font-Bold="True" Font-Names="tahoma"
+                        Font-Size="Smaller" ForeColor="#000099">
+                        <asp:ListItem Selected="True" Value="0">-Select-</asp:ListItem>
+                        <asp:ListItem Value="1">Application ID</asp:ListItem>
+                        <asp:ListItem Value="4">Custom House Agency</asp:ListItem>
+                        <asp:ListItem Value="5">Products</asp:ListItem>
+                    </asp:DropDownList>
+                    <asp:TextBox runat="server" ID="txt_Query"></asp:TextBox>
+                    <asp:Button runat="server" ID="btn_Search" Text="Find" Height="22px" Width="55px" CssClass="button" />
+                </center>
+                <div runat="server" id="div_NotUsed" visible="false">
+                    Find Application with ID :
+                    <asp:TextBox runat="server" ID="txt_ApplicationID" ValidationGroup="gp1"></asp:TextBox>
+                    <asp:Button runat="server" ID="btn_Find" ValidationGroup="gp1" Text="Find" Height="21px"  CssClass="button"
+                        Width="64px" OnClick="btn_Find_Click" /></div>
+            </td>
+        </tr>--%>
+        <tr>
+            <td align="center">
+                <%-- <asp:GridView ID="gvSampleUpdate" CssClass="mGrid" runat="server" AutoGenerateColumns="False"
+                    OnRowDataBound="gvSampleUpdate_RowDataBound" EmptyDataText="No Application(s) Found...">
+                    <RowStyle CssClass="row1" />
+                    <AlternatingRowStyle CssClass="alt1" />
+                    <Columns>
+                        <asp:TemplateField>
+                            <HeaderTemplate>
+                                Application ID</HeaderTemplate>
+                            <ItemTemplate>
+                                <asp:Label ID="lblAppID" runat="server" Text='<%#Bind("C_ID")%>'></asp:Label>
+                                <asp:HiddenField ID="hdnHS" runat="server" Value='<%#Eval("HSCode") %>'></asp:HiddenField>
+                                <asp:HiddenField ID="hdnItem" runat="server" Value='<%#Eval("ItemCode") %>'></asp:HiddenField>
+                            </ItemTemplate>
+                            <HeaderStyle Width="150px" />
+                            <ItemStyle Width="150px" />
+                        </asp:TemplateField>
+                        <asp:TemplateField>
+                            <HeaderTemplate>
+                                Custom House Agent (CHA)</HeaderTemplate>
+                            <ItemTemplate>
+                                <asp:Label ID="lblCHA" runat="server" Text='<%#Bind("CHACOMP")%>'></asp:Label></ItemTemplate>
+                            <HeaderStyle Width="250px" />
+                            <ItemStyle Width="250px" />
+                        </asp:TemplateField>
+                        <asp:TemplateField>
+                            <HeaderTemplate>
+                                Sampling Details</HeaderTemplate>
+                            <ItemTemplate>
+                                <asp:GridView ID="gvSampleDetails" CssClass="mGrid" runat="server" AutoGenerateColumns="false">
+                                    <RowStyle CssClass="row1" />
+                                    <AlternatingRowStyle CssClass="alt1" />
+                                    <Columns>
+                                        <asp:BoundField HeaderStyle-Width="22%" ItemStyle-Width="22%" HeaderText="Sample ID"
+                                            DataField="SAMID" />
+                                        <asp:BoundField HeaderStyle-Width="78%" ItemStyle-Width="78%" HeaderText="Item Desc [HS Code]"
+                                            DataField="PRDCTS" />
+                                    </Columns>
+                                </asp:GridView>
+                            </ItemTemplate>
+                            <HeaderStyle Width="700px" />
+                            <ItemStyle Width="700px" />
+                        </asp:TemplateField>
+                        <asp:TemplateField>
+                            <HeaderTemplate>
+                                Action</HeaderTemplate>
+                            <ItemTemplate>
+                                <asp:Label ID="lbl" runat="server" Visible="false" Text="Some product(s) are pending."></asp:Label>
+                                <asp:LinkButton ID="lnk_View" runat="server" Text="View" OnClick="lnk_View_Click"></asp:LinkButton><br />
+                                <asp:LinkButton ID="lnkProcess" runat="server" Text="Process" OnClick="lnkProcess_Click"></asp:LinkButton></ItemTemplate>
+                        </asp:TemplateField>
+                    </Columns>
+                </asp:GridView>--%>
+                <cc1:Grid AllowAddingRecords="false" AllowRecordSelection="false" ID="gvSampleUpdate" CallbackMode="false" Width="100%" runat="server" AllowPaging="true"
+                    AutoGenerateColumns="false" AllowColumnResizing="true" AllowFiltering="true" 
+                    AllowGrouping="true" FolderStyle="~/css/styles/premiere_blue" OnRowDataBound="gvSampleUpdate_RowDataBound">
+                    <Columns>
+                        <cc1:Column ID="col_C_ID" runat="server" Width="15%" Align="center" HeaderAlign="center"
+                            Wrap="true" DataField="C_ID" HeaderText="Application ID" />
+                        <cc1:Column ID="col_CHACOMP" runat="server" Align="center" HeaderAlign="center" Wrap="true"
+                            DataField="CHACOMP" HeaderText="Custom House Agent (CHA)/Importer" Width="15%" />
+                        <cc1:Column ID="col_Action" runat="server" Align="center" Width="60%" HeaderAlign="center"
+                            Wrap="true" HeaderText="Details">
+                            <TemplateSettings TemplateId="ViewButton" />
+                        </cc1:Column>
+                        <cc1:Column ID="Column1" runat="server" Align="center" Width="10%" HeaderAlign="center"
+                            Wrap="true" HeaderText="Action">
+                            <TemplateSettings TemplateId="Action" />
+                        </cc1:Column>
+                    </Columns>
+                    <Templates>
+                        <cc1:GridTemplate runat="server" ID="ViewButton">
+                            <Template>
+                                <asp:Label ID="lblcid" runat="server" Visible="false" Text='<%#Container.DataItem["C_ID"] %>'></asp:Label>
+                                <cc1:Grid   AllowRecordSelection="false" ID="gvSampleUpdateDetails" runat="server" AllowPaging="false" AutoGenerateColumns="false"
+                                    AllowGrouping="false" ShowFooter="false" AllowColumnResizing="false" AllowFiltering="false" Width="100%"
+                                    AllowSorting="false" FolderStyle="~/css/styles/premiere_blue">
+                                    <Columns>
+                                        <cc1:Column ID="col_SAMID" runat="server" Width="40%" Align="center" HeaderAlign="center"
+                                            Wrap="true" DataField="SAMID" HeaderText="Sample ID" />
+                                        <cc1:Column ID="col_BOE" runat="server" Align="center" HeaderAlign="center" Wrap="true"
+                                            DataField="PRDCTS" HeaderText="Item Desc [HS Code]" Width="60%" />
+                                    </Columns>
+                                </cc1:Grid>
+                            </Template>
+                        </cc1:GridTemplate>
+                        <cc1:GridTemplate runat="server" ID="Action">
+                            <Template>
+                               <asp:HiddenField ID="hdnHS" runat="server" Value='<%#Container.DataItem["HSCode"]%>'></asp:HiddenField>
+                                <asp:HiddenField ID="hdnItem" runat="server" Value='<%#Container.DataItem["ItemCode"]%>'></asp:HiddenField>
+                                <asp:HiddenField ID="hdnAppID" runat="server" Value='<%#Container.DataItem["C_ID"]%>'></asp:HiddenField>
+                                <asp:HiddenField ID="hdnSender" runat="server" Value='<%#Container.DataItem["UC"]%>'></asp:HiddenField>
+                                <asp:Label ID="lbl" runat="server" Visible="false" Text="Some product(s) are pending."></asp:Label>
+                                <asp:LinkButton ID="lnk_View" runat="server" Text="View" OnClick="lnk_View_Click"></asp:LinkButton><br />
+                                <asp:LinkButton ID="lnkProcess" runat="server" Text="Process" OnClick="lnkProcess_Click"></asp:LinkButton></ItemTemplate>
+                            </Template>
+                        </cc1:GridTemplate>
+                    </Templates>
+                </cc1:Grid>
+            </td>
+        </tr>
+    </table>
+</asp:Content>

@@ -1,0 +1,119 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="HQMaster.master.cs" Inherits="HQMaster" %>
+
+<%@ Register TagName="Menu" Src="~/UserControl/HorizontalMenu.ascx" TagPrefix="uc3" %>
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+    <title>FOOD IMPORT CLEARANCE SYSTEM</title>
+    <link type="text/css" href="slider/css/style.css" rel="stylesheet"></link>
+    <link href="CSS/default.css" rel="stylesheet" type="text/css" />
+    <link href="CSS/ieonly.css" rel="stylesheet" type="text/css" />
+    <link href="CSS/menu.css" rel="stylesheet" type="text/css" />
+    <link href="CSS/Site.css" rel="stylesheet" type="text/css" />
+    <link href="CSS/Menustyle.css" rel="stylesheet" type="text/css" />
+    <style type="text/css">
+        .page {
+            width: 98% !important;
+            background-color: #fff;
+            margin: 0px auto 0px auto;
+            border: 1px solid #DEDEDE; /*#496077;*/
+            min-height: 840px;
+            max-height: 100%;
+        }
+    </style>
+
+
+    <script type="text/javascript" language="javascript">
+        function disableBackButton() {
+            window.history.forward();
+        }
+        setTimeout("disableBackButton()", 0);
+    </script>
+
+</head>
+<body id="MPage" runat="server">
+    <form id="form1" runat="server">
+        <div class="page">
+            <div class="header" style="border-bottom: 2px solid #EEEEEE;">
+                <div>
+
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background-image: url(../Images/hdbg.gif); background-repeat: repeat-x; border-bottom: 1px solid #CCCCCC;">
+                        <tr>
+                            <td width="9%">
+                                <img src="../Images/left.gif" width="118" height="97" /></td>
+                            <td width="84%">
+                                <div align="center">
+                                    <img src="../Images/center.gif" width="565" height="97" /></div>
+                            </td>
+                            <td width="7%">
+                                <img src="../Images/right.gif" width="124" height="97" /></td>
+                        </tr>
+                    </table>
+
+                </div>
+            </div>
+            <div>
+                <table cellpadding="0" cellspacing="0" width="100%">
+                    <tr>
+                        <td align="left" style="width: 50%; font-family: tahoma; font-size: x-small; font-weight: bold;">Logged In As :
+                        <asp:Label runat="server" ID="lbl_LoggedIn"></asp:Label>
+                        </td>
+                        <td align="right" style="width: 50%;">
+                           <%-- <asp:HyperLink ID="HyperlnkHlpDsk" Target="_blank" runat="server" ForeColor="Red" Text="HelpDesk" Font-Names="tahoma"
+                                Font-Size="Small" Font-Bold="True"></asp:HyperLink>
+                            <asp:Label ID="lblCountPending" runat="server" ForeColor="Green"></asp:Label>
+                            <asp:HyperLink ID="hypForum" Font-Names="tahoma" Font-Size="Small" Font-Bold="True" ForeColor="Red" runat="server" Text=" || Forum" NavigateUrl="~/AO/FSSAIForum.aspx"></asp:HyperLink>--%>
+                            <asp:LinkButton ID="LnkLogout" runat="server" Font-Names="tahoma" Font-Size="Small" Font-Bold="True" ForeColor="Red" Text="Logout" OnClick="LnkLogout_Click"></asp:LinkButton> &nbsp;
+
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">
+                            <uc3:Menu runat="server" ID="menu" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="center" colspan="2" style="background-color: #E8E8E8; width: 99;">
+                            <asp:Label runat="server" ID="lbl_PageHeader" ForeColor="Black" Style="font-family: 'Trebuchet MS'; font-size: small; font-weight: bold"></asp:Label>
+                        </td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+            <asp:ContentPlaceHolder ID="ContentMainINSIDE" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+        <div style="clear: both">
+        </div>
+        <div align="center" style="width: 100%;">
+            <div style="background-image: url(../slider/images/foot.png); height: 40px; width: 98%;">
+                <table width="980" border="0" cellspacing="0" cellpadding="0">
+                    <tr>
+                        <td width="361" style="text-align: left; padding-top: 7px;">
+                            <div class="footleft">
+                                &copy; FICS 2013, All right reserved
+                            </div>
+                        </td>
+                        <td class="style5" style="padding-top: 7px;">
+                            <div align="center" class="for style3">
+                                <strong>Best viewed with IE 8 or above<br />
+                                    with 1024x768 (or higher) resolution</strong>
+                            </div>
+                        </td>
+                        <td width="279" style="padding-top: 7px; font-family: Arial; color: #536675; font-weight: bold; text-decoration: none;">
+                            <div class="powered">
+                                <span class="style2">Powered by :</span> <a href="#" style="font-family: Arial; color: #536675; font-weight: bold; text-decoration: none; font-size: 11px;">FSSAI , New Delhi</a>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </form>
+
+</body>
+</html>
+

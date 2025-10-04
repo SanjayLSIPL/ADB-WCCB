@@ -1,0 +1,152 @@
+﻿body
+{
+}
+
+a
+{
+	color: #FFFFFF;
+}
+#nav
+{
+	font-family:Tahoma;
+	padding-bottom: 0;
+	padding-top: 0;
+	margin: 0;
+	padding: 1px 1px 0;
+	background: #3B5998 url(Images/gradient.jpg); /*line-height: 100%; 	border-radius: 2em; 	-webkit-border-radius: 2em; 	-moz-border-radius: 2em; 	-webkit-box-shadow: 0 1px 3px rgba(0,0,0, .4); 	-moz-box-shadow: 0 1px 3px rgba(0,0,0, .4);*/
+}
+#nav li
+{
+	font-family:Tahoma;
+	margin: 0 7px;
+	padding: 0 0 2px;
+	float: left;
+	position: relative;
+	list-style: none;
+}
+
+
+/* main level link */
+#nav a
+{
+	font-family:Tahoma;
+	font-size: 10px;
+	font-weight: bold;
+	color: #e7e5e5;
+	text-decoration: none;
+	display: block;
+	padding: 6px 7px;
+	margin: 0;
+}
+#nav a:hover
+{
+
+	font-family:Tahoma;
+	background: #FFFFFF;
+	color: #fff;
+}
+
+/* main level link hover */
+#nav .current a, #nav li:hover > a
+{
+
+	background: #4B67A1;
+	color: #FFFFFF; /*border-top: solid 1px #f8f8f8;*/ /*-webkit-box-shadow: 0 1px 1px rgba(0,0,0, .2); 	-moz-box-shadow: 0 1px 1px rgba(0,0,0, .2); 	box-shadow: 0 1px 1px rgba(0,0,0, .2); 	text-shadow: 0 1px 0 rgba(255,255,255, 1);*/
+}
+
+/* sub levels link hover */
+#nav ul li:hover a, #nav li:hover li a
+{
+	font-size:x-small;
+	font-weight:bold;
+	background: #FFFFFF;
+	border: none;
+	color: #000000;
+	-webkit-box-shadow: none;
+	-moz-box-shadow: none;
+}
+#nav ul a:hover
+{
+	font-size:8px;
+	font-weight: bold;
+	background: #4B67A1 url(Images/gradient.jpg) repeat-x 0 -100px !important;
+	color: #fff !important;
+}
+
+/* dropdown */
+#nav li:hover > ul
+{
+	display: block;
+}
+
+/* level 2 list */
+#nav ul
+{
+	display: none;
+	margin: 0;
+	padding: 0;
+	width: 185px;
+	position: absolute;
+	top: 20px;
+	left: 0;
+	background: #ddd url(Images/gradient.jpg) repeat-x 0 0;
+	border: solid 1px #b4b4b4;
+}
+#nav ul li
+{
+	float: none;
+	margin: 0;
+	padding: 0;
+}
+
+#nav ul a
+{
+	font-weight: normal;
+}
+
+/* level 3+ list */
+#nav ul ul
+{
+	left: 181px;
+	top: -3px;
+}
+
+/* rounded corners of first and last link */
+#nav ul li:first-child > a
+{
+	-webkit-border-top-left-radius: 9px;
+	-moz-border-radius-topleft: 9px;
+	-webkit-border-top-right-radius: 9px;
+	-moz-border-radius-topright: 9px;
+}
+#nav ul li:last-child > a
+{
+	-webkit-border-bottom-left-radius: 9px;
+	-moz-border-radius-bottomleft: 9px;
+	-webkit-border-bottom-right-radius: 9px;
+	-moz-border-radius-bottomright: 9px;
+}
+
+/* clearfix */
+#nav:after
+{
+	content: ".";
+	display: block;
+	clear: both;
+	visibility: hidden;
+	line-height: 0;
+	height: 0;
+}
+#nav
+{
+	display: inline-block;
+}
+html[xmlns] #nav
+{
+	display: block;
+}
+
+* html #nav
+{
+	height: 1%;
+}

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="CompositeDataTypes1">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AnyRectDisc" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="AppliedBy" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="AppliedFDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="AppliedTDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="AppointmentFromDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="AppointmentToDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="BillofEntry" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CFSRemarkNOTVisited" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CFSVisitedN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CfsLocation" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="City" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ConsignmentID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ContainerNo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ContainerNoRemarks" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Country" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Createdby" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Damage" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Damages" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DetNonRec_txt" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DiscDetails" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DiscStatus" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="EncptPassword" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="HSCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ImporterName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="InspDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="InspOfficerID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="InspOfficerName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="InspectedBy" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ItemCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LabCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LabID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Labeling" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Mobile" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NSample" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NoOfSMPL" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NotGroundContainer" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OthersNOT_INS" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PackagingConditions" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PackagingType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PackingCondition" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PackingType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Password" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Phone" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PhysicalItemFound" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PhysicalItems" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PortId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="QType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RSample" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ReasonsSmplNotCol" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RectifyRemark" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RejRecomm_drp" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RemDisc" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RemSampleNotDone_txt" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Remark" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RemarkPackCond" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RemarkPhysicalItems" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RemarkSpclCond" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Remarks" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RemarksDam" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RemarksDamages" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RemarksLabel" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RemarksLabeling" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RemarksPhys" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RemarksSpecialConditions" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ReqNewAppDT" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SamDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SamTime" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SampleCollectionDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SampleID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SampleNotCollected_drp" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SpecialCondition" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SpecialConditions" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Time" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="UserType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="VerFrmDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="VerToDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="VerifyRemark" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CompositeDataTypes1" nillable="true" type="tns:CompositeDataTypes1" />
+</xs:schema>

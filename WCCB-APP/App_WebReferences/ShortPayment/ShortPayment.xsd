@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="CompositeDataTypes_SP">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AdjustedAmount" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CHA_LicenceNo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Location" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MerchantTxnId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NetAmount" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PGNo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Payment" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TxnNo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TxnRefID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TxnResponseCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TxnStatus" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="xmlData" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CompositeDataTypes_SP" nillable="true" type="tns:CompositeDataTypes_SP" />
+</xs:schema>

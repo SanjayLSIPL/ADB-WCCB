@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="d390fe8f-bd52-4a06-8c54-39b0b37647ff" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost:50503/ShortPayment.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="ShortPayment.xsd" MetadataType="Schema" ID="5458e2e8-1b37-4529-a740-305ca792cddd" SourceId="1" SourceUrl="http://localhost:50503/ShortPayment.svc?xsd=xsd3" />
+    <MetadataFile FileName="ShortPayment1.xsd" MetadataType="Schema" ID="b96fc4ea-e521-4802-9356-05bc1bd0724d" SourceId="1" SourceUrl="http://localhost:50503/ShortPayment.svc?xsd=xsd1" />
+    <MetadataFile FileName="ShortPayment2.xsd" MetadataType="Schema" ID="5518d605-a66d-4ee2-9693-e7a8a5fcc458" SourceId="1" SourceUrl="http://localhost:50503/ShortPayment.svc?xsd=xsd2" />
+    <MetadataFile FileName="ShortPayment.disco" MetadataType="Disco" ID="cc97df06-574c-46e9-919e-26da8a1d1b77" SourceId="1" SourceUrl="http://localhost:50503/ShortPayment.svc?disco" />
+    <MetadataFile FileName="ShortPayment3.xsd" MetadataType="Schema" ID="6702f516-e184-4e92-950c-8ea91b4b6fef" SourceId="1" SourceUrl="http://localhost:50503/ShortPayment.svc?xsd=xsd0" />
+    <MetadataFile FileName="ShortPayment.wsdl" MetadataType="Wsdl" ID="875a8218-08b5-4abc-916f-74941a08ccc0" SourceId="1" SourceUrl="http://localhost:50503/ShortPayment.svc?wsdl" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

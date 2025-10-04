@@ -1,0 +1,273 @@
+<%@ Page Language="C#" MasterPageFile="~/SiteInner.master" AutoEventWireup="true"
+    CodeFile="ChaHome.aspx.cs" Inherits="CHA_ChaHome" Title="FOOD IMPORT CLEARANCE SYSTEM" %>
+
+<asp:Content ID="Content1" ContentPlaceHolderID="ContentMainINSIDE" runat="Server">
+    <table align="left" cellpadding="0" cellspacing="0" width="100%">
+        <tr>
+            <td style="vertical-align: top;">
+                <fieldset style="margin: 0;" runat="server" id="fld" class="login">
+                    <legend>CURRENT STATISTICS</legend>
+                    <table width="100%" cellpadding="0" cellspacing="0" style="margin: 0;">
+                        <tr>
+                            <td align="center" style="width: 30%; border-width: 1px; vertical-align: middle;
+                                border-color: #808080; height: 100px; vertical-align: middle; color: #404040;
+                                border-right-style: solid; border-left-style: solid; border-top-style: solid;">
+                                <table width="99%" cellpadding="0" cellspacing="0">
+                                    <tr>
+                                        <td align="left" style="border-bottom-style: solid; width: 75%; border-top-style: solid;
+                                            border-right-style: solid; border-width: 1px; border-color: #CCCCCC">
+                                            <span style="color: #404040; font-weight: bold; font-size: smaller;">&nbsp;Total New
+                                                NOC Application(s) : </span>
+                                        </td>
+                                        <td align="center" style="border-bottom-style: solid; width: 25%; border-top-style: solid;
+                                            border-width: 1px; border-color: #CCCCCC">
+                                            <asp:LinkButton runat="server" ID="lnk_New" ToolTip="Click To View" Font-Bold="True"
+                                                Font-Names="tahoma" ForeColor="#3B5998" Font-Size="X-Large" Font-Underline="True"
+                                                OnClick="lnk_New_Click"></asp:LinkButton>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td align="left" style="border-bottom-style: solid; width: 75%; border-right-style: solid;
+                                            border-width: 1px; border-color: #CCCCCC">
+                                            <span style="color: #404040; font-weight: bold; font-size: smaller;">&nbsp;Application(s)
+                                                Waiting for Payment : </span>
+                                        </td>
+                                        <td align="center" style="border-bottom-style: solid; width: 25%; border-width: 1px;
+                                            border-color: #CCCCCC">
+                                            <asp:LinkButton runat="server" ID="lnk_Payment" ToolTip="Click To Make Payment" Font-Bold="True"
+                                                Font-Names="tahoma" ForeColor="#3B5998" Font-Size="X-Large" Font-Underline="True"
+                                                OnClick="lnk_Payment_Click"></asp:LinkButton>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td align="left" style="border-bottom-style: solid; width: 75%; border-right-style: solid;
+                                            border-width: 1px; border-color: #CCCCCC">
+                                            <span style="color: #404040; font-weight: bold; font-size: smaller;">&nbsp;Application(s)
+                                                Waiting for Clarification : </span>
+                                        </td>
+                                        <td align="center" style="border-bottom-style: solid; width: 25%; border-width: 1px;
+                                            border-color: #CCCCCC">
+                                            <asp:LinkButton runat="server" ID="lnk_Clarification" ToolTip="Click To Make Clarification"
+                                                Font-Bold="True" Font-Names="tahoma" ForeColor="#3B5998" Font-Underline="True"
+                                                Font-Size="X-Large" OnClick="lnk_Clarification_Click"></asp:LinkButton>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td align="left" style="border-bottom-style: solid; width: 75%; border-right-style: solid;
+                                            border-width: 1px; border-color: #CCCCCC">
+                                            <span style="color: #404040; font-weight: bold; font-size: smaller;">&nbsp;Appointment(s)
+                                                :</span>
+                                        </td>
+                                        <td align="center" style="border-bottom-style: solid; width: 25%; border-width: 1px;
+                                            border-color: #CCCCCC">
+                                            <asp:LinkButton runat="server" ID="lnk_Stat" ForeColor="#3B5998" ToolTip="Click To View"
+                                                Font-Bold="True" Font-Names="tahoma" Font-Size="X-Large" Font-Underline="True"
+                                                OnClick="lnk_Stat_Click"></asp:LinkButton>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                            <td align="center" style="width: 70%; border-width: 1px; vertical-align: middle;
+                                border-color: #808080; height: 100px; vertical-align: middle; color: #404040;
+                                border-right-style: solid; border-top-style: solid;">
+                                <asp:Chart ID="Chart1" Width="550px" Height="200px" runat="server">
+                                    <Titles>
+                                        <asp:Title Font="Tahoma, 8.25pt" Text="Current NOC Application(s) Statistics" Name="Title1">
+                                        </asp:Title>
+                                    </Titles>
+                                    <Series>
+                                        <asp:Series Name="Categories" ChartType="Column" Color="59, 89, 152" MarkerColor="94, 38, 18"
+                                            MarkerStyle="Circle" ChartArea="ChartArea1" BorderWidth="3">
+                                        </asp:Series>
+                                    </Series>
+                                    <ChartAreas>
+                                        <asp:ChartArea Name="ChartArea1">
+                                        </asp:ChartArea>
+                                    </ChartAreas>
+                                </asp:Chart>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" style="border-style: solid none none none; padding-left: 3px; border-width: 1px;
+                                border-color: #808080; vertical-align: top;">
+                            </td>
+                        </tr>
+                    </table>
+                </fieldset>
+            </td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top; margin: 0;">
+                <fieldset style="margin-top: 0;" runat="server" id="Fieldset1" class="login">
+                    <legend style="margin: 0; padding: 0;">ACTIVE NOC APPLICATIONS</legend>
+                    <table width="100%" cellpadding="0" cellspacing="0" style="margin: 0;">
+                        <tr>
+                            <td align="center" style="margin-top: 0; vertical-align: top;">
+                                <asp:GridView CssClass="mGrid1" runat="server" ID="grd_Current" AutoGenerateColumns="False"
+                                    Width="99%" OnRowDataBound="grd_Current_RowDataBound" AllowPaging="true">
+                                    <Columns>
+                                        <asp:TemplateField HeaderText="Sr">
+                                            <ItemTemplate>
+                                                <asp:Label runat="server" ID="lblsr" Text='<%#Container.DataItemIndex+1 %>'></asp:Label>
+                                            </ItemTemplate>
+                                            <HeaderStyle HorizontalAlign="Center" Width="5%" />
+                                            <ItemStyle HorizontalAlign="Center" />
+                                        </asp:TemplateField>
+                                        <asp:BoundField HeaderText="ApplicationID" DataField="CID">
+                                            <HeaderStyle HorizontalAlign="Center" Width="10%" />
+                                            <ItemStyle HorizontalAlign="Center" Width="10%" />
+                                        </asp:BoundField>
+                                        <asp:BoundField HeaderText="Importer" DataField="IMP">
+                                            <HeaderStyle HorizontalAlign="Center" Width="15%" />
+                                            <ItemStyle HorizontalAlign="Center" Width="15%" />
+                                        </asp:BoundField>
+                                        <asp:BoundField HeaderText="Product(s)" DataField="PRD">
+                                            <HeaderStyle HorizontalAlign="Center" Width="15%" />
+                                            <ItemStyle HorizontalAlign="Center" Width="15%" />
+                                        </asp:BoundField>
+                                        <asp:TemplateField HeaderText="Exporting Country">
+                                            <ItemTemplate>
+                                                <asp:Image runat="server" ID="img_Cnt" ToolTip='<%#Bind("CNT") %>' ImageUrl='<%#Bind("FLAG") %>' />
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:BoundField HeaderText="Scrutiny by AO" DataField="STTS">
+                                            <HeaderStyle HorizontalAlign="Center" Width="10%" />
+                                            <ItemStyle HorizontalAlign="Center" Width="10%" />
+                                        </asp:BoundField>
+                                        <asp:BoundField HeaderText="Payment" DataField="PMTST">
+                                            <HeaderStyle HorizontalAlign="Center" Width="8%" />
+                                            <ItemStyle HorizontalAlign="Center" Width="8%" />
+                                        </asp:BoundField>
+                                        <asp:BoundField HeaderText="Appointments Given" DataField="INSPOFF">
+                                            <HeaderStyle HorizontalAlign="Center" Width="20%" />
+                                            <ItemStyle HorizontalAlign="Center" Width="20%" />
+                                        </asp:BoundField>
+                                        <asp:BoundField HeaderText="Lab Submission" DataField="LAB">
+                                            <HeaderStyle HorizontalAlign="Center" Width="10%" />
+                                            <ItemStyle HorizontalAlign="Center" Width="10%" />
+                                        </asp:BoundField>
+                                        <asp:BoundField DataField="RES" HeaderText="Analysis Result">
+                                            <HeaderStyle HorizontalAlign="Center" Width="10%" />
+                                            <ItemStyle HorizontalAlign="Center" Width="10%" />
+                                        </asp:BoundField>
+                                        <asp:TemplateField HeaderText="Action">
+                                            <ItemTemplate>
+                                                <asp:Label runat="server" ID="lbl_Payment" Text="MAKE PAYMENT" Visible="false" Font-Size="X-Small"
+                                                    Font-Names="tahoma" Font-Bold="True"></asp:Label>
+                                                <asp:Label runat="server" ID="lbl_Clarification" Text="GIVE CLARIFICATION" Visible="false"
+                                                    Font-Size="X-Small" Font-Names="tahoma" Font-Bold="True"></asp:Label>
+                                                <asp:Label runat="server" ID="lbl_Action" Text="NO ACTION REQUIRED" Visible="false"
+                                                    Font-Size="X-Small" Font-Names="tahoma" Font-Bold="True"></asp:Label>
+                                            </ItemTemplate>
+                                            <HeaderStyle HorizontalAlign="Center" Width="8%" />
+                                            <ItemStyle HorizontalAlign="Center" Width="8%" />
+                                        </asp:TemplateField>
+                                    </Columns>
+                                    <PagerStyle HorizontalAlign="Right" CssClass="pgr" />
+                                </asp:GridView>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td align="right">
+                                <asp:LinkButton runat="server" Font-Size="X-Small" Font-Names="tahoma" ForeColor="#3B5998"
+                                    Font-Bold="True" ID="LinkButton1" Text="View All" OnClick="LinkButton1_Click"></asp:LinkButton>
+                            </td>
+                        </tr>
+                    </table>
+                </fieldset>
+            </td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top; margin-top: 0;">
+                <fieldset style="margin-top: 0;" runat="server" id="Fieldset2" class="login">
+                    <legend style="margin-top: 0;">RECENT ISSUED NOC(s)</legend>
+                    <table width="100%" cellpadding="0" cellspacing="0" style="height: 100px;">
+                        <tr>
+                            <td align="center" style="margin-top: 0; vertical-align: top;">
+                                <asp:GridView ID="gvApplication" CssClass="mGrid1" AutoGenerateColumns="False" AllowPaging="true"
+                                    PageSize="20" PagerSettings-Mode="Numeric" runat="server" OnRowDataBound="gvApplication_RowDataBound"
+                                    EmptyDataText="No Application(s) Found..." Width="100%" PagerStyle-CssClass="pgr"
+                                    PagerStyle-HorizontalAlign="Right">
+                                    <Columns>
+                                        <asp:TemplateField HeaderText="Sr No">
+                                            <ItemTemplate>
+                                                <asp:Label runat="server" ID="lblsr" Text='<%#Container.DataItemIndex+1 %>'></asp:Label>
+                                            </ItemTemplate>
+                                            <HeaderStyle HorizontalAlign="Center" Width="5%" />
+                                            <ItemStyle HorizontalAlign="Center" />
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Application ID">
+                                            <ItemTemplate>
+                                                <asp:Label runat="server" ID="lblAppDt" Text='<%#Bind("AppWithDt")%>'></asp:Label>
+                                                <asp:HiddenField ID="hdnAppID" runat="server" Value='<%#Bind("C_ID")%>' />
+                                            </ItemTemplate>
+                                            <HeaderStyle HorizontalAlign="Center" Width="10%" />
+                                            <ItemStyle HorizontalAlign="Center" Width="10%" />
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="CHA">
+                                            <ItemTemplate>
+                                                <asp:Label runat="server" ID="lblCHA" Text='<%#Bind("CHA")%>'></asp:Label>
+                                            </ItemTemplate>
+                                            <HeaderStyle HorizontalAlign="Center" Width="10%" />
+                                            <ItemStyle HorizontalAlign="Center" Width="10%" />
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Detals">
+                                            <ItemTemplate>
+                                                <asp:GridView ID="gvProducts" runat="server" AutoGenerateColumns="False" CssClass="mGrid2"
+                                                    AlternatingRowStyle-CssClass="alt" EmptyDataText="No Application(s) Found..."
+                                                    OnRowDataBound="gvProducts_RowDataBound">
+                                                    <Columns>
+                                                        <asp:BoundField HeaderText="Importer" DataField="Importer" ItemStyle-Width="15%" />
+                                                        <asp:BoundField HeaderText="Bill of Entry" DataField="BOE" ItemStyle-Width="10%" />
+                                                        <asp:BoundField HeaderText="Item Desc [HS Code]" DataField="Prd" ItemStyle-Width="15%" />
+                                                        <asp:BoundField HeaderText="Inspection Officer" DataField="InsOff" ItemStyle-Width="15%" />
+                                                        <asp:TemplateField HeaderText="Sampling">
+                                                            <ItemTemplate>
+                                                                <asp:GridView ID="gvSample" runat="server" CssClass="mGrid2" AutoGenerateColumns="false">
+                                                                    <Columns>
+                                                                        <asp:BoundField HeaderText="Sample ID" DataField="SamID" HeaderStyle-Width="50%"
+                                                                            ItemStyle-Width="50%" />
+                                                                        <asp:BoundField HeaderText="Lab Clearance" DataField="Res" HeaderStyle-Width="50%"
+                                                                            ItemStyle-Width="50%" />
+                                                                    </Columns>
+                                                                </asp:GridView>
+                                                            </ItemTemplate>
+                                                            <HeaderStyle HorizontalAlign="Center" Width="35%" />
+                                                            <ItemStyle HorizontalAlign="Center" Width="35%" />
+                                                        </asp:TemplateField>
+                                                        <asp:TemplateField HeaderText="Action">
+                                                            <ItemTemplate>
+                                                                <asp:Label runat="server" ID="lbl_Status" Text="NOC Issued"></asp:Label>
+                                                                <asp:LinkButton Width="100px" ID="lnkNOC" runat="server" Text="View NOC" OnClick="lnkNOC_Click"
+                                                                    Font-Size="X-Small" Font-Names="tahoma" ForeColor="#3B5998" Font-Bold="True"
+                                                                    Visible="false" />
+                                                                <asp:HiddenField ID="hdnBOE" runat="server" Value='<%#Bind("BOE")%>' />
+                                                                <asp:HiddenField ID="hdnHS" runat="server" Value='<%#Bind("HS")%>' />
+                                                                <asp:HiddenField ID="hdnAppID" runat="server" Value='<%#Bind("App_ID")%>' />
+                                                                <asp:HiddenField ID="hdnItem1" runat="server" Value='<%#Bind("IT")%>' />
+                                                            </ItemTemplate>
+                                                            <HeaderStyle HorizontalAlign="Center" Width="7%" />
+                                                            <ItemStyle HorizontalAlign="Center" Width="7%" />
+                                                        </asp:TemplateField>
+                                                    </Columns>
+                                                </asp:GridView>
+                                            </ItemTemplate>
+                                            <HeaderStyle HorizontalAlign="Center" Width="78%" />
+                                            <ItemStyle HorizontalAlign="Center" />
+                                        </asp:TemplateField>
+                                    </Columns>
+                                </asp:GridView>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td align="right">
+                                <asp:LinkButton runat="server" Font-Size="X-Small" Font-Names="tahoma" ForeColor="#3B5998"
+                                    Font-Bold="True" ID="lnk_ViewAllCurrent" Text="View All" OnClick="lnk_ViewAllCurrent_Click"></asp:LinkButton>
+                            </td>
+                        </tr>
+                    </table>
+                </fieldset>
+            </td>
+        </tr>
+    </table>
+</asp:Content>

@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="ShortPayment" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://localhost:50503/ShortPayment.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://localhost:50503/ShortPayment.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://localhost:50503/ShortPayment.svc?xsd=xsd2" />
+      <xsd:import schemaLocation="http://localhost:50503/ShortPayment.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IShortPayment_DoWork_InputMessage">
+    <wsdl:part name="parameters" element="tns:DoWork" />
+  </wsdl:message>
+  <wsdl:message name="IShortPayment_DoWork_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DoWorkResponse" />
+  </wsdl:message>
+  <wsdl:message name="IShortPayment_BindApplicationForPayment_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplicationForPayment" />
+  </wsdl:message>
+  <wsdl:message name="IShortPayment_BindApplicationForPayment_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplicationForPaymentResponse" />
+  </wsdl:message>
+  <wsdl:message name="IShortPayment_BindPGDetailsForShortPayment_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindPGDetailsForShortPayment" />
+  </wsdl:message>
+  <wsdl:message name="IShortPayment_BindPGDetailsForShortPayment_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindPGDetailsForShortPaymentResponse" />
+  </wsdl:message>
+  <wsdl:message name="IShortPayment_Insert_TranLog_SP_InputMessage">
+    <wsdl:part name="parameters" element="tns:Insert_TranLog_SP" />
+  </wsdl:message>
+  <wsdl:message name="IShortPayment_Insert_TranLog_SP_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Insert_TranLog_SPResponse" />
+  </wsdl:message>
+  <wsdl:message name="IShortPayment_InsertPayment_SP_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertPayment_SP" />
+  </wsdl:message>
+  <wsdl:message name="IShortPayment_InsertPayment_SP_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertPayment_SPResponse" />
+  </wsdl:message>
+  <wsdl:message name="IShortPayment_VerifyShortPayment_InputMessage">
+    <wsdl:part name="parameters" element="tns:VerifyShortPayment" />
+  </wsdl:message>
+  <wsdl:message name="IShortPayment_VerifyShortPayment_OutputMessage">
+    <wsdl:part name="parameters" element="tns:VerifyShortPaymentResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IShortPayment">
+    <wsdl:operation name="DoWork">
+      <wsdl:input wsaw:Action="http://tempuri.org/IShortPayment/DoWork" message="tns:IShortPayment_DoWork_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IShortPayment/DoWorkResponse" message="tns:IShortPayment_DoWork_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindApplicationForPayment">
+      <wsdl:input wsaw:Action="http://tempuri.org/IShortPayment/BindApplicationForPayment" message="tns:IShortPayment_BindApplicationForPayment_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IShortPayment/BindApplicationForPaymentResponse" message="tns:IShortPayment_BindApplicationForPayment_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindPGDetailsForShortPayment">
+      <wsdl:input wsaw:Action="http://tempuri.org/IShortPayment/BindPGDetailsForShortPayment" message="tns:IShortPayment_BindPGDetailsForShortPayment_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IShortPayment/BindPGDetailsForShortPaymentResponse" message="tns:IShortPayment_BindPGDetailsForShortPayment_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Insert_TranLog_SP">
+      <wsdl:input wsaw:Action="http://tempuri.org/IShortPayment/Insert_TranLog_SP" message="tns:IShortPayment_Insert_TranLog_SP_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IShortPayment/Insert_TranLog_SPResponse" message="tns:IShortPayment_Insert_TranLog_SP_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertPayment_SP">
+      <wsdl:input wsaw:Action="http://tempuri.org/IShortPayment/InsertPayment_SP" message="tns:IShortPayment_InsertPayment_SP_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IShortPayment/InsertPayment_SPResponse" message="tns:IShortPayment_InsertPayment_SP_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="VerifyShortPayment">
+      <wsdl:input wsaw:Action="http://tempuri.org/IShortPayment/VerifyShortPayment" message="tns:IShortPayment_VerifyShortPayment_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IShortPayment/VerifyShortPaymentResponse" message="tns:IShortPayment_VerifyShortPayment_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_IShortPayment" type="tns:IShortPayment">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="DoWork">
+      <soap:operation soapAction="http://tempuri.org/IShortPayment/DoWork" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindApplicationForPayment">
+      <soap:operation soapAction="http://tempuri.org/IShortPayment/BindApplicationForPayment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindPGDetailsForShortPayment">
+      <soap:operation soapAction="http://tempuri.org/IShortPayment/BindPGDetailsForShortPayment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Insert_TranLog_SP">
+      <soap:operation soapAction="http://tempuri.org/IShortPayment/Insert_TranLog_SP" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertPayment_SP">
+      <soap:operation soapAction="http://tempuri.org/IShortPayment/InsertPayment_SP" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VerifyShortPayment">
+      <soap:operation soapAction="http://tempuri.org/IShortPayment/VerifyShortPayment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="ShortPayment">
+    <wsdl:port name="BasicHttpBinding_IShortPayment" binding="tns:BasicHttpBinding_IShortPayment">
+      <soap:address location="http://localhost:50503/ShortPayment.svc" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

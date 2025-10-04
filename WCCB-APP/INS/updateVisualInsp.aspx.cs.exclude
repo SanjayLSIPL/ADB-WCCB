@@ -1,0 +1,162 @@
+﻿using System;
+using System.Collections;
+using System.Configuration;
+using System.Data;
+using System.Linq;
+using System.Web;
+using System.Web.Security;
+using System.Web.UI;
+using System.Web.UI.HtmlControls;
+using System.Web.UI.WebControls;
+using System.Web.UI.WebControls.WebParts;
+using System.Xml.Linq;
+using InspectionOfficer;
+using FSSAI_ImportLogin;
+
+public partial class InspectionOfficer_updateVisualInsp : System.Web.UI.Page
+{
+    DataSet dsSam, ds;
+    protected void Page_Init(object sender, EventArgs e)
+    {
+        ViewStateUserKey = Session.SessionID;
+    }
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        if (Session["USERTYPE"] == null)
+            Response.Redirect("~/Default.aspx");
+        if (Session["InspOfficerID"] == null)
+        {
+            Response.Redirect("~/AOLogin.aspx");
+        }
+        else
+        {
+            if (!Page.IsPostBack)
+            {
+                BindApplication();
+            }
+			else
+            {
+                BlockCSRF obj = new BlockCSRF();
+                bool ValidFlag = obj.CheckInputPage(Request.QueryString["ReqID"].ToString(), Session["AdminRandomNumber"].ToString());
+
+                if (!ValidFlag)
+                {
+                    Session.Abandon();
+                    Response.Redirect("../csrfattack.htm");
+                }
+            }
+        }
+    }
+
+
+    void BindApplication()
+    {
+        InspectionOfficerClient Client = new InspectionOfficerClient();
+        CommonFunctions CF = new CommonFunctions();
+        FSSAI_ImportLoginClient LGN = new FSSAI_ImportLoginClient();
+
+        try
+        {
+            Client.Open();
+            ds = Client.BindAppforUpdateVisualInsp(Session["InspOfficerID"].ToString(), "");
+            dsSam = Client.BindSampleforUpdateVisualInsp(Session["InspOfficerID"].ToString());
+            Session["dsDetails"] = dsSam.Tables[0];
+            Session["dsDetails1"] = ds.Tables[1];
+            gvSampleUpdate.DataSource = ds;
+            gvSampleUpdate.DataBind();
+            Client.Close();
+
+        }
+        catch (Exception Ex)
+        {
+            string PageName = System.IO.Path.GetFileName(Request.Path);
+            string Method_name = new System.Diagnostics.StackTrace().GetFrame(0).GetMethod().Name;
+            string ssn = Session["USERTYPE"].ToString();
+            LGN.Open();
+            int a = LGN.ErrorLog(PageName, Method_name, Ex.Message, ssn);
+            LGN.Close();
+
+        }
+
+        finally
+        {
+            CF.WCFProxyHandlingContracts(Client);
+            CF.WCFProxyHandlingContracts(LGN);
+        }
+
+    }
+    protected void gvSampleUpdate_RowDataBound(object sender, Obout.Grid.GridRowEventArgs e)
+    {
+        if (e.Row.RowType == Obout.Grid.GridRowType.DataRow)
+        {
+            Obout.Grid.GridDataControlFieldCell cell = (Obout.Grid.GridDataControlFieldCell)e.Row.Cells[2];
+            Obout.Grid.GridDataControlFieldCell cellAct = (Obout.Grid.GridDataControlFieldCell)e.Row.Cells[3];
+            Obout.Grid.Grid gvSampleUpdateDetails = (Obout.Grid.Grid)cell.FindControl("gvSampleUpdateDetails");
+            Label lblAppID = (Label)cell.FindControl("lblcid");
+
+            Label lbl = (Label)cellAct.FindControl("lbl");
+            LinkButton lnkProcess = (LinkButton)cellAct.FindControl("lnkProcess");
+
+            DataRow[] foundrow;
+            DataTable dtDet = (DataTable)Session["dsDetails"];
+            foundrow = dtDet.Select(" C_ID = '" + lblAppID.Text + "'");
+            DataTable dt = new DataTable();
+
+            DataColumn dcSamID = new DataColumn("SAMID");
+            dt.Columns.Add(dcSamID);
+
+            DataColumn dcPRD = new DataColumn("PRDCTS");
+            dt.Columns.Add(dcPRD);
+
+            DataColumn dcBOE = new DataColumn("BOE");
+            dt.Columns.Add(dcBOE);
+
+            for (int i = 0; i < foundrow.Length; i++)
+            {
+                dt.Rows.Add(foundrow[i]["SAMID"].ToString(), foundrow[i]["PRDCTS"].ToString(), foundrow[i]["BOE"].ToString());
+            }
+
+            DataRow[] foundrowPending;
+            DataTable dtDet1 = (DataTable)Session["dsDetails1"];
+            foundrowPending = dtDet1.Select(" ConsignmentID = '" + lblAppID.Text + "'");
+
+            if (foundrowPending.Length > 0)
+            {
+                lbl.Visible = true;
+                lnkProcess.Visible = false;
+            }
+
+            gvSampleUpdateDetails.DataSource = dt;
+            gvSampleUpdateDetails.DataBind();
+        }
+    }
+
+    protected void lnk_View_Click(object sender, EventArgs e)
+    {
+        LinkButton lnk = (LinkButton)sender;
+        Obout.Grid.TemplateContainer row = (Obout.Grid.TemplateContainer)lnk.NamingContainer;
+        HiddenField hdnAppID = (HiddenField)row.FindControl("hdnAppID");
+        Session["AppID"] = hdnAppID.Value;
+        Response.Redirect("SampleIDPrint.aspx?Sender=Visual");
+    }
+    protected void lnkProcess_Click(object sender, EventArgs e)
+    {
+        LinkButton lnk = (LinkButton)sender;
+        Obout.Grid.TemplateContainer row = (Obout.Grid.TemplateContainer)lnk.NamingContainer;
+        HiddenField hdnAppID = (HiddenField)row.FindControl("hdnAppID");
+        HiddenField hdnHS = (HiddenField)row.FindControl("hdnHS");
+        HiddenField hdnItem = (HiddenField)row.FindControl("hdnItem");
+        HiddenField hdnSender = (HiddenField)row.FindControl("hdnSender");
+        Session["AppID"] = hdnAppID.Value;
+        Session["HSCode"] = hdnHS.Value;
+        Session["Item"] = hdnItem.Value;
+        Session["Sender"] = hdnSender.Value;
+        Response.Redirect("~/InspectionOfficer/VisualInspectionEntry.aspx");
+
+    }
+    protected void btn_Find_Click(object sender, EventArgs e)
+    {
+        BindApplication();
+    }
+
+}

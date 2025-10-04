@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ID="c5444f06-e980-45c8-b386-9bff51d8d258" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost:61393/FSSAI_Officer.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="FSSAI_Officer.xsd" MetadataType="Schema" ID="3bbb7380-d97c-4ee2-936b-c7a4bf27628a" SourceId="1" SourceUrl="http://localhost:61393/FSSAI_Officer.svc?xsd=xsd1" />
+    <MetadataFile FileName="FSSAI_Officer1.xsd" MetadataType="Schema" ID="0f815223-3576-4a7f-9de7-09d278446bcd" SourceId="1" SourceUrl="http://localhost:61393/FSSAI_Officer.svc?xsd=xsd4" />
+    <MetadataFile FileName="FSSAI_Officer2.xsd" MetadataType="Schema" ID="ef2a3bde-e558-4161-84d0-a8fbec4f10ff" SourceId="1" SourceUrl="http://localhost:61393/FSSAI_Officer.svc?xsd=xsd2" />
+    <MetadataFile FileName="FSSAI_Officer3.xsd" MetadataType="Schema" ID="5dbd3ebf-fa23-458a-a06a-22bbe093cc05" SourceId="1" SourceUrl="http://localhost:61393/FSSAI_Officer.svc?xsd=xsd3" />
+    <MetadataFile FileName="FSSAI_Officer4.xsd" MetadataType="Schema" ID="92310d8f-6a34-4db9-a206-5a2b9d4d517c" SourceId="1" SourceUrl="http://localhost:61393/FSSAI_Officer.svc?xsd=xsd0" />
+    <MetadataFile FileName="FSSAI_Officer.disco" MetadataType="Disco" ID="767a4279-36d7-4576-b1bb-5baf3afc5584" SourceId="1" SourceUrl="http://localhost:61393/FSSAI_Officer.svc?disco" />
+    <MetadataFile FileName="FSSAI_Officer.wsdl" MetadataType="Wsdl" ID="6a95ad53-b85c-4bc8-9879-87cb2a62f9e5" SourceId="1" SourceUrl="http://localhost:61393/FSSAI_Officer.svc?wsdl" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

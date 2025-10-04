@@ -1,0 +1,761 @@
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/SiteInner.master" AutoEventWireup="true" CodeFile="CHA_Clarification.aspx.cs" Inherits="CHA_CHA_Clarification" %>
+
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="cc1" %>
+<%@ Register TagName="Details" TagPrefix="CHA" Src="~/UserControl/CHA_IMP_Details.ascx" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="ContentMainINSIDE" runat="Server">
+
+    <script language="javascript" type="text/javascript">
+        function ShowMyModalPopup(customerid) {
+            var modal = document.getElementById("ctl00_ContentPlaceHolderMain_MP_HSCode_Confirmation");
+            modal.show();
+        }
+
+        function Hide() {
+            var A = document.getElementById("ctl00$ContentPlaceHolderMain$MP_HSCode_Confirmation");
+            A.style.display = 'none';
+        }
+
+        function fnClickUpdate(sender, e) {
+            __doPostBack(sender, e);
+        } 
+
+    </script>
+
+    <style>
+        .QuickLinksFlyoutPopup
+        {
+            background-color: white;
+            border: solid 1px silver;
+            padding: 0px;
+        }
+        .list
+        {
+            font-family: Verdana;
+            font-size: 8pt;
+            color: Black;
+            font-weight: bold;
+            text-decoration: none;
+            padding: 0px;
+        }
+        .modalBackground
+        {
+            background-color: Gray;
+            filter: alpha(opacity=70);
+            opacity: 0.7;
+        }
+    </style>
+    <asp:ScriptManager ID="ScriptManager1" runat="server">
+    </asp:ScriptManager>
+    <table width="100%" cellpadding="0" cellspacing="0">
+        <tr>
+            <td>
+                <fieldset runat="server" id="Fieldset7" class="login">
+                    <legend>Custom House Agent's Details</legend>
+                    <CHA:Details ID="CHA" runat="server" />
+                </fieldset>
+            </td>
+        </tr>
+        <tr>
+            <td id="td_Radio" runat="server" colspan="4" align="center" style="border-style: none solid solid solid;
+                border-width: 1px; font-weight: bold; width: 100%; padding-left: 5px; border-top-color: #C0C0C0;
+                border-right-color: #C0C0C0; border-bottom-color: #C0C0C0; border-left-color: #C0C0C0;
+                text-align: center; background-color: #3B5998; color: White; font-weight: bold;"
+                valign="middle">
+                <asp:Label ID="Label2" runat="server" Text="Import Type : "></asp:Label><asp:Image
+                    runat="server" ID="Img_ImprtType" ImageUrl="~/Icons/Q3.png" ToolTip="" />
+                <asp:RadioButton ID="rbtn_Regular" Checked="true" AutoPostBack="true" GroupName="1"
+                    Width="250px" Text="Regular or Containerized (FCL) Import" runat="server" OnCheckedChanged="rbtn_Regular_CheckedChanged"
+                    EnableViewState="true" />
+                <asp:RadioButton ID="rbtn_Bulk" AutoPostBack="true" GroupName="1" Width="150px" Text="Bulk Import"
+                    runat="server" OnCheckedChanged="rbtn_Bulk_CheckedChanged" EnableViewState="true" />
+                <asp:RadioButton ID="rbtn_Partial" AutoPostBack="true" GroupName="1" Width="180px"
+                    Text="Partial or LCL Import" runat="server" OnCheckedChanged="rbtn_Partial_CheckedChanged"
+                    EnableViewState="true" />
+                <asp:RadioButton ID="rbtn_ReImp" AutoPostBack="true" GroupName="1" Width="180px"
+                    Text="Re-Import" runat="server" OnCheckedChanged="rbtn_ReImp_CheckedChanged"
+                    EnableViewState="true" />
+                &nbsp;
+                <br />
+            </td>
+        </tr>
+        <tr>
+            <td colspan="4" align="center" style="border-style: none solid solid solid; border-width: 1px;
+                font-weight: bold; width: 100%; padding-left: 5px; border-top-color: #C0C0C0;
+                border-right-color: #C0C0C0; border-bottom-color: #C0C0C0; border-left-color: #C0C0C0;
+                text-align: center; background-color: #3B5998; color: White; font-weight: bold;"
+                valign="middle">
+                <asp:Label ID="lblImpType" runat="server"></asp:Label>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <fieldset runat="server" id="FD1" class="login">
+                    <legend>Consignment Basic Details</legend>
+                    <table width="100%" cellpadding="0" cellspacing="0">
+                        <tr>
+                            <td align="left" style="border-color: #C0C0C0; font-weight: bold; width: 25%; text-align: left;
+                                padding-left: 5px; border-style: solid; border-width: 1px;">
+                                Gateway IGM Number<asp:Image runat="server" ID="Img_GatewayN" ImageUrl="~/Icons/Q3.png"
+                                    ToolTip="Please Enter Gateway IGM Number" />
+                            </td>
+                            <td align="left" style="border-width: 1px; border-style: solid solid solid none;
+                                width: 25%; padding-left: 5px; vertical-align: middle; border-top-color: #C0C0C0;
+                                border-right-color: #C0C0C0; border-bottom-color: #C0C0C0; border-left-color: #C0C0C0;"
+                                valign="middle">
+                                <asp:TextBox CssClass="textEntry" ID="txtIGMNo" runat="server" MaxLength="15" Width="60%"
+                                    Font-Bold="true" Font-Size="8pt"></asp:TextBox><br />
+                                <asp:RequiredFieldValidator ID="reqField8" runat="server" ControlToValidate="txtIGMNo"
+                                    ErrorMessage="Enter Gateway IGM No." ValidationGroup="Common" Width="60%" CssClass="Error"></asp:RequiredFieldValidator>
+                            </td>
+                            <td align="left" style="border-style: solid solid solid none; border-width: 1px;
+                                width: 25%; padding-left: 5px; vertical-align: middle; font-weight: bold; border-top-color: #C0C0C0;
+                                border-right-color: #C0C0C0; border-bottom-color: #C0C0C0; border-left-color: #C0C0C0;">
+                                Port of Entry<asp:Image runat="server" ID="Img_PortofEntry" ImageUrl="~/Icons/Q3.png"
+                                    ToolTip="Please Select Port of Entry" />
+                            </td>
+                            <td style="border-width: 1px; border-style: solid solid solid none; width: 25%; padding-left: 5px;
+                                vertical-align: middle; border-top-color: #C0C0C0; border-right-color: #C0C0C0;
+                                border-bottom-color: #C0C0C0; border-left-color: #C0C0C0;" align="left" valign="middle">
+                                <asp:DropDownList ID="drpdwn_PortofEntry" Mode="ComboBox" EnableViewState="true"
+                                    AutoPostBack="true" OnSelectedIndexChanged="Port_Change" Width="60%" runat="server"
+                                    Font-Bold="true" Font-Size="8pt">
+                                </asp:DropDownList>
+                                <br />
+                                <asp:RequiredFieldValidator ID="reqField10" runat="server" ControlToValidate="drpdwn_PortofEntry"
+                                    ErrorMessage="Select Port of Entry." InitialValue="0" ValidationGroup="Common"
+                                    Width="60%" CssClass="Error"></asp:RequiredFieldValidator>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td align="left" style="border-style: none solid solid solid; border-width: 1px;
+                                width: 25%; padding-left: 5px; vertical-align: middle; font-weight: bold; border-top-color: #C0C0C0;
+                                border-right-color: #C0C0C0; border-bottom-color: #C0C0C0; border-left-color: #C0C0C0;">
+                                Consignment Description<asp:Image runat="server" ID="Img_ConDesc" ImageUrl="~/Icons/Q3.png"
+                                    ToolTip="Please enter here the consignment description, What kind of food products are in the consignment e.g. Oil consignment, Pulses, Meat products etc." />
+                            </td>
+                            <td align="left" style="border-width: 1px; border-style: none solid solid none; width: 25%;
+                                padding-left: 5px; vertical-align: middle; border-top-color: #C0C0C0; border-right-color: #C0C0C0;
+                                border-bottom-color: #C0C0C0; border-left-color: #C0C0C0;">
+                                <asp:TextBox CssClass="textEntry1" ID="txtConsDesc" TextMode="MultiLine" Width="60%"
+                                    runat="server" MaxLength="200" Font-Bold="true" Font-Size="8pt"></asp:TextBox>
+                            </td>
+                            <td align="left" style="border-style: none solid solid none; border-width: 1px; width: 25%;
+                                padding-left: 5px; vertical-align: middle; font-weight: bold; border-top-color: #C0C0C0;
+                                border-right-color: #C0C0C0; border-bottom-color: #C0C0C0; border-left-color: #C0C0C0;">
+                                Mode of Entry<asp:Image runat="server" ID="Img_ModeofEntry" ImageUrl="~/Icons/Q3.png"
+                                    ToolTip="Please Select Mode of Entry" />
+                            </td>
+                            <td align="left" style="border-width: 1px; border-style: none solid solid none; width: 25%;
+                                padding-left: 5px; vertical-align: middle; border-top-color: #C0C0C0; border-right-color: #C0C0C0;
+                                border-bottom-color: #C0C0C0; border-left-color: #C0C0C0;" valign="middle">
+                                <asp:DropDownList ID="drpdwn_ModeofEntry" EmptyText="Select mode of entry.." Width="60%"
+                                    runat="server" Font-Bold="true" Font-Size="8pt">
+                                    <asp:ListItem Value="0" Text="-Select-" />
+                                    <asp:ListItem Value="Air" Text="Air" />
+                                    <asp:ListItem Value="Land" Text="Land" />
+                                    <asp:ListItem Value="Sea" Text="Sea" />
+                                </asp:DropDownList>
+                                <br />
+                                <asp:RequiredFieldValidator ID="reqField11" runat="server" ControlToValidate="drpdwn_ModeofEntry"
+                                    ErrorMessage="Select Mode of Entry." InitialValue="0" ValidationGroup="Common"
+                                    Width="60%" CssClass="Error"></asp:RequiredFieldValidator>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td align="left" style="border-style: none solid none solid; border-width: 1px; width: 25%;
+                                padding-left: 5px; vertical-align: middle; font-weight: bold; border-top-color: #C0C0C0;
+                                border-right-color: #C0C0C0; border-bottom-color: #C0C0C0; border-left-color: #C0C0C0;">
+                                Import Exporting Country<asp:Image runat="server" ID="Img_SrcCntry" ImageUrl="~/Icons/Q3.png"
+                                    ToolTip="Please Select Import Exporting Country" />
+                            </td>
+                            <td align="left" style="border-width: 1px; border-style: none solid none none; width: 25%;
+                                padding-left: 5px; vertical-align: middle; border-top-color: #C0C0C0; border-right-color: #C0C0C0;
+                                border-bottom-color: #C0C0C0; border-left-color: #C0C0C0;">
+                                <asp:DropDownList runat="server" ID="ddlSourceCountry" Width="60%" ToolTip="Please select Exporting Country"
+                                    Font-Bold="true" Font-Size="8pt">
+                                </asp:DropDownList>
+                                <br />
+                                <asp:RequiredFieldValidator ID="reqField9" runat="server" ControlToValidate="ddlSourceCountry"
+                                    ErrorMessage="Select Source Counry." InitialValue="0" ValidationGroup="Common"
+                                    Width="60%" CssClass="Error"></asp:RequiredFieldValidator><br />
+                                <asp:Label ID="lblErrImpSrcCntry" runat="server" ForeColor="Red" Width="60%"></asp:Label>
+                            </td>
+                            <td align="left" style="border-style: none solid none none; border-width: 1px; width: 25%;
+                                padding-left: 5px; vertical-align: middle; font-weight: bold; border-top-color: #C0C0C0;
+                                border-right-color: #C0C0C0; border-bottom-color: #C0C0C0; border-left-color: #C0C0C0;">
+                                Transit Country<asp:Image runat="server" ID="Img_TrnstCntry" ImageUrl="~/Icons/Q3.png"
+                                    ToolTip="Please Select Transit Country" />
+                            </td>
+                            <td align="left" style="border-width: 1px; border-style: none solid none none; width: 25%;
+                                padding-left: 5px; vertical-align: middle; border-top-color: #C0C0C0; border-right-color: #C0C0C0;
+                                border-bottom-color: #C0C0C0; border-left-color: #C0C0C0;" valign="middle">
+                                <asp:ListBox runat="server" ID="lst_TransitCountry" MultiSelectionSeparator="/"
+                                    SelectionMode="Multiple" ToolTip="Press hold Ctrl Key to Select Multiple Country"
+                                    Width="60%" EmptyText="Select transit country..." Font-Bold="true" Font-Size="8pt"></asp:ListBox>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="4">
+                                <asp:UpdatePanel ID="UpdatePanel5" runat="server" RenderMode="Inline" UpdateMode="Conditional">
+                                    <ContentTemplate>
+                                        <table width="100%" cellpadding="0" cellspacing="0">
+                                            <tr>
+                                                <td align="left" height="20" 
+                                                    style="border-style: solid; border-width: 1px;
+                                                    font-weight: bold; width: 25%; padding-left: 5px; border-top-color: #C0C0C0;
+                                                    border-right-color: #C0C0C0; border-bottom-color: #C0C0C0; border-left-color: #C0C0C0;">
+                                                    Import Purpose(End User)<asp:Image runat="server" ID="Img_ImportPrps" ImageUrl="~/Icons/Q3.png"
+                                                        ToolTip="Please Select Import Purpose" />
+                                                </td>
+                                                <td align="left" style="border-style: solid solid solid none; border-width: 1px; width: 25%;
+                                                    padding-left: 5px; text-align: left; border-top-color: #C0C0C0; border-right-color: #C0C0C0;
+                                                    border-bottom-color: #C0C0C0; border-left-color: #C0C0C0;">
+                                                    <asp:DropDownList ID="drpdwn_Importpurpose" runat="server" AutoPostBack="true" EmptyText="Select an import purpose..."
+                                                        Mode="ComboBox" OnSelectedIndexChanged="drpdwn_Importpurpose_SelectedIndexChanged"
+                                                        Width="60%" Font-Bold="true" Font-Size="8pt">
+                                                    </asp:DropDownList>
+                                                    <br />
+                                                    <asp:RequiredFieldValidator ID="reqField" runat="server" ControlToValidate="drpdwn_Importpurpose"
+                                                        ErrorMessage="Select Import Purpose." InitialValue="0" ValidationGroup="Common"
+                                                        Width="60%" CssClass="Error"></asp:RequiredFieldValidator>
+                                                </td>
+                                                <td id="tr_ImpPurHead" runat="server" align="left" style="border-style: solid solid solid none;
+                                                    border-width: 1px; font-weight: bold; width: 25%; text-align: left; padding-left: 5px;
+                                                    border-top-color: #C0C0C0; border-right-color: #C0C0C0; border-bottom-color: #C0C0C0;
+                                                    border-left-color: #C0C0C0;">
+                                                    <asp:Label ID="lblImpTypeHead" runat="server" Text="Import Purpose Details" Visible="false"></asp:Label><asp:Image runat="server" ID="Image1" ImageUrl="~/Icons/Q3.png"
+                                                        ToolTip="Please Enter Import Purpose Details" />
+                                                </td>
+                                                <td id="tr_ImpPurVal" runat="server" align="left" style="border-style: solid solid solid none;
+                                                    border-width: 1px; width: 25%; padding-left: 5px; text-align: left; border-top-color: #C0C0C0;
+                                                    border-right-color: #C0C0C0; border-bottom-color: #C0C0C0; border-left-color: #C0C0C0;"
+                                                    valign="middle">
+                                                    <asp:TextBox CssClass="textEntry1" ID="txtImpDet" runat="server" MaxLength="50" TextMode="MultiLine"
+                                                        Visible="false" Width="60%" Font-Bold="true" Font-Size="8pt"></asp:TextBox><br />
+                                                    <asp:RequiredFieldValidator ID="reqField0" runat="server" ControlToValidate="txtImpDet"
+                                                        ErrorMessage="Enter Import Purpose." ValidationGroup="Common" Visible="false"
+                                                        Width="60%" CssClass="Error"></asp:RequiredFieldValidator>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </ContentTemplate>
+                                </asp:UpdatePanel>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="4">
+                                <asp:UpdatePanel ID="UpdatePanel1" runat="server" RenderMode="Inline">
+                                    <ContentTemplate>
+                                        <table width="100%" cellpadding="0" cellspacing="0">
+                                            <tr id="trImpDetail" runat="server">
+                                                <td align="left" height="20" style="border-style: none solid solid solid; border-width: 1px;
+                                                    width: 25%; padding-left: 5px; vertical-align: middle; font-weight: bold; border-top-color: #C0C0C0;
+                                                    border-right-color: #C0C0C0; border-bottom-color: #C0C0C0; border-left-color: #C0C0C0;">
+                                                    IE Code<asp:Image runat="server" ID="Img_IEC" ImageUrl="~/Icons/Q3.png" ToolTip="Please Enter IE Code" />
+                                                </td>
+                                                <td align="left" style="width: 25%; padding-left: 5px; border-style: none solid solid none;
+                                                    border-width: 1px; border-color: #C0C0C0; text-align: left;" valign="middle">
+                                                    <asp:TextBox CssClass="textEntry1" runat="server" ID="txtIECODEGA" Width="60%" AutoPostBack="true"
+                                                        AutoCompleteType="None" OnTextChanged="txtIECODEGA_TextChanged" EmptyText="Select IE code"
+                                                        MaxLength="10" Font-Bold="true" Font-Size="8pt" /><br />
+                                                    <asp:RequiredFieldValidator ID="reqField1" runat="server" ValidationGroup="Common"
+                                                        ControlToValidate="txtIECODEGA" ErrorMessage="Enter IECODE." Width="60%" CssClass="Error"></asp:RequiredFieldValidator><br />
+                                                    <asp:Label ID="lblErrIECGA" runat="server" Text="Enter IECODE" Visible="false" Width="60%"
+                                                        CssClass="Error"></asp:Label><br />
+                                                    <cc1:AutoCompleteExtender ID="AutoCompleteExtender1" runat="server" EnableCaching="true"
+                                                        CompletionListHighlightedItemCssClass="autocomplete_highlightedListItem" CompletionListItemCssClass="autocomplete_listItem"
+                                                        CompletionListCssClass="autocomplete_completionListElement" CompletionInterval="10"
+                                                        MinimumPrefixLength="1" ServiceMethod="GetCompletionListIECODE" ServicePath="http://localhost:53982/FICS-WCF/AutoComplete.asmx"
+                                                        BehaviorID="AutoCompleteEx1" TargetControlID="txtIECODEGA">
+                                                        <Animations>
+                    <OnShow>
+                        <Sequence>
+                            <%-- Make the completion list transparent and then show it --%>
+                            <OpacityAction Opacity="0" />
+                            <HideAction Visible="true" />
+                            
+                            <%--Cache the original size of the completion list the first time
+                                the animation is played and then set it to zero --%>
+                            <ScriptAction Script="
+                                // Cache the size and setup the initial size
+                                var behavior = $find('AutoCompleteEx1');
+                                if (!behavior._height) {
+                                    var target = behavior.get_completionList();
+                                    behavior._height = target.offsetHeight - 2;
+                                    target.style.height = '0px';
+                                }" />
+                            
+                            <%-- Expand from 0px to the appropriate size while fading in --%>
+                            <Parallel Duration=".4">
+                                <FadeIn />
+                                <Length PropertyKey="height" StartValue="0" EndValueScript="$find('AutoCompleteEx1')._height" />
+                            </Parallel>
+                        </Sequence>
+                    </OnShow>
+                    <OnHide>
+                        <%-- Collapse down to 0px and fade out --%>
+                        <Parallel Duration=".4">
+                            <FadeOut />
+                            <Length PropertyKey="height" StartValueScript="$find('AutoCompleteEx1')._height" EndValue="0" />
+                        </Parallel>
+                    </OnHide>
+                                                        </Animations>
+                                                    </cc1:AutoCompleteExtender>
+                                                </td>
+                                                <td align="left" style="font-weight: bold; border-style: none solid solid none; border-width: 1px;
+                                                    border-color: #C0C0C0; padding-left: 5px; width: 25%;">
+                                                    Importer Name<asp:Image runat="server" ID="Img_ImprtrName" ImageUrl="~/Icons/Q3.png"
+                                                        ToolTip="Importer Name" />
+                                                </td>
+                                                <td align="left" style="text-align: left; border-style: none solid solid none; border-width: 1px;
+                                                    border-color: #C0C0C0; padding-left: 5px; width: 30%" valign="middle">
+                                                    <asp:TextBox CssClass="textEntry1" ID="txtNameThreeGA" runat="server" Width="60%"
+                                                        MaxLength="50" Font-Bold="true" Font-Size="8pt"></asp:TextBox><br />
+                                                    <asp:Label ID="lblErrNameGA" runat="server" Width="60%" CssClass="Error" Text=""
+                                                        Visible="false"></asp:Label><br />
+                                                    <asp:RequiredFieldValidator ID="reqField4" runat="server" ValidationGroup="Common"
+                                                        ControlToValidate="txtNameThreeGA" ErrorMessage="Enter Name (Min 3 letters)."
+                                                        Width="60%" CssClass="Error"></asp:RequiredFieldValidator><br />
+                                                    <asp:Label ID="lblImp" runat="server"></asp:Label>
+                                                    <br />
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </ContentTemplate>
+                                </asp:UpdatePanel>
+                            </td>
+                        </tr>
+                        <tr id="trBOEDetail" runat="server">
+                            <td align="left" height="20" style="border-style: none solid solid solid; border-width: 1px;
+                                width: 25%; padding-left: 5px; vertical-align: middle; font-weight: bold; border-top-color: #C0C0C0;
+                                border-right-color: #C0C0C0; border-bottom-color: #C0C0C0; border-left-color: #C0C0C0;">
+                                Bill of Entry No.<asp:Image runat="server" ID="Img_BOENo" ImageUrl="~/Icons/Q3.png"
+                                    ToolTip="Please Enter BOE" />
+                            </td>
+                            <td align="left" style="border-style: none solid solid none; border-width: 1px; width: 25%;
+                                padding-left: 5px; vertical-align: middle; border-top-color: #C0C0C0; border-right-color: #C0C0C0;
+                                border-bottom-color: #C0C0C0; border-left-color: #C0C0C0;">
+                                <asp:TextBox CssClass="textEntry1" ID="txtBOEGA" runat="server" MaxLength="7" Width="60%"
+                                    Font-Bold="true" Font-Size="8pt"></asp:TextBox><br />
+                                <asp:Label ID="lblErrBOEGA" runat="server" Width="60%" CssClass="Error" Text="Enter Bill of Entry."
+                                    Visible="false"></asp:Label><br />
+                                <asp:RequiredFieldValidator ID="reqField2" runat="server" ValidationGroup="Common"
+                                    ControlToValidate="txtBOEGA" ErrorMessage="Enter Bill of Entry No." Width="60%"
+                                    CssClass="Error"></asp:RequiredFieldValidator><br />
+                                <asp:RegularExpressionValidator ID="RegularExpressionValidator3" ValidationGroup="Common"
+                                    runat="server" ControlToValidate="txtBOEGA" ErrorMessage="Bill of Entry should be 7 numeric digits."
+                                    Display="Dynamic" ValidationExpression="\d{7}" Width="60%" CssClass="Error"></asp:RegularExpressionValidator>
+                                <br />
+                            </td>
+                            <td align="left" style="font-weight: bold; border-style: none solid solid none; border-width: 1px;
+                                border-color: #C0C0C0; padding-left: 5px; width: 25%;">
+                                Bill of Entry Date<asp:Image runat="server" ID="Img_BOEDate" ImageUrl="~/Icons/Q3.png"
+                                    ToolTip="Please Select BOE Date" />
+                            </td>
+                            <td align="left" style="border-style: none solid solid none; border-width: 1px; border-color: #C0C0C0;
+                                width: 25%; padding-left: 5px; vertical-align: middle;">
+                                <asp:TextBox CssClass="textEntry1" ID="txtBOEDateGA" runat="server" onkeypress="return false;"
+                                    onpaste="return false;" onkeydown="return false;" Width="60%" MaxLength="10"
+                                    Font-Bold="true" Font-Size="8pt"></asp:TextBox>
+                                <asp:Image ID="img_Cal" runat="server" ImageUrl="~/Images/cal1.jpg" ToolTip="Click Here For Calender" />
+                                <cc1:CalendarExtender ID="Calendar3" runat="server" Format="dd/MM/yyyy" PopupButtonID="img_Cal"
+                                    TargetControlID="txtBOEDateGA">
+                                </cc1:CalendarExtender>
+                                <br />
+                                <asp:Label ID="lblBOEDtGAErr" runat="server" ForeColor="Red" Text="Enter Bill of Entry Date."
+                                    Visible="false" Width="60%" CssClass="Error"></asp:Label>
+                                <br />
+                                <asp:RequiredFieldValidator ID="reqField5" runat="server" ValidationGroup="Common"
+                                    ControlToValidate="txtBOEDateGA" ErrorMessage="Enter Bill of Entry Date." Width="60%"
+                                    CssClass="Error"></asp:RequiredFieldValidator>
+                            </td>
+                        </tr>
+                        <tr id="trBOEAttach" runat="server">
+                            <td align="left" height="20" colspan="1" style="border-style: none solid solid solid;
+                                border-width: 1px; width: 25%; padding-left: 5px; vertical-align: middle; font-weight: bold;
+                                border-top-color: #C0C0C0; border-right-color: #C0C0C0; border-bottom-color: #C0C0C0;
+                                border-left-color: #C0C0C0;">
+                                Attach Bill of Entry<asp:Image runat="server" ID="Img_UpldBOE" ImageUrl="~/Icons/Q3.png"
+                                    ToolTip="Please Attach BOE" />
+                            </td>
+                            <td align="left" colspan="3" style="border-style: none solid solid none; border-width: 1px;
+                                width: 80%; padding-left: 5px; vertical-align: middle; border-top-color: #C0C0C0;
+                                border-right-color: #C0C0C0; border-bottom-color: #C0C0C0; border-left-color: #C0C0C0;"
+                                valign="middle">
+                                <asp:FileUpload ID="inpFileBOEGA" runat="server" Width="200px" title="Select" />&nbsp;
+                                <asp:Button ID="btnAttachBOEGA" OnClick="btnAttach_Click" ValidationGroup="BOEGA"
+                                    Text="Attach" runat="server" CssClass="button" />
+                                <asp:HyperLink ID="hypDoc" runat="server" Text="View Bill of Entry" Visible="false"
+                                    Font-Size="X-Small" Font-Names="tahoma" ForeColor="#3B5998" Font-Bold="True"
+                                    Width="30%"></asp:HyperLink>
+                                &nbsp;&nbsp;
+                                <asp:LinkButton ID="lnk_DeleteFile" runat="server" Text="Remove File" Visible="false"
+                                    Font-Size="X-Small" Font-Names="tahoma" ForeColor="#3B5998" Font-Bold="True"
+                                    OnClick="lnk_DeleteFile_Click"></asp:LinkButton>
+                                <br />
+                                <asp:RequiredFieldValidator ID="RequiredFieldValidator11" runat="server" ValidationGroup="Common"
+                                    ControlToValidate="inpFileBOEGA" ErrorMessage="Select File(Bill of Entry) for Upload."
+                                    Width="60%" CssClass="Error"></asp:RequiredFieldValidator><br />
+                                <asp:RegularExpressionValidator ID="revd" runat="server" ControlToValidate="inpFileBOEGA"
+                                    ErrorMessage="File type not supported, Only doc,docx,xls,xlsx,pdf and txt files can be uploaded."
+                                    ValidationExpression="[a-zA-Z\\].*(.doc|.DOC|.docx|.DOCX|.pdf|.PDF|.xls|.xlsx|.XLS|.XLSX|.txt|.TXT)$"
+                                    ValidationGroup="BOEGA" Width="60%" CssClass="Error"></asp:RegularExpressionValidator><br />
+                                <asp:Label ID="lblErrBOEAttGA" runat="server" Width="60%"></asp:Label>
+                            </td>
+                        </tr>
+                        <tr id="trEOAttach" runat="server">
+                            <td align="left" height="20" colspan="1" style="border-style: none solid solid solid;
+                                border-width: 1px; width: 25%; padding-left: 5px; vertical-align: middle; font-weight: bold;
+                                border-top-color: #C0C0C0; border-right-color: #C0C0C0; border-bottom-color: #C0C0C0;
+                                border-left-color: #C0C0C0;">
+                                Attach Examination Order<asp:Image runat="server" ID="Img_UpldEO" ImageUrl="~/Icons/Q3.png"
+                                    ToolTip="Please Attach Examination Order" />
+                            </td>
+                            <td align="left" colspan="3" style="border-style: none solid solid none; border-width: 1px;
+                                width: 80%; padding-left: 5px; vertical-align: middle; border-top-color: #C0C0C0;
+                                border-right-color: #C0C0C0; border-bottom-color: #C0C0C0; border-left-color: #C0C0C0;"
+                                valign="middle">
+                                <asp:FileUpload ID="inpFileEOGA" runat="server" title="Select" Width="200px" />&nbsp;
+                                <asp:Button ID="btnAttachEOGA" OnClick="btnAttachEOGA_Click" ValidationGroup="EOGA"
+                                    Text="Attach" runat="server" CssClass="button" />
+                                <asp:HyperLink ID="hypDocEO" runat="server" Text="View Examination Order" Visible="false"
+                                    Font-Size="X-Small" Font-Names="tahoma" ForeColor="#3B5998" Font-Bold="True"
+                                    Width="30%"></asp:HyperLink>
+                                &nbsp;&nbsp;
+                                <asp:LinkButton ID="lnk_DeleteEOFile" runat="server" Text="Remove File" Visible="false"
+                                    Font-Size="X-Small" Font-Names="tahoma" ForeColor="#3B5998" Font-Bold="True"
+                                    OnClick="lnk_DeleteEOFile_Click"></asp:LinkButton>
+                                <br />
+                                <asp:RequiredFieldValidator ID="RequiredFieldValidator16" runat="server" ValidationGroup="Common"
+                                    ControlToValidate="inpFileEOGA" ErrorMessage="Select File(Examination Order) for Upload."
+                                    Width="60%" CssClass="Error"></asp:RequiredFieldValidator><br />
+                                <asp:RegularExpressionValidator ID="RegularExpressionValidator2" runat="server" ControlToValidate="inpFileEOGA"
+                                    ErrorMessage="File type not supported, Only doc,docx,xls,xlsx,pdf and txt files can be uploaded."
+                                    ValidationExpression="[a-zA-Z\\].*(.doc|.DOC|.docx|.DOCX|.pdf|.PDF|.xls|.xlsx|.XLS|.XLSX|.txt|.TXT)$"
+                                    ValidationGroup="EOGA" Width="60%" CssClass="Error"></asp:RegularExpressionValidator><br />
+                                <asp:Label ID="lblErrEOAttGA" runat="server" Width="60%"></asp:Label>
+                            </td>
+                        </tr>
+                        <tr id="trPrdDetails" runat="server">
+                            <td colspan="4">
+                                <asp:UpdatePanel ID="UpdatePanel4" runat="server" RenderMode="Inline">
+                                    <ContentTemplate>
+                                        <table width="100%" cellpadding="0" cellspacing="0">
+                                            <tr>
+                                                <td align="left" height="20" style="border-style: none solid solid solid; border-width: 1px;
+                                                    width: 25%; padding-left: 5px; vertical-align: middle; font-weight: bold; border-top-color: #C0C0C0;
+                                                    border-right-color: #C0C0C0; border-bottom-color: #C0C0C0; border-left-color: #C0C0C0;">
+                                                    RITC/HS Code<asp:Image runat="server" ID="Img_Ritc" ImageUrl="~/Icons/Q3.png" ToolTip="Please Enter HS Code" />
+                                                </td>
+                                                <td align="left" style="border-style: none solid solid none; border-width: 1px; width: 25%;
+                                                    padding-left: 5px; vertical-align: middle; font-weight: bold; border-top-color: #C0C0C0;
+                                                    border-right-color: #C0C0C0; border-bottom-color: #C0C0C0; border-left-color: #C0C0C0;">
+                                                    <asp:TextBox CssClass="textEntry1" ID="txtHSCODE" runat="server" AutoPostBack="true"
+                                                        MaxLength="8" OnTextChanged="txtHSCODE_TextChanged" Width="60%" Font-Bold="true"
+                                                        Font-Size="8pt"></asp:TextBox><br />
+                                                    <asp:RequiredFieldValidator ID="RequiredFieldValidator12" runat="server" ControlToValidate="txtHSCODE"
+                                                        ErrorMessage="Enter RITC/HS Code." ValidationGroup="Common" Width="60%" CssClass="Error"></asp:RequiredFieldValidator><br />
+                                                    <cc1:AutoCompleteExtender ID="AutoCompleteExtender3" runat="server" BehaviorID="AutoCompleteEx3"
+                                                        CompletionInterval="10" CompletionListCssClass="autocomplete_completionListElement"
+                                                        CompletionListHighlightedItemCssClass="autocomplete_highlightedListItem" CompletionListItemCssClass="autocomplete_listItem"
+                                                        EnableCaching="true" MinimumPrefixLength="1" ServiceMethod="GetCompletionListHSCODE"
+                                                        ServicePath="http://localhost:53982/FICS-WCF/AutoComplete.asmx" TargetControlID="txtHSCODE">
+                                                        <Animations>
+                    <OnShow>
+                        <Sequence>
+                            <%-- Make the completion list transparent and then show it --%>
+                            <OpacityAction Opacity="0" />
+                            <HideAction Visible="true" />
+                            
+                            <%--Cache the original size of the completion list the first time
+                                the animation is played and then set it to zero --%>
+                            <ScriptAction Script="
+                                // Cache the size and setup the initial size
+                                var behavior = $find('AutoCompleteEx3');
+                                if (!behavior._height) {
+                                    var target = behavior.get_completionList();
+                                    behavior._height = target.offsetHeight - 2;
+                                    target.style.height = '0px';
+                                }" />
+                            
+                            <%-- Expand from 0px to the appropriate size while fading in --%>
+                            <Parallel Duration=".4">
+                                <FadeIn />
+                                <Length PropertyKey="height" StartValue="0" EndValueScript="$find('AutoCompleteEx3')._height" />
+                            </Parallel>
+                        </Sequence>
+                    </OnShow>
+                    <OnHide>
+                        <Parallel Duration=".4">
+                            <FadeOut />
+                            <Length PropertyKey="height" StartValueScript="$find('AutoCompleteEx3')._height" EndValue="0" />
+                        </Parallel>
+                    </OnHide>
+                                                        </Animations>
+                                                    </cc1:AutoCompleteExtender>
+                                                </td>
+                                                <td align="left" height="20" style="border-style: none solid solid none; border-width: 1px;
+                                                    width: 25%; padding-left: 5px; vertical-align: middle; font-weight: bold; border-top-color: #C0C0C0;
+                                                    border-right-color: #C0C0C0; border-bottom-color: #C0C0C0; border-left-color: #C0C0C0;">
+                                                    Product description<asp:Image runat="server" ID="Img_PrdDesc" ImageUrl="~/Icons/Q3.png"
+                                                        ToolTip="Please Enter Product Description" />
+                                                </td>
+                                                <td align="left" style="border-style: none solid solid none; border-width: 1px; width: 25%;
+                                                    padding-left: 5px; vertical-align: middle; font-weight: bold; border-top-color: #C0C0C0;
+                                                    border-right-color: #C0C0C0; border-bottom-color: #C0C0C0; border-left-color: #C0C0C0;">
+                                                    <asp:TextBox CssClass="textEntry1" ID="txtitmDesc" runat="server" MaxLength="200"
+                                                        Width="60%" Font-Bold="true" Font-Size="8pt"></asp:TextBox><br />
+                                                    <asp:RequiredFieldValidator ID="RequiredFieldValidator1" runat="server" ControlToValidate="txtitmDesc"
+                                                        ErrorMessage="Enter Item Desc." ValidationGroup="Common" Width="60%" CssClass="Error"></asp:RequiredFieldValidator>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </ContentTemplate>
+                                </asp:UpdatePanel>
+                            </td>
+                        </tr>
+                        <tr id="trManDetails" runat="server">
+                            <td align="left" height="20" style="border-style: none solid solid solid; border-width: 1px;
+                                width: 25%; padding-left: 5px; vertical-align: middle; font-weight: bold; border-top-color: #C0C0C0;
+                                border-right-color: #C0C0C0; border-bottom-color: #C0C0C0; border-left-color: #C0C0C0;">
+                                Exporter/Manufacturer<asp:Image runat="server" ID="Img_ExpManu" ImageUrl="~/Icons/Q3.png"
+                                    ToolTip="Please Enter Exporter/Manufacturer" />
+                            </td>
+                            <td align="left" style="border-style: none solid solid none; border-width: 1px; width: 25%;
+                                padding-left: 5px; vertical-align: middle; border-top-color: #C0C0C0; border-right-color: #C0C0C0;
+                                border-bottom-color: #C0C0C0; border-left-color: #C0C0C0;" valign="middle">
+                                <asp:TextBox CssClass="textEntry1" ID="txtManDetails" runat="server" TextMode="MultiLine"
+                                    MaxLength="20" Width="60%" Font-Bold="true" Font-Size="8pt"></asp:TextBox><br />
+                                <asp:Label ID="lblManDetErr" runat="server" Text="Enter Import Purpose." Visible="false"
+                                    Width="60%"></asp:Label>
+                                <br />
+                                <asp:RequiredFieldValidator ID="reqField3" runat="server" ValidationGroup="Common"
+                                    ControlToValidate="txtManDetails" ErrorMessage="Enter Manufacturer Details."
+                                    Width="60%" CssClass="Error"></asp:RequiredFieldValidator>
+                            </td>
+                            <td align="left" height="20" style="border-style: none solid solid none; border-width: 1px;
+                                border-color: #C0C0C0; width: 25%; padding-left: 5px; vertical-align: middle;
+                                font-weight: bold;">
+                                Total Quantity<asp:Image runat="server" ID="Img_TtlQty" ImageUrl="~/Icons/Q3.png"
+                                    ToolTip="Please Enter Total Quantity of Imported Product" />
+                            </td>
+                            <td align="left" style="border-style: none solid solid none; border-width: 1px; border-color: #C0C0C0;
+                                width: 25%; padding-left: 5px; vertical-align: middle;" valign="middle">
+                                <asp:TextBox CssClass="textEntry1" ID="txtTotQty" runat="server" MaxLength="10" Width="37%"
+                                    Font-Bold="true" Font-Size="8pt"></asp:TextBox>
+                                <asp:DropDownList runat="server" ID="drpUnitAll" Width="70" mode="ComboBox" emptytext="Select units..."
+                                    Font-Bold="true" Font-Size="8pt" />
+                                <br />
+                                <asp:Label ID="lblTotQtyErr" runat="server" Width="60%" CssClass="Error" Text="Enter Total Quantity."
+                                    Visible="false"></asp:Label><br />
+                                <asp:RequiredFieldValidator ID="reqField6" runat="server" ValidationGroup="Common"
+                                    ControlToValidate="txtTotQty" ErrorMessage="Enter Total Quantity." Width="60%"
+                                    CssClass="Error"></asp:RequiredFieldValidator><br />
+                                <asp:RequiredFieldValidator ID="RequiredFieldValidator14" runat="server" ValidationGroup="Common"
+                                    Display="Dynamic" ControlToValidate="drpUnitAll" InitialValue="0" ErrorMessage="Select Unit."
+                                    Width="60%" CssClass="Error"></asp:RequiredFieldValidator>
+                                <br />
+                            </td>
+                        </tr>
+                        <%--<tr>
+                            <td align="right" colspan="4" style="width: 100%; padding-left: 5px; vertical-align: middle;">
+                                <asp:LinkButton ID="lnkAddImprter" ValidationGroup="None" runat="server" OnClick="lnkAddImprter_Click"
+                                    Font-Size="X-Small" Font-Names="tahoma" ForeColor="#3B5998" Font-Bold="True"
+                                    Visible="false">Add Importer </asp:LinkButton>
+                            </td>
+                        </tr>--%>
+                    </table>
+                </fieldset>
+            </td>
+        </tr>
+        
+        
+        <tr>
+            <td id="trAddGAprdHead" runat="server" align="right" colspan="4">
+                <fieldset runat="server" id="Fieldset2" class="login">
+                    <legend>Product Details</legend>
+                    <table width="100%">
+                        <tr id="trAddGAprdValue" runat="server">
+                            <td>
+                                <asp:GridView ID="GVProductGA" runat="server" AutoGenerateColumns="False" Width="100%"
+                                    OnDataBound="GVProductGA_DataBound" CssClass="mGrid1" PagerStyle-CssClass="pgr"
+                                    OnRowCommand="GVProductGA_RowCommand">
+                                    <PagerStyle CssClass="pgr"></PagerStyle>
+                                    <RowStyle HorizontalAlign="Center" />
+                                    <AlternatingRowStyle />
+                                    <Columns>
+                                        <asp:BoundField HeaderText="Product description As in FICS Database" DataField="Prd">
+                                            <HeaderStyle HorizontalAlign="Center" />
+                                        </asp:BoundField>
+                                        <asp:BoundField HeaderText="Product description As On Packing List" DataField="ItemDesc">
+                                            <HeaderStyle HorizontalAlign="Center" />
+                                        </asp:BoundField>
+                                        <asp:BoundField HeaderText="Exporter/Manufacturer" DataField="MnfDtl">
+                                            <HeaderStyle HorizontalAlign="Center" />
+                                        </asp:BoundField>
+                                        <asp:BoundField HeaderText="Quantity" DataField="Qty">
+                                            <HeaderStyle HorizontalAlign="Center" />
+                                            <ItemStyle HorizontalAlign="Center" />
+                                        </asp:BoundField>
+                                        <asp:BoundField HeaderText="Unit" DataField="Unit">
+                                            <HeaderStyle HorizontalAlign="Center" />
+                                            <ItemStyle HorizontalAlign="Center" />
+                                        </asp:BoundField>
+                                        <asp:BoundField HeaderStyle-Width="100px" HeaderText="Invoice Value (In INR)" HeaderStyle-Wrap="true"
+                                            DataField="InvoiceValue">
+                                            <HeaderStyle HorizontalAlign="Center" />
+                                            <ItemStyle HorizontalAlign="Center" />
+                                        </asp:BoundField>
+                                        <asp:BoundField HeaderText="Container IDs / Details" DataField="NoofContainer">
+                                            <HeaderStyle HorizontalAlign="Center" />
+                                            <ItemStyle HorizontalAlign="Center" />
+                                        </asp:BoundField>
+                                        <asp:BoundField HeaderText="CFS Location" DataField="CFSLocation">
+                                            <HeaderStyle HorizontalAlign="Center" />
+                                            <ItemStyle HorizontalAlign="Center" />
+                                        </asp:BoundField>
+                                         <%--<asp:TemplateField>
+                                            <HeaderTemplate>
+                                                Action
+                                            </HeaderTemplate>
+                                           <ItemTemplate>
+                                                <asp:HiddenField ID="hdnProduct" Value='<%#Bind("HSCODE")%>' runat="server" />
+                                                <asp:HiddenField ID="hdnItem" Value='<%#Bind("ItemDesc")%>' runat="server" />
+                                                <asp:HiddenField ID="hdnItemCode" Value='<%#Bind("ItemCode")%>' runat="server" />
+                                                <asp:HiddenField ID="HiddenField2" runat="server" />
+                                                <asp:LinkButton ID="lnkPrdAdd" runat="server" Font-Size="X-Small" Font-Names="tahoma"
+                                                    ForeColor="#3B5998" Font-Bold="True" OnClick="lnkPrdAdd_OnClick">Add More Products</asp:LinkButton>&nbsp;&nbsp;&nbsp;
+                                                <asp:LinkButton ID="lnkGADelete" runat="server" Font-Size="X-Small" Font-Names="tahoma"
+                                                    ForeColor="#3B5998" Font-Bold="True" OnClick="lnkGADelete_Click">Delete</asp:LinkButton>
+                                            </ItemTemplate>
+                                            <HeaderStyle HorizontalAlign="Center" />
+                                        </asp:TemplateField>--%>
+                                    </Columns>
+                                </asp:GridView>
+                            </td>
+                        </tr>
+                    </table>
+                </fieldset>
+            </td>
+        </tr>
+        
+        
+        <tr>
+            <td>
+                <fieldset runat="server" id="Fieldset4" class="login">
+                    <legend>Preferred Date & Time for Sampling</legend>
+                    <table width="100%">
+                        <tr>
+                            <td style="width: 25%; margin-left: 5px; font-weight: bold;" align="left">
+                                Preferred Date of Sampling<asp:Image runat="server" ID="Img_SamplingDate" ImageUrl="~/Icons/Q3.png"
+                                    ToolTip="Please Select Preferred Date of Sampling" />
+                            </td>
+                            <td style="width: 25%; margin-left: 5px;" align="left">
+                                <asp:TextBox CssClass="textEntry1" ID="txtPrefferedDate" Width="100" onkeypress="return false;"
+                                    onpaste="return false;" onkeydown="return false;" runat="server" ToolTip="Enter Preferred Date for Sampling"
+                                    MaxLength="10" Font-Bold="true" Font-Size="8pt"></asp:TextBox>
+                                <asp:Image ID="IMG_PerfDate" runat="server" ImageUrl="~/Images/cal1.jpg" ToolTip="Click Here For Calender" />
+                                <cc1:CalendarExtender ID="CalendarPrefDate" runat="server" Format="dd/MM/yyyy" PopupButtonID="IMG_PerfDate"
+                                    TargetControlID="txtPrefferedDate">
+                                </cc1:CalendarExtender>
+                                <br />
+                                <%--<asp:Label ID="lblErrPrefDate" runat="server" Width="110px"></asp:Label>--%>
+                                <asp:RequiredFieldValidator ID="RequiredFieldValidator17" ControlToValidate="txtPrefferedDate"
+                                    ValidationGroup="Common" runat="server" ErrorMessage="Enter Preferred Date for Sampling"
+                                    Width="110px" CssClass="Error"></asp:RequiredFieldValidator>
+                            </td>
+                            <td style="width: 25%; margin-left: 5px; font-weight: bold;" align="left">
+                                Preferred Time of Sampling<asp:Image runat="server" ID="Img_SamplingTime" ImageUrl="~/Icons/Q3.png"
+                                    ToolTip="Please Select Preferred Time of Sampling" />
+                            </td>
+                            <td style="width: 25%; margin-left: 5px;" align="left">
+                                <asp:DropDownList ID="drpTimegap" Width="180" runat="server" ToolTip="Select Preferred Time for Sampling"
+                                    emptytext="Select Preffred Time..." Font-Bold="true" Font-Size="8pt">
+                                    <asp:ListItem Text="-Select-" Value="0"></asp:ListItem>
+                                    <asp:ListItem Text="09:00 AM to 01:00 PM" Value="09:00 AM to 01:00 PM"></asp:ListItem>
+                                    <asp:ListItem Text="02:00 PM to 05:00 PM" Value="02:00 PM to 05:00 PM"></asp:ListItem>
+                                </asp:DropDownList>
+                                <br />
+                                <asp:RequiredFieldValidator ID="RequiredFieldValidator18" InitialValue="0" ControlToValidate="drpTimegap"
+                                    ValidationGroup="Common" runat="server" ErrorMessage="Select Preferred Time for Sampling"
+                                    Width="180px" CssClass="Error"></asp:RequiredFieldValidator>
+                            </td>
+                        </tr>
+                    </table>
+                </fieldset>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="4" align="center">
+                <div align="center" runat="server" id="Div2" visible="false" style="border: 1px solid #FF3399;
+                    height: 15px; background-color: #FFCCFF; width: 95%; font-family: Tahoma; font-size: smaller;
+                    font-weight: bold; color: #CC0066;">
+                    <asp:Label ID="lblAppMsg" runat="server" Width="500px"></asp:Label></div>
+                <asp:ValidationSummary ID="ValidationSummary2" runat="server" ShowMessageBox="false"
+                    DisplayMode="BulletList" ShowSummary="true" ValidationGroup="BA" CssClass="Error"
+                    Visible="true" />
+                <asp:ValidationSummary ID="ValidationSummary3" runat="server" ShowMessageBox="false"
+                    DisplayMode="BulletList" ShowSummary="true" ValidationGroup="GA" CssClass="Error"
+                    Visible="true" />
+                <asp:ValidationSummary ID="ValidationSummary1" runat="server" ShowMessageBox="false"
+                    DisplayMode="BulletList" ShowSummary="true" ValidationGroup="Common" CssClass="Error"
+                    Visible="true" />
+            </td>
+        </tr>
+        <tr>
+            <td align="center" colspan="4">
+                <%--<asp:Button ID="Btn_SaveDraft" runat="server" Text="Save as Draft" ValidationGroup="Common"
+                    CssClass="button" Width="100px" OnClick="btnSubmitApplication_Click" />&nbsp--%>
+                <asp:Button ID="btnSubmitApplication" runat="server" OnClick="btnSubmitApplication_Click"
+                    Text="Next" ValidationGroup="Common" CssClass="button" Width="100px" />
+                &nbsp;
+                <asp:Button ID="Btn_Cncl" runat="server" Text="Cancel" CssClass="button" Width="100px" />
+                <asp:Panel ID="PanelModal" Height="250px" runat="server" Style="cursor: move; background-color: #DDDDDD;
+                    border: solid 1px Gray; color: Black; display: none; overflow: auto;">
+                    <table width="600" border="0" cellpadding="0" cellspacing="0">
+                        <tr>
+                            <td>
+                                <center>
+                                    <b style="color: red; font-size: small">Note</b>
+                                </center>
+                                &nbsp; 1. It is hereby clarified that H.S.Code is only a code given for identification
+                                of the product/chemical<br />
+                                &nbsp; &nbsp; &nbsp; and it is not necessary that it is approved product/chemical
+                                as per FSS Act 2006.
+                                <br />
+                                &nbsp; 2. Please see the relevant provisions of FSS Act for confirming if product
+                                is already approved or is a<br />
+                                &nbsp; &nbsp; &nbsp; new product. In case it is a new product it will require product
+                                approval sanction under FSS
+                                <br />
+                                &nbsp; &nbsp; &nbsp; Regulations.
+                                <br />
+                                &nbsp; 3. A separate application for new product approval <b>must</b> be duly submitted
+                                to the Director (PA)
+                                <br />
+                                &nbsp; &nbsp; &nbsp;FSSAI, New Delhi.
+                                <br />
+                                <br />
+                                <center>
+                                    <b>To facilitate a temporary approval of the product (Terms & Conditions Apply), Do
+                                        you wish to proceed ?</b></center>
+                            </td>
+                        </tr>
+                        <tr style="height: 30px;">
+                            <td align="center">
+                                <asp:Button ID="BtnGo" runat="server" Text="Yes" OnClick="BtnGo_Click" />
+                                &nbsp;<asp:Button ID="BtnClose" runat="server" Text="No" OnClick="BtnClose_Click" />
+                            </td>
+                        </tr>
+                    </table>
+                </asp:Panel>
+                <cc1:ModalPopupExtender ID="MP_HSCode_Confirmation" runat="server" TargetControlID="PanelModal"
+                    PopupControlID="PanelModal" DropShadow="true" Animations="" RepositionMode="RepositionOnWindowResize"
+                    BackgroundCssClass="modalBackground" Drag="false">
+                </cc1:ModalPopupExtender>
+            </td>
+        </tr>
+    </table>
+</asp:Content>
+
+

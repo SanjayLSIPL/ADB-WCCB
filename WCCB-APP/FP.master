@@ -1,0 +1,272 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="FP.master.cs" Inherits="FPMaster" %>
+
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="cc1" %>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head id="Head1" runat="server">
+     <meta http-equiv="PRAGMA" content="NO-CACHE" />
+    <meta http-equiv="Expires" content="-1" />
+    <meta http-equiv="CACHE-CONTROL" content="must-revalidate" />
+    <meta http-equiv="CACHE-CONTROL" content="NO-STORE" />
+    <meta http-equiv="CACHE-CONTROL" content="NO-CACHE" />
+    <meta http-equiv="CACHE-CONTROL" content="PRIVATE" />
+     <meta http-equiv="CACHE-CONTROL" content="Proxy-revalidate" />
+    <meta http-equiv="X-UA-Compatible" content="IE=EmulateIE8" />
+
+    <title>Welcome to WCCB Import Clearance System</title>
+    <link href="CSS/HomeCSS/css/bootstrap.min.css" rel="stylesheet" />
+    <link type="text/css" href="slider/css/style.css" rel="stylesheet" />
+    <%-- <link href="CSS/default.css" rel="stylesheet" type="text/css" />--%>
+    <link href="CSS/ieonly.css" rel="stylesheet" type="text/css" />
+    <%-- <link href="CSS/menu.css" rel="stylesheet" type="text/css" />--%>
+    <link href="CSS/Site.css" rel="stylesheet" type="text/css" />
+    <%--<link href="CSS/Menustyle.css" rel="stylesheet" type="text/css" />--%>
+
+
+    <link href="CSS/HomeCSS/css/font-awesome.min.css" rel="stylesheet" />
+
+
+    <!-- Favicons -->
+
+    <link href="CSS/default.css" rel="stylesheet" type="text/css" />
+    <link href="CSS/menu.css" rel="stylesheet" type="text/css" />
+    <link href="CSS/Menustyle.css" rel="stylesheet" type="text/css" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+       <script src="https://code.jquery.com/jquery-3.6.0.slim.min.js" integrity="sha256-u7e5khyithlIdTpu22PHhENmPcRdFiHRjhAuHcs05RI=" crossorigin="anonymous"></script>
+  
+    <!-- Vendor CSS Files -->
+    <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="assets/vendor/icofont/icofont.min.css" rel="stylesheet" />
+    <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet" />
+    <link href="assets/vendor/venobox/venobox.css" rel="stylesheet" />
+    <link href="assets/vendor/animate.css/animate.min.css" rel="stylesheet" />
+    <link href="assets/vendor/remixicon/remixicon.css" rel="stylesheet" />
+    <link href="assets/vendor/owl.carousel/assets/owl.carousel.min.css" rel="stylesheet" />
+    <link href="assets/vendor/bootstrap-datepicker/css/bootstrap-datepicker.min.css" rel="stylesheet" />
+
+
+    <link href="assets/css/style.css" rel="stylesheet" />
+    <script type="text/javascript" src="JS/rightclick.js"></script>
+    <%-- <script src="CSS/HomeCSS/js/jquery-1.12.3.min.js"></script>--%>
+    <script src="CSS/HomeCSS/js/jquery-3.6.0.min.js"></script>
+    <script src="CSS/HomeCSS/js/bootstrap.min.js"></script>
+    <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.11.1/jquery-ui.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.11.1/themes/smoothness/jquery-ui.css" />
+
+    <style type="text/css">
+        .style5 {
+            width: 297px;
+        }
+    </style>
+    <style>
+        #login .col-md-6 {
+            max-width: 48% !important;
+            border: 1px solid #e4e4e4;
+            margin-right: 12px;
+            padding: 15px !important;
+            background-color: white;
+            border-radius: 5px;
+        }
+
+        .labelcs {
+            color: white;
+            font-size: 16px;
+            margin-bottom: 0px;
+            line-height: 35px;
+            font-weight: bold;
+        }
+
+        .services .icon-box {
+            text-align: center;
+            border: 1px solid #d5e1ed;
+            padding: 80px 20px;
+            transition: all ease-in-out 0.3s;
+            width: 100% !important;
+            height: 415px !important;
+        }
+    </style>
+    <script type="text/javascript" src="JS/hmac-sha256.js"></script>
+    <script type="text/javascript" src="JS/enc-base64-min.js"></script>
+     
+    <script type="text/javascript" language="javascript">
+        function disableBackButton() {
+            window.history.forward();
+        }
+        setTimeout("disableBackButton()", 0);
+    </script>
+   <script language="JavaScript" type="text/javascript">
+       function isNumberKey(evt) {
+           var charCode = (evt.which) ? evt.which : event.keyCode
+           if (charCode > 31 && (charCode < 48 || charCode > 57))
+               return false;
+
+           return true;
+       }
+       function isCharKey(evt) {
+
+           var keyEntry = (evt.which) ? evt.which : event.keyCode
+           if (((keyEntry >= 65) && (keyEntry <= 90)) || ((keyEntry >= 97) && (keyEntry <= 122)) || (keyEntry == 32))
+               return true;
+           else
+               return false;
+       }
+       function isBackDel(evt) {
+
+           var keyEntry = (evt.which) ? evt.which : event.keyCode
+           if (((keyEntry == 8) || (keyEntry == 127) || (keyEntry == 46)))
+               return false;
+           else
+               return false;
+
+       }
+   </script>
+    <script type="text/javascript"> function burstCache() { if (!navigator.onLine) { document.body.innerHTML = 'Loading...'; window.location = 'ErrorPage.html'; } } </script>
+    <script type="text/javascript">
+        jQuery.noConflict()(function ($) { // this was missing for me
+            $(document).ready(function () {
+
+                $(document).ready(function () { $("input").attr("onkeypress", "return check(event)"); });
+                $(document).ready(function () { $("img").attr("draggable", "false"); });
+
+                $(document).ready(function () {
+                    $('img').on('dragstart', function (event) { event.preventDefault(); });
+                    // alert('Document');
+
+                });
+
+                $(document).ready(function () {
+                    if (!(navigator.onLine)) {
+                        alert("U'r Browser seems to be Offline! \n");
+                        window.location.href = 'error.htm';
+                        return false;
+                    }
+                    else {
+
+                        return true;
+                    }
+                });
+
+            });
+        });
+
+    </script>
+</head>
+<body onload="burstCache();" onpageshow="if (event.persisted) noBack();"  onclick="clicked=true;" onpaste="return false;">
+    <form id="Form1" runat="server" enctype="multipart/form-data" method="post">
+        <div id="topbar" class="d-none d-lg-flex align-items-center fixed-top">
+            <div class="container d-flex">
+                <div class="contact-info mr-auto" style="color: white; font-size: 12px; padding-top: 1px;">
+                    <b>Wildlife Crime Control Bureau</b>, Govt of India
+                </div>
+                <div class="social-links">
+                    <a href="#" class="twitter"><i class="icofont-twitter"></i></a>
+                    <a href="#" class="facebook"><i class="icofont-facebook"></i></a>
+                    <a href="#" class="instagram"><i class="icofont-instagram"></i></a>
+                    <a href="#" class="skype"><i class="icofont-skype"></i></a>
+                    <a href="#" class="linkedin"><i class="icofont-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="page">
+            <header id="header" class="fixed-top">
+                <div class="container d-flex align-items-center">
+
+                    <h1 class="logo mr-auto"><a href="home.aspx">
+                        <img src="assets/img/logo.png" style="max-height: 64px!important; float: left;">
+
+                        <div style="font-size: 22px; width: 431px; padding-top: 13px; padding-left: 75px;" class="logtxt">
+                            <div style="color: #9a221a;">Wildlife Crime Control Bureau</div>
+                            <div style="float: right; font-size: 13px; font-weight: normal; padding-right: 5px; padding-top: 5px;">Govt of India</div>
+                        </div>
+                    </a></h1>
+                    <nav class="nav-menu d-none d-lg-block">
+                        <ul>
+                            <li>
+                                <a href="Home.aspx">Home&nbsp;&nbsp; <span class="sr-only">(current)</span></a>
+                            </li>
+                        </ul>
+                    </nav>
+                    <a href="#appointment" class="appointment-btn scrollto" style="text-align: center; font-size: 16px; color: white;"><b>WCCB</b><span> Import
+                <br>
+                        Clearance System</span><span style="font-size: 14px;"> v1.0  </span></a>
+
+                </div>
+            </header>
+            <div style="clear: both;">
+            </div>
+            <div class="main" style="min-height: 700px; vertical-align: middle; margin-top: 15%;">
+                <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+            </div>
+
+            <div align="center" style="width: 100%;">
+                <div style="width: 980px; background-color: #FFFFFF; font-size: x-small; font-weight: bold">
+                    <table width="100%">
+                        <tr>
+                            <td align="left" style="width: 50%;">&nbsp;
+                            </td>
+                            <td align="right" style="width: 50%;">&nbsp;
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div style="clear: both;">
+            </div>
+            <footer id="footer">
+
+                <div class="container d-md-flex py-4">
+
+                    <div class="mr-md-auto text-center text-md-left">
+                        <div class="copyright">
+                            &copy; Copyright. All Rights Reserved. Designed by Logicsoft
+                        </div>
+                        <div class="credits">
+                        </div>
+                    </div>
+                    <div class="social-links text-center text-md-right pt-3 pt-md-0">
+                        <a href="#" class="twitter"><i class="bx bxl-twitter"></i></a>
+                        <a href="#" class="facebook"><i class="bx bxl-facebook"></i></a>
+                        <a href="#" class="instagram"><i class="bx bxl-instagram"></i></a>
+                        <a href="#" class="google-plus"><i class="bx bxl-skype"></i></a>
+                        <a href="#" class="linkedin"><i class="bx bxl-linkedin"></i></a>
+                    </div>
+                </div>
+            </footer>
+            <!-- End Footer -->
+
+            <%--<div id="preloader"></div>--%>
+            <a href="#" class="back-to-top"><i class="icofont-simple-up"></i></a>
+
+            <!-- Vendor JS Files -->
+            <%-- <script src="../assets/vendor/jquery/jquery.min.js"></script> -->
+        <script src="assets/vendor/jquery/jquery-ui.js"></script>--%>
+            <script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+            <script src="../assets/vendor/jquery.easing/jquery.easing.min.js"></script>
+            <script src="../assets/vendor/php-email-form/validate.js"></script>
+            <script src="../assets/vendor/venobox/venobox.min.js"></script>
+            <script src="../assets/vendor/waypoints/jquery.waypoints.min.js"></script>
+            <script src="../assets/vendor/counterup/counterup.min.js"></script>
+            <script src="../assets/vendor/owl.carousel/owl.carousel.min.js"></script>
+            <script src="../assets/vendor/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>
+
+            <!-- Template Main JS File -->
+            <script src="../assets/js/main.js"></script>
+    </form>
+    <script type="text/javascript">
+
+        var _gaq = _gaq || [];
+        _gaq.push(['_setAccount', 'UA-100722456-1']);
+        _gaq.push(['_trackPageview']);
+
+        (function () {
+            var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+            ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+            var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+        })();
+
+    </script>
+</body>
+
+</html>

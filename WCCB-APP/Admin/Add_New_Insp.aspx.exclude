@@ -1,0 +1,265 @@
+﻿<%@ Page Language="C#" MasterPageFile="~/SiteInner.master" AutoEventWireup="true" CodeFile="Add_New_Insp.aspx.cs" Inherits="Admin_Add_New_Insp" Title="Untitled Page" %>
+
+<asp:Content ID="Content1" ContentPlaceHolderID="ContentMainINSIDE" Runat="Server">
+<table width="100%">
+        <tr>
+            <td>
+                <table width="100%" style="height: 398px">
+                    <tr>
+                        <th colspan="2">
+                            <table width="30%" align="left">
+                                <tr>
+                                    <td valign="middle" align="left" height="25px">
+                                        Create Inspection Officers User(s)
+                                    </td>
+                                </tr>
+                            </table>
+                        </th>
+                    </tr>
+                    <tr>
+                        <td colspan="3" align="center">
+                            <asp:Label ID="lblMessage" runat="server" Font-Bold="True"
+                                ForeColor="#FF3300"></asp:Label>
+                            <br />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Initial
+                        </td>
+                        <td align="left">
+                            <asp:DropDownList ID="ddlInitial" runat="server">
+                                <asp:ListItem>Mr.</asp:ListItem>
+                                <asp:ListItem>Mrs.</asp:ListItem>
+                                <asp:ListItem>Miss</asp:ListItem>
+                            </asp:DropDownList>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            &nbsp;Name
+                        </td>
+                        <td align="left">
+                            <asp:TextBox ID="txtInsName" runat="server" Width="264px"></asp:TextBox>
+                            <asp:RequiredFieldValidator ID="RequiredFieldValidator3" runat="server" ErrorMessage="Inspector Name"
+                                ControlToValidate="txtInsName" Display="None" ValidationGroup="CreateNew"></asp:RequiredFieldValidator>
+                            <asp:RegularExpressionValidator ID="RegExpVal7" ValidationGroup="CreateNew" runat="server"
+                                ControlToValidate="txtInsName" ErrorMessage="Inspector Name should only contain alphabets"
+                                Display="None" ValidationExpression="[a-zA-Z\s\.]*"></asp:RegularExpressionValidator>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Designation
+                        </td>
+                        <td align="left">
+                            <asp:TextBox ID="txtInsDesignation" runat="server" Width="263px"></asp:TextBox>
+                            <asp:RequiredFieldValidator ID="RequiredFieldValidator4" runat="server" ErrorMessage="Designation"
+                                ControlToValidate="txtInsDesignation" Display="None" ValidationGroup="CreateNew"></asp:RequiredFieldValidator>
+                            <asp:RegularExpressionValidator ID="RegularExpressionValidator1" ValidationGroup="CreateNew"
+                                runat="server" ControlToValidate="txtInsDesignation" ErrorMessage="Inspector Designation should only contain alphabets"
+                                Display="None" ValidationExpression="[A-Za-z0-9\s\.\-\(\)\,\&]*"></asp:RegularExpressionValidator>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            City
+                        </td>
+                        <td align="left">
+                            <asp:TextBox ID="txtInsCityName" runat="server" Width="260px"></asp:TextBox>
+                            <asp:RequiredFieldValidator ID="RequiredFieldValidator1" runat="server" ErrorMessage="City Name"
+                                ControlToValidate="txtInsCityName" ValidationGroup="CreateNew" Display="None"></asp:RequiredFieldValidator>
+                            <asp:RegularExpressionValidator ID="RegularExpressionValidator2" ValidationGroup="CreateNew"
+                                runat="server" ControlToValidate="txtInsCityName" ErrorMessage="City Name should only contain alphabets"
+                                Display="None" ValidationExpression="[A-Za-z0-9\s\.\-\(\)\,\&]*"></asp:RegularExpressionValidator>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            State
+                        </td>
+                        <td align="left">
+                            <asp:DropDownList ID="ddlInsState" runat="server" OnSelectedIndexChanged="ddlState_SelectedIndexChanged"
+                                AutoPostBack="True">
+                            </asp:DropDownList>
+                            <asp:RequiredFieldValidator ValidationGroup="CreateNew" ID="RFCHA10" runat="server"
+                                ErrorMessage="Select State" Display="None" ControlToValidate="ddlInsState" InitialValue="0"></asp:RequiredFieldValidator>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            E-mail ID
+                        </td>
+                        <td align="left">
+                            <asp:TextBox ID="txtInsEmailID" runat="server" Width="260px"></asp:TextBox>
+                            <asp:RequiredFieldValidator ID="RequiredFieldValidator5" runat="server" ErrorMessage="E-mail ID"
+                                ControlToValidate="txtInsEmailID" ValidationGroup="CreateNew" Display="None"></asp:RequiredFieldValidator>
+                            <asp:RegularExpressionValidator ID="RegEmail" ValidationGroup="CreateNew" runat="server"
+                                ControlToValidate="txtInsEmailID" ErrorMessage="Email-ID not in correct format."
+                                Display="None" ValidationExpression="\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*"></asp:RegularExpressionValidator>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Phone
+                        </td>
+                        <td align="left">
+                            <asp:TextBox ID="txtInsPhone" runat="server" Width="260px"></asp:TextBox>
+                            <asp:RequiredFieldValidator ID="RequiredFieldValidator8" runat="server" ErrorMessage="Telephone No."
+                                ControlToValidate="txtInsPhone" ValidationGroup="CreateNew" Display="None"></asp:RequiredFieldValidator>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Mobile
+                        </td>
+                        <td align="left">
+                            <asp:TextBox ID="txtInsMobile" runat="server" Width="260px"
+                                MaxLength="10"></asp:TextBox>
+                            <asp:RequiredFieldValidator ID="RequiredFieldValidator9" runat="server" ErrorMessage="E-mail ID"
+                                ControlToValidate="txtInsMobile" ValidationGroup="CreateNew" Display="None"></asp:RequiredFieldValidator>
+                            <asp:RegularExpressionValidator ID="RegularEx4" ValidationGroup="CreateNew" runat="server"
+                                ControlToValidate="txtInsMobile" ErrorMessage="Mobile number should only 10 Digit numbers"
+                                Display="None" ValidationExpression="\d{10}"></asp:RegularExpressionValidator>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            FSSAI Officer Name
+                        </td>
+                        <td align="left">
+                            <asp:DropDownList ID="ddlAOName" runat="server">
+                            </asp:DropDownList>
+                            <asp:RequiredFieldValidator ValidationGroup="CreateNew" ID="RFCHA12" runat="server"
+                                ErrorMessage="Select Fssai Offcier Name" Display="None" ControlToValidate="ddlAOName"
+                                InitialValue="0"></asp:RequiredFieldValidator>
+                        </td>
+                    </tr>
+                    <tr id="Tr_User" runat="server">
+                        <td>
+                            User ID
+                        </td>
+                        <td align="left">
+                            <asp:TextBox ID="txtUserID" runat="server" Width="134px"></asp:TextBox>
+                            <asp:RequiredFieldValidator ID="RequiredFieldValidator6" runat="server" ErrorMessage="User ID"
+                                ControlToValidate="txtUserID" ValidationGroup="CreateNew" Display="None"></asp:RequiredFieldValidator>
+                        </td>
+                    </tr>
+                    <tr id="Tr_Pass" runat="server">
+                        <td>
+                            Password
+                        </td>
+                        <td align="left">
+                            <asp:TextBox ID="txtPassword" runat="server" TextMode="Password"
+                                Width="136px"></asp:TextBox>
+                            <asp:RequiredFieldValidator ID="RequiredFieldValidator7" runat="server" ErrorMessage="Password"
+                                ControlToValidate="txtPassword" ValidationGroup="CreateNew" Display="None"></asp:RequiredFieldValidator>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" align="center">
+                            <asp:ValidationSummary ID="ValidationSummary1" runat="server" HeaderText="The following field(s) are required: -"
+                                ShowMessageBox="True" ShowSummary="False" ValidationGroup="CreateNew" />
+                            <asp:Button ID="btnbutton" runat="server" CssClass="button" Text="Add New Inspector"
+                                ValidationGroup="CreateNew" OnClick="btnbutton_Click" Width="140px" Height="23px">
+                            </asp:Button>
+                            &nbsp;<asp:Button ID="BtnUpdate" runat="server" Text="Update Inspector" CssClass="button"
+                                OnClick="BtnUpdate_Click">
+                            </asp:Button>
+                            &nbsp<asp:Button ID="BtnHome" runat="server" Text="Home" CssClass="button" OnClick="BtnHome_Click">
+                            </asp:Button>
+                            <%--<asp:Button  />
+                            &nbsp;<asp:Button />
+                            &nbsp;<asp:Button/>--%>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <table width="30%" align="left">
+                    <tr>
+                        <td align="left" height="25px">
+                            List of Inspection Officer(s) in FSSAI
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <cc3:Grid AllowRecordSelection="false" ID="GVUsersAvailable" runat="server" AllowAddingRecords="false"
+                    AutoGenerateColumns="false" AllowColumnResizing="true" FolderStyle="~/Css/styles/premiere_blue"
+                    AllowMultiRecordAdding="false" CallbackMode="true" AllowGrouping="true" 
+                    onupdatecommand="GVUsersAvailable_UpdateCommand">
+                    <Columns>
+                        <cc3:Column HeaderText="Inspection Officer Name" DataField="InspOfficerName">
+                        </cc3:Column>
+                        <cc3:Column HeaderText="ID" DataField="ID" Visible="false">
+                        </cc3:Column>
+                        <cc3:Column HeaderText="InspOfficerID" DataField="InspOfficerID" Visible="false"> 
+                        </cc3:Column>
+                        <cc3:Column HeaderText="Designation" DataField="Designation">
+                        </cc3:Column>
+                        <cc3:Column HeaderText="City" DataField="City">
+                        </cc3:Column>
+                        <cc3:Column HeaderText="Email" DataField="Email">
+                        </cc3:Column>
+                        <cc3:Column HeaderText="Mobile" DataField="Mobile">
+                        </cc3:Column>                                             
+                        <cc3:Column HeaderText="Edit" AllowEdit="true">
+                        </cc3:Column>
+                    </Columns>
+                </cc3:Grid>
+                <%--<asp:GridView OnRowCommand="GVUsersAvailable_RowCommand"
+                    Height="105px" Width="879px" CssClass="mGrid" PagerStyle-CssClass="pgr" AlternatingRowStyle-CssClass="alt"
+                    OnRowDataBound="GVUsersAvailable_RowDataBound" OnRowEditing="GVUsersAvailable_RowEditing">
+                    <Columns>
+                        <asp:TemplateField HeaderText="Inspection Officer Name">
+                            <ItemTemplate>
+                                <asp:Label ID="lblID" runat="server" Visible="false" Text='<%#Eval("ID") %>'> </asp:Label>
+                                <asp:Label ID="lblInspID" runat="server" Visible="false" Text='<%#Eval("InspOfficerID") %>'> </asp:Label>
+                                <asp:Label ID="lblInsOfficerName" runat="server" Text='<%#Eval("InspOfficerName") %>'> </asp:Label>
+                            </ItemTemplate>
+                        </asp:TemplateField>
+                        <asp:TemplateField HeaderText="Designation">
+                            <ItemTemplate>
+                                <asp:Label ID="lblDesignation" runat="server" Text='<%#Eval("Designation") %>'></asp:Label>
+                            </ItemTemplate>
+                        </asp:TemplateField>
+                        <asp:TemplateField HeaderText="City">
+                            <ItemTemplate>
+                                <asp:Label ID="lblCity" runat="server" Text='<%#Eval("City") %>'></asp:Label>
+                            </ItemTemplate>
+                        </asp:TemplateField>
+                        <asp:TemplateField HeaderText="Email">
+                            <ItemTemplate>
+                                <asp:Label ID="lblEmail" runat="server" Text='<%#Eval("Email") %>'></asp:Label>
+                            </ItemTemplate>
+                        </asp:TemplateField>
+                        <asp:TemplateField HeaderText="Mobile">
+                            <ItemTemplate>
+                                <asp:Label ID="lblMobile" runat="server" Text='<%#Eval("Mobile") %>'></asp:Label>
+                            </ItemTemplate>
+                        </asp:TemplateField>
+                        <asp:TemplateField HeaderText="Active">
+                            <ItemTemplate>
+                                <asp:Label ID="lblActivationFlag" runat="server" Text='<%#Eval("ActivateFlag") %>'></asp:Label>
+                            </ItemTemplate>
+                        </asp:TemplateField>
+                        <asp:TemplateField HeaderText="Action">
+                            <ItemTemplate>
+                                <asp:LinkButton ID="lnkEdit" CommandName="Edit" runat="server" Text="Edit"></asp:LinkButton>
+                                &nbsp; || &nbsp;<asp:LinkButton ID="lnkBtnAction" CommandName="ActDct" runat="server"
+                                    Text='<%#Eval("status") %>'></asp:LinkButton>
+                            </ItemTemplate>
+                        </asp:TemplateField>
+                    </Columns>
+                </asp:GridView>--%>
+                <asp:Label ID="lblGVMessage" runat="server" Text=""></asp:Label>
+            </td>
+        </tr>
+    </table>
+</asp:Content>
+

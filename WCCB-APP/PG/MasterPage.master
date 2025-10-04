@@ -1,0 +1,172 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="MasterPage.master.cs" Inherits="MasterPage" %>
+
+<%@ Register Assembly="obout_Flyout2_NET" Namespace="OboutInc.Flyout2" TagPrefix="cc1" %>
+<%@ Register Src="~/HorizontalMenu.ascx" TagName="HorizontalMenu" TagPrefix="uc3" %>
+<%@ Register Src="~/AOMenu.ascx" TagName="AOMenu" TagPrefix="uc4" %>
+<%@ Register Src="~/MenuCHA.ascx" TagName="MenuCHA" TagPrefix="uc5" %>
+<%@ Register Src="~/MenuLAB.ascx" TagName="MenuLAB" TagPrefix="uc6" %>
+<%@ Register Src="~/MenuINS.ascx" TagName="MenuINS" TagPrefix="uc7" %>
+<%@ Register Src="~/MenuIMP.ascx" TagName="MenuIMP" TagPrefix="uc8" %>
+<%@ Register Src="~/MenuADM.ascx" TagName="MenuADM" TagPrefix="uc9" %>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>FSSAI : Food Import Clearance System</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=EmulateIE7" />
+    <link href="../Css/styleNew.css" rel="stylesheet" type="text/css" />
+    <link href="~/Css/style_elife1.css" rel="stylesheet" type="text/css" />
+    <link href="../Css/style_elife1.css" rel="stylesheet" type="text/css" />
+
+    <script src="../JS/encmd5.js" type="text/javascript"></script>
+
+    <script src="../JS/ModelPopup.js" type="text/javascript"></script>
+
+    <script src="../JS/JScript.js" type="text/javascript"></script>
+
+    <script src="../JS/date-picker.js" type="text/javascript"></script>
+
+    <script src="../JS/FusionCharts.js" type="text/javascript"></script>
+
+    <script src="../JS/Js_CapsLock.js" type="text/javascript"></script>
+
+</head>
+<body id="MPage" runat="server">
+    <form id="form1" runat="server">
+    <table width="100%" style="border: 2px solid #424242" align="center" cellspacing="0"
+        cellpadding="0">
+        <tr>
+            <td colspan="3" align="center">
+                <table width="100%" align="center" cellspacing="0" cellpadding="0" border="0">
+                    <tr>
+                        <td background="../Images/Header_importsBG.jpg" align="left">
+                            <asp:Image runat="server" ID="img" ImageUrl="~/Images/Header_importsL.jpg" />
+                        </td>
+                        <td background="../Images/Header_importsBG.jpg" align="center">
+                            &nbsp;&nbsp;<asp:Image runat="server" ID="Image1" ImageUrl="~/Images/Header_importsM.jpg" />
+                        </td>
+                        <td background="../Images/Header_importsBG.jpg" align="right">
+                            <asp:Image runat="server" ID="Image2" ImageUrl="~/Images/Header_importsR.jpg" />
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <%--<tr>
+            <td colspan="3" align="center">
+                     <asp:Image runat="server" ID="Image2" ImageUrl="~/Images/Headr.jpg" />
+            </td>
+        </tr>--%>
+        <tr>
+            <td align="left" colspan="2" style="width: 70%; font-family: Tahoma; font-size: smaller;">
+                <div id="div_Login" visible="false" runat="server" style="font-family: Cambria; font-size: small;
+                    color: #000099; font-weight: bold;">
+                    Logged in as :
+                    <asp:Label ID="lblLoggedinas" runat="server"></asp:Label>
+                    &nbsp;&nbsp;&nbsp; [<asp:HyperLink ID="lnk" runat="server" Font-Names="tahoma" Font-Size="Small"
+                        Font-Bold="True">HelpDesk</asp:HyperLink>]
+                </div>
+            </td>
+            <td align="right" style="width: 20%;">
+                <div style="font-family: Cambria; font-size: small; color: #000099; font-weight: bold;">
+                    <asp:HyperLink NavigateUrl="~/importsLogin/ChangePassword.aspx" runat="server">Change Password</asp:HyperLink>&nbsp;&nbsp;
+                    <asp:LinkButton runat="server" ID="lnk_Last_Login" Text="Last Login"></asp:LinkButton>&nbsp;&nbsp;
+                    <cc1:Flyout runat="server" AttachTo="lnk_Last_Login" ID="Flyout1" zIndex="20" Align="LEFT"
+                        Position="BOTTOM_LEFT" DelayTime="500">
+                        <table width="290px" height="100px" class="rowEditTable">
+                            <tr>
+                                <td>
+                                    <table width="290px" height="100px" cellpadding="0" cellspacing="0">
+                                        <tr>
+                                            <td align="center" class="tdText">
+                                                <fieldset style="width: 285px; height: 95px;">
+                                                    <legend>Your Last Login Details</legend>
+                                                    <table>
+                                                        <tr>
+                                                            <td>
+                                                                <asp:DataList runat="server" ID="dlt">
+                                                                    <ItemTemplate>
+                                                                        <asp:Label runat="server" ID="lbl" Text='<%#Bind("Last") %>'></asp:Label>
+                                                                    </ItemTemplate>
+                                                                </asp:DataList>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </fieldset>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+                    </cc1:Flyout>
+                    <%-- <script type="text/javascript" language="javascript">
+                        function js_clock() {
+                            var mydate = new Date()
+                            var year = mydate.getYear()
+                            if (year < 1000)
+                                year += 1900
+                            var day = mydate.getDay()
+                            var month = mydate.getMonth()
+                            var daym = mydate.getDate()
+                            if (daym < 10)
+                                daym = "0" + daym
+                            var dayarray = new Array("Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday")
+                            var montharray = new Array("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
+                            document.write("<style='width: 50%; font-family: Tahoma; font-size: normal; font-weight: bold;'><small><font color='000000' face='Arial' ><b>" + dayarray[day] + ", " + montharray[month] + " " + daym + ", " + year + "</b></font></small></style>")
+                        }
+                        js_clock();
+                    </script>--%>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3" style="width: 100%;" valign="top">
+                <uc3:HorizontalMenu ID="HorizontalMenu1" runat="server" />
+                <%--  <uc4:AOMenu ID="AoMenu" runat="server" Visible="false" />
+                <uc5:MenuCHA ID="menuCHA" runat="server" Visible="false" />
+                <center>
+                    <uc6:MenuLAB ID="menuLab" runat="server" Visible="false" />
+                </center>
+                    <uc7:MenuINS ID="menuIns" runat="server" Visible="false" />
+                <uc8:MenuIMP ID="menuImp" runat="server" Visible="false" />
+                <uc9:MenuADM ID="menuAdm" runat="server" Visible="false" />--%>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3">
+                <hr />
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3" align="center" valign="top" style="width: 100%;">
+                <asp:ContentPlaceHolder ID="ContentPlaceHolderMain" runat="server">
+                </asp:ContentPlaceHolder>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3" align="right" style="font-family: Tahoma; font-size: small; font-weight: bold;
+                color: #000066">
+                <hr />
+                <asp:Image runat="server" ID="arrow" AlternateText="img" Height="10" Width="34" ImageUrl="~/Images/hand_right.gif" />
+                Food Import Clearance, Support Number(s) : 011-65705552,64672224
+            </td>
+        </tr>
+    </table>
+    </form>
+
+    <script type="text/javascript">
+
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-100722456-1']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+    </script>
+
+</body>
+</html>

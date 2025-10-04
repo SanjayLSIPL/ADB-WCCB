@@ -1,0 +1,53 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Untitled Page</title>
+    <meta http-equiv="Content-type" content="text/html; charset=utf-8" />
+    <link href="CSS/validationEngine.jquery.css" rel="stylesheet" type="text/css" />
+    <link href="CSS/template.css" rel="stylesheet" type="text/css" />
+
+    <script src="JS/jquery-1.6.min.js" type="text/javascript"></script>
+
+    <script src="JS/languages/jquery.validationEngine-en.js" type="text/javascript"></script>
+
+    <script src="JS/jquery.validationEngine.js" type="text/javascript"></script>
+
+    <script>
+        jQuery(document).ready(function() {
+
+            jQuery("#formID").validationEngine();
+        });
+            
+    </script>
+
+</head>
+<body>
+    <p>
+        This demonstration shows the prompt position adjustments
+        <br />
+    </p>
+    <div id="test" class="test" style="width: 150px;">
+        This is a div element</div>
+    <form id="formID" class="formular" method="post" action="">
+    <fieldset>
+        <label>
+            <span>Fields are required : </span>
+            <input value="" class="validate[required,custom[email]]" type="text" name="req" id="req"
+                data-prompt-position="topRight:-70" />
+        </label>
+        <label>
+            <input value="" class="validate[required] text-input" type="text" name="req2" id="req2"
+                data-prompt-position="topRight:-30" />
+        </label>
+        <label>
+            <span>Additional info:</span>
+            <textarea class="validate[required]" id="add" style="width: 250px; height: 50px;"
+                data-prompt-position="bottomRight:-70,3"></textarea>
+        </label>
+        <br />
+        <br />
+    </fieldset>
+    <input class="submit" type="submit" value="Validate &amp; Send the form!" /><hr />
+    </form>
+</body>
+</html>

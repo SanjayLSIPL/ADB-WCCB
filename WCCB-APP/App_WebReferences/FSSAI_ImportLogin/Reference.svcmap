@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ID="4aae4206-a80f-4f1a-9a0d-93816ebe2067" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost:55170/FSSAI_ImportLogin.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="FSSAI_ImportLogin.xsd" MetadataType="Schema" ID="3b79ed99-0299-46ff-93b5-e06523c7a501" SourceId="1" SourceUrl="http://localhost:55170/FSSAI_ImportLogin.svc?xsd=xsd2" />
+    <MetadataFile FileName="FSSAI_ImportLogin.wsdl" MetadataType="Wsdl" ID="9c4bec2e-dcd9-416c-aab9-650083e43357" SourceId="1" SourceUrl="http://localhost:55170/FSSAI_ImportLogin.svc?wsdl" />
+    <MetadataFile FileName="FSSAI_ImportLogin1.xsd" MetadataType="Schema" ID="42cb2dad-a323-4c21-aaeb-aef6c743010a" SourceId="1" SourceUrl="http://localhost:55170/FSSAI_ImportLogin.svc?xsd=xsd3" />
+    <MetadataFile FileName="FSSAI_ImportLogin2.xsd" MetadataType="Schema" ID="6a1bcdaa-8ab6-4819-9950-7b9d5ce4dc53" SourceId="1" SourceUrl="http://localhost:55170/FSSAI_ImportLogin.svc?xsd=xsd0" />
+    <MetadataFile FileName="FSSAI_ImportLogin3.xsd" MetadataType="Schema" ID="04448a3f-93a6-4eb9-94e3-06c7395d4fe8" SourceId="1" SourceUrl="http://localhost:55170/FSSAI_ImportLogin.svc?xsd=xsd1" />
+    <MetadataFile FileName="FSSAI_ImportLogin.disco" MetadataType="Disco" ID="d22d4b8e-1d80-4747-81c1-5b8f7d557aee" SourceId="1" SourceUrl="http://localhost:55170/FSSAI_ImportLogin.svc?disco" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

@@ -1,0 +1,1085 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tns="http://tempuri.org/" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" name="IMPORTER" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://localhost:61393/IMPORTER.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://localhost:61393/IMPORTER.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://localhost:61393/IMPORTER.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/" />
+      <xsd:import schemaLocation="http://localhost:61393/IMPORTER.svc?xsd=xsd3" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IIMPORTER_DoWork_InputMessage">
+    <wsdl:part name="parameters" element="tns:DoWork" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_DoWork_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DoWorkResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_CreateNewUser_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreateNewUser" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_CreateNewUser_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreateNewUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_BindStates_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindStates" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_BindStates_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindStatesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_BindDistrict_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindDistrict" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_BindDistrict_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindDistrictResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_UpdateAOPersons_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateAOPersons" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_UpdateAOPersons_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateAOPersonsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_DeleteAOPersons_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteAOPersons" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_DeleteAOPersons_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteAOPersonsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_GetIECODEExist_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetIECODEExist" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_GetIECODEExist_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetIECODEExistResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_UpdateImporterLoginDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateImporterLoginDetails" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_UpdateImporterLoginDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateImporterLoginDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_BindApplicationListForClarifation_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplicationListForClarifation" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_BindApplicationListForClarifation_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplicationListForClarifationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_BindImporterApplicationForPayment_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindImporterApplicationForPayment" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_BindImporterApplicationForPayment_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindImporterApplicationForPaymentResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_BindImporterProfile_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindImporterProfile" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_BindImporterProfile_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindImporterProfileResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_BindReceipt_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindReceipt" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_BindReceipt_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindReceiptResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_BindAppOnHomePage_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindAppOnHomePage" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_BindAppOnHomePage_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindAppOnHomePageResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_BindIMPDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindIMPDetails" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_BindIMPDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindIMPDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_BindMasterDetails_forApp_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindMasterDetails_forApp" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_BindMasterDetails_forApp_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindMasterDetails_forAppResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_GetTempDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetTempDetails" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_GetTempDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetTempDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_GetDocsDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDocsDetails" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_GetDocsDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDocsDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_GetDocsDetails_IMP_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDocsDetails_IMP" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_GetDocsDetails_IMP_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDocsDetails_IMPResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_insert_Application_InputMessage">
+    <wsdl:part name="parameters" element="tns:insert_Application" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_insert_Application_OutputMessage">
+    <wsdl:part name="parameters" element="tns:insert_ApplicationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_BindApplications_NOC_Issued_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplications_NOC_Issued" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_BindApplications_NOC_Issued_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplications_NOC_IssuedResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_BindApplications_NOC_Rejected_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplications_NOC_Rejected" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_BindApplications_NOC_Rejected_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplications_NOC_RejectedResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_IMP_HOMEPAGE_InputMessage">
+    <wsdl:part name="parameters" element="tns:IMP_HOMEPAGE" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_IMP_HOMEPAGE_OutputMessage">
+    <wsdl:part name="parameters" element="tns:IMP_HOMEPAGEResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_BindApplicationStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplicationStatus" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_BindApplicationStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplicationStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_Bind_AssignedInspApplications_InputMessage">
+    <wsdl:part name="parameters" element="tns:Bind_AssignedInspApplications" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_Bind_AssignedInspApplications_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Bind_AssignedInspApplicationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_insert_TempApplication_InputMessage">
+    <wsdl:part name="parameters" element="tns:insert_TempApplication" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_insert_TempApplication_OutputMessage">
+    <wsdl:part name="parameters" element="tns:insert_TempApplicationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_GetDocumentDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDocumentDetails" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_GetDocumentDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDocumentDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_GetDocumentDetailsbyDocId_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDocumentDetailsbyDocId" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_GetDocumentDetailsbyDocId_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDocumentDetailsbyDocIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_InsertDocDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertDocDetails" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_InsertDocDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertDocDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_InsertComDocument_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertComDocument" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_InsertComDocument_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertComDocumentResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_DeleteDocument_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteDocument" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_DeleteDocument_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteDocumentResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_GetAcknowledgeAppointments_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAcknowledgeAppointments" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_GetAcknowledgeAppointments_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAcknowledgeAppointmentsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_UpdateAckAppointments_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateAckAppointments" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_UpdateAckAppointments_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateAckAppointmentsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_GetAppointmentDtls_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAppointmentDtls" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_GetAppointmentDtls_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAppointmentDtlsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_UpdateNewAppointment_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateNewAppointment" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_UpdateNewAppointment_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateNewAppointmentResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_GetAcknowledgedAppointments_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAcknowledgedAppointments" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_GetAcknowledgedAppointments_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAcknowledgedAppointmentsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_GetClarificationDoc_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetClarificationDoc" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_GetClarificationDoc_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetClarificationDocResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_GetComDocDtls_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetComDocDtls" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_GetComDocDtls_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetComDocDtlsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_InsertDocforClarification_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertDocforClarification" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_InsertDocforClarification_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertDocforClarificationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_DeleteDocforClarification_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteDocforClarification" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_DeleteDocforClarification_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteDocforClarificationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_UpdateDocforClarification_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateDocforClarification" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_UpdateDocforClarification_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateDocforClarificationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_UpdtComDocforClarification_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdtComDocforClarification" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_UpdtComDocforClarification_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdtComDocforClarificationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_BindApplications_NOC_IssuedSearch_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplications_NOC_IssuedSearch" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_BindApplications_NOC_IssuedSearch_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplications_NOC_IssuedSearchResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_BindApplications_NOC_RejectedSearch_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplications_NOC_RejectedSearch" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_BindApplications_NOC_RejectedSearch_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplications_NOC_RejectedSearchResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_InsertNewNocAppByImp_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertNewNocAppByImp" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_InsertNewNocAppByImp_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertNewNocAppByImpResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_GetRectDiscrepancy_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetRectDiscrepancy" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_GetRectDiscrepancy_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetRectDiscrepancyResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_UpdateDiscDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateDiscDetails" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_UpdateDiscDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateDiscDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_GetRejectedApp_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetRejectedApp" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_GetRejectedApp_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetRejectedAppResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_GetAppForClarify_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAppForClarify" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_GetAppForClarify_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAppForClarifyResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_ClearifiedByUser_InputMessage">
+    <wsdl:part name="parameters" element="tns:ClearifiedByUser" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_ClearifiedByUser_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ClearifiedByUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_ApplicationTracker_InputMessage">
+    <wsdl:part name="parameters" element="tns:ApplicationTracker" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_ApplicationTracker_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ApplicationTrackerResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_UpdateRejNewAppointment_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateRejNewAppointment" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_UpdateRejNewAppointment_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateRejNewAppointmentResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_UpdateRejAckAppointments_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateRejAckAppointments" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_UpdateRejAckAppointments_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateRejAckAppointmentsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_CkeckIECODE_InputMessage">
+    <wsdl:part name="parameters" element="tns:CkeckIECODE" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_CkeckIECODE_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CkeckIECODEResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_insert_Importer_InputMessage">
+    <wsdl:part name="parameters" element="tns:insert_Importer" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_insert_Importer_OutputMessage">
+    <wsdl:part name="parameters" element="tns:insert_ImporterResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_Bind_Importer_InputMessage">
+    <wsdl:part name="parameters" element="tns:Bind_Importer" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_Bind_Importer_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Bind_ImporterResponse" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_GetCFSLocation_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCFSLocation" />
+  </wsdl:message>
+  <wsdl:message name="IIMPORTER_GetCFSLocation_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCFSLocationResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IIMPORTER">
+    <wsdl:operation name="DoWork">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/DoWork" message="tns:IIMPORTER_DoWork_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/DoWorkResponse" message="tns:IIMPORTER_DoWork_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateNewUser">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/CreateNewUser" message="tns:IIMPORTER_CreateNewUser_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/CreateNewUserResponse" message="tns:IIMPORTER_CreateNewUser_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindStates">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/BindStates" message="tns:IIMPORTER_BindStates_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/BindStatesResponse" message="tns:IIMPORTER_BindStates_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindDistrict">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/BindDistrict" message="tns:IIMPORTER_BindDistrict_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/BindDistrictResponse" message="tns:IIMPORTER_BindDistrict_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateAOPersons">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/UpdateAOPersons" message="tns:IIMPORTER_UpdateAOPersons_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/UpdateAOPersonsResponse" message="tns:IIMPORTER_UpdateAOPersons_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteAOPersons">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/DeleteAOPersons" message="tns:IIMPORTER_DeleteAOPersons_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/DeleteAOPersonsResponse" message="tns:IIMPORTER_DeleteAOPersons_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetIECODEExist">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/GetIECODEExist" message="tns:IIMPORTER_GetIECODEExist_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/GetIECODEExistResponse" message="tns:IIMPORTER_GetIECODEExist_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateImporterLoginDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/UpdateImporterLoginDetails" message="tns:IIMPORTER_UpdateImporterLoginDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/UpdateImporterLoginDetailsResponse" message="tns:IIMPORTER_UpdateImporterLoginDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindApplicationListForClarifation">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/BindApplicationListForClarifation" message="tns:IIMPORTER_BindApplicationListForClarifation_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/BindApplicationListForClarifationResponse" message="tns:IIMPORTER_BindApplicationListForClarifation_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindImporterApplicationForPayment">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/BindImporterApplicationForPayment" message="tns:IIMPORTER_BindImporterApplicationForPayment_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/BindImporterApplicationForPaymentResponse" message="tns:IIMPORTER_BindImporterApplicationForPayment_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindImporterProfile">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/BindImporterProfile" message="tns:IIMPORTER_BindImporterProfile_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/BindImporterProfileResponse" message="tns:IIMPORTER_BindImporterProfile_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindReceipt">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/BindReceipt" message="tns:IIMPORTER_BindReceipt_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/BindReceiptResponse" message="tns:IIMPORTER_BindReceipt_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindAppOnHomePage">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/BindAppOnHomePage" message="tns:IIMPORTER_BindAppOnHomePage_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/BindAppOnHomePageResponse" message="tns:IIMPORTER_BindAppOnHomePage_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindIMPDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/BindIMPDetails" message="tns:IIMPORTER_BindIMPDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/BindIMPDetailsResponse" message="tns:IIMPORTER_BindIMPDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindMasterDetails_forApp">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/BindMasterDetails_forApp" message="tns:IIMPORTER_BindMasterDetails_forApp_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/BindMasterDetails_forAppResponse" message="tns:IIMPORTER_BindMasterDetails_forApp_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTempDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/GetTempDetails" message="tns:IIMPORTER_GetTempDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/GetTempDetailsResponse" message="tns:IIMPORTER_GetTempDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDocsDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/GetDocsDetails" message="tns:IIMPORTER_GetDocsDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/GetDocsDetailsResponse" message="tns:IIMPORTER_GetDocsDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDocsDetails_IMP">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/GetDocsDetails_IMP" message="tns:IIMPORTER_GetDocsDetails_IMP_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/GetDocsDetails_IMPResponse" message="tns:IIMPORTER_GetDocsDetails_IMP_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="insert_Application">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/insert_Application" message="tns:IIMPORTER_insert_Application_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/insert_ApplicationResponse" message="tns:IIMPORTER_insert_Application_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindApplications_NOC_Issued">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/BindApplications_NOC_Issued" message="tns:IIMPORTER_BindApplications_NOC_Issued_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/BindApplications_NOC_IssuedResponse" message="tns:IIMPORTER_BindApplications_NOC_Issued_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindApplications_NOC_Rejected">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/BindApplications_NOC_Rejected" message="tns:IIMPORTER_BindApplications_NOC_Rejected_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/BindApplications_NOC_RejectedResponse" message="tns:IIMPORTER_BindApplications_NOC_Rejected_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="IMP_HOMEPAGE">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/IMP_HOMEPAGE" message="tns:IIMPORTER_IMP_HOMEPAGE_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/IMP_HOMEPAGEResponse" message="tns:IIMPORTER_IMP_HOMEPAGE_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindApplicationStatus">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/BindApplicationStatus" message="tns:IIMPORTER_BindApplicationStatus_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/BindApplicationStatusResponse" message="tns:IIMPORTER_BindApplicationStatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Bind_AssignedInspApplications">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/Bind_AssignedInspApplications" message="tns:IIMPORTER_Bind_AssignedInspApplications_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/Bind_AssignedInspApplicationsResponse" message="tns:IIMPORTER_Bind_AssignedInspApplications_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="insert_TempApplication">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/insert_TempApplication" message="tns:IIMPORTER_insert_TempApplication_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/insert_TempApplicationResponse" message="tns:IIMPORTER_insert_TempApplication_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDocumentDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/GetDocumentDetails" message="tns:IIMPORTER_GetDocumentDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/GetDocumentDetailsResponse" message="tns:IIMPORTER_GetDocumentDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDocumentDetailsbyDocId">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/GetDocumentDetailsbyDocId" message="tns:IIMPORTER_GetDocumentDetailsbyDocId_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/GetDocumentDetailsbyDocIdResponse" message="tns:IIMPORTER_GetDocumentDetailsbyDocId_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertDocDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/InsertDocDetails" message="tns:IIMPORTER_InsertDocDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/InsertDocDetailsResponse" message="tns:IIMPORTER_InsertDocDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertComDocument">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/InsertComDocument" message="tns:IIMPORTER_InsertComDocument_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/InsertComDocumentResponse" message="tns:IIMPORTER_InsertComDocument_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteDocument">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/DeleteDocument" message="tns:IIMPORTER_DeleteDocument_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/DeleteDocumentResponse" message="tns:IIMPORTER_DeleteDocument_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAcknowledgeAppointments">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/GetAcknowledgeAppointments" message="tns:IIMPORTER_GetAcknowledgeAppointments_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/GetAcknowledgeAppointmentsResponse" message="tns:IIMPORTER_GetAcknowledgeAppointments_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateAckAppointments">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/UpdateAckAppointments" message="tns:IIMPORTER_UpdateAckAppointments_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/UpdateAckAppointmentsResponse" message="tns:IIMPORTER_UpdateAckAppointments_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAppointmentDtls">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/GetAppointmentDtls" message="tns:IIMPORTER_GetAppointmentDtls_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/GetAppointmentDtlsResponse" message="tns:IIMPORTER_GetAppointmentDtls_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateNewAppointment">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/UpdateNewAppointment" message="tns:IIMPORTER_UpdateNewAppointment_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/UpdateNewAppointmentResponse" message="tns:IIMPORTER_UpdateNewAppointment_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAcknowledgedAppointments">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/GetAcknowledgedAppointments" message="tns:IIMPORTER_GetAcknowledgedAppointments_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/GetAcknowledgedAppointmentsResponse" message="tns:IIMPORTER_GetAcknowledgedAppointments_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetClarificationDoc">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/GetClarificationDoc" message="tns:IIMPORTER_GetClarificationDoc_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/GetClarificationDocResponse" message="tns:IIMPORTER_GetClarificationDoc_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetComDocDtls">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/GetComDocDtls" message="tns:IIMPORTER_GetComDocDtls_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/GetComDocDtlsResponse" message="tns:IIMPORTER_GetComDocDtls_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertDocforClarification">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/InsertDocforClarification" message="tns:IIMPORTER_InsertDocforClarification_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/InsertDocforClarificationResponse" message="tns:IIMPORTER_InsertDocforClarification_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteDocforClarification">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/DeleteDocforClarification" message="tns:IIMPORTER_DeleteDocforClarification_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/DeleteDocforClarificationResponse" message="tns:IIMPORTER_DeleteDocforClarification_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDocforClarification">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/UpdateDocforClarification" message="tns:IIMPORTER_UpdateDocforClarification_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/UpdateDocforClarificationResponse" message="tns:IIMPORTER_UpdateDocforClarification_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdtComDocforClarification">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/UpdtComDocforClarification" message="tns:IIMPORTER_UpdtComDocforClarification_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/UpdtComDocforClarificationResponse" message="tns:IIMPORTER_UpdtComDocforClarification_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindApplications_NOC_IssuedSearch">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/BindApplications_NOC_IssuedSearch" message="tns:IIMPORTER_BindApplications_NOC_IssuedSearch_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/BindApplications_NOC_IssuedSearchResponse" message="tns:IIMPORTER_BindApplications_NOC_IssuedSearch_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindApplications_NOC_RejectedSearch">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/BindApplications_NOC_RejectedSearch" message="tns:IIMPORTER_BindApplications_NOC_RejectedSearch_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/BindApplications_NOC_RejectedSearchResponse" message="tns:IIMPORTER_BindApplications_NOC_RejectedSearch_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertNewNocAppByImp">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/InsertNewNocAppByImp" message="tns:IIMPORTER_InsertNewNocAppByImp_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/InsertNewNocAppByImpResponse" message="tns:IIMPORTER_InsertNewNocAppByImp_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRectDiscrepancy">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/GetRectDiscrepancy" message="tns:IIMPORTER_GetRectDiscrepancy_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/GetRectDiscrepancyResponse" message="tns:IIMPORTER_GetRectDiscrepancy_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDiscDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/UpdateDiscDetails" message="tns:IIMPORTER_UpdateDiscDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/UpdateDiscDetailsResponse" message="tns:IIMPORTER_UpdateDiscDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRejectedApp">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/GetRejectedApp" message="tns:IIMPORTER_GetRejectedApp_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/GetRejectedAppResponse" message="tns:IIMPORTER_GetRejectedApp_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAppForClarify">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/GetAppForClarify" message="tns:IIMPORTER_GetAppForClarify_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/GetAppForClarifyResponse" message="tns:IIMPORTER_GetAppForClarify_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ClearifiedByUser">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/ClearifiedByUser" message="tns:IIMPORTER_ClearifiedByUser_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/ClearifiedByUserResponse" message="tns:IIMPORTER_ClearifiedByUser_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ApplicationTracker">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/ApplicationTracker" message="tns:IIMPORTER_ApplicationTracker_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/ApplicationTrackerResponse" message="tns:IIMPORTER_ApplicationTracker_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateRejNewAppointment">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/UpdateRejNewAppointment" message="tns:IIMPORTER_UpdateRejNewAppointment_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/UpdateRejNewAppointmentResponse" message="tns:IIMPORTER_UpdateRejNewAppointment_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateRejAckAppointments">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/UpdateRejAckAppointments" message="tns:IIMPORTER_UpdateRejAckAppointments_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/UpdateRejAckAppointmentsResponse" message="tns:IIMPORTER_UpdateRejAckAppointments_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CkeckIECODE">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/CkeckIECODE" message="tns:IIMPORTER_CkeckIECODE_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/CkeckIECODEResponse" message="tns:IIMPORTER_CkeckIECODE_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="insert_Importer">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/insert_Importer" message="tns:IIMPORTER_insert_Importer_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/insert_ImporterResponse" message="tns:IIMPORTER_insert_Importer_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Bind_Importer">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/Bind_Importer" message="tns:IIMPORTER_Bind_Importer_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/Bind_ImporterResponse" message="tns:IIMPORTER_Bind_Importer_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCFSLocation">
+      <wsdl:input wsaw:Action="http://tempuri.org/IIMPORTER/GetCFSLocation" message="tns:IIMPORTER_GetCFSLocation_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IIMPORTER/GetCFSLocationResponse" message="tns:IIMPORTER_GetCFSLocation_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_IIMPORTER" type="tns:IIMPORTER">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="DoWork">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/DoWork" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateNewUser">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/CreateNewUser" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindStates">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/BindStates" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindDistrict">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/BindDistrict" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateAOPersons">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/UpdateAOPersons" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteAOPersons">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/DeleteAOPersons" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIECODEExist">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/GetIECODEExist" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateImporterLoginDetails">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/UpdateImporterLoginDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindApplicationListForClarifation">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/BindApplicationListForClarifation" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindImporterApplicationForPayment">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/BindImporterApplicationForPayment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindImporterProfile">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/BindImporterProfile" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindReceipt">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/BindReceipt" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindAppOnHomePage">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/BindAppOnHomePage" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindIMPDetails">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/BindIMPDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindMasterDetails_forApp">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/BindMasterDetails_forApp" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTempDetails">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/GetTempDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDocsDetails">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/GetDocsDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDocsDetails_IMP">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/GetDocsDetails_IMP" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="insert_Application">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/insert_Application" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindApplications_NOC_Issued">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/BindApplications_NOC_Issued" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindApplications_NOC_Rejected">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/BindApplications_NOC_Rejected" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IMP_HOMEPAGE">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/IMP_HOMEPAGE" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindApplicationStatus">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/BindApplicationStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Bind_AssignedInspApplications">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/Bind_AssignedInspApplications" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="insert_TempApplication">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/insert_TempApplication" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDocumentDetails">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/GetDocumentDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDocumentDetailsbyDocId">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/GetDocumentDetailsbyDocId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertDocDetails">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/InsertDocDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertComDocument">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/InsertComDocument" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteDocument">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/DeleteDocument" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAcknowledgeAppointments">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/GetAcknowledgeAppointments" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateAckAppointments">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/UpdateAckAppointments" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppointmentDtls">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/GetAppointmentDtls" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateNewAppointment">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/UpdateNewAppointment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAcknowledgedAppointments">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/GetAcknowledgedAppointments" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetClarificationDoc">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/GetClarificationDoc" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetComDocDtls">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/GetComDocDtls" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertDocforClarification">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/InsertDocforClarification" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteDocforClarification">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/DeleteDocforClarification" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDocforClarification">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/UpdateDocforClarification" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdtComDocforClarification">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/UpdtComDocforClarification" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindApplications_NOC_IssuedSearch">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/BindApplications_NOC_IssuedSearch" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindApplications_NOC_RejectedSearch">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/BindApplications_NOC_RejectedSearch" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertNewNocAppByImp">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/InsertNewNocAppByImp" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRectDiscrepancy">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/GetRectDiscrepancy" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDiscDetails">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/UpdateDiscDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRejectedApp">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/GetRejectedApp" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppForClarify">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/GetAppForClarify" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ClearifiedByUser">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/ClearifiedByUser" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ApplicationTracker">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/ApplicationTracker" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateRejNewAppointment">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/UpdateRejNewAppointment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateRejAckAppointments">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/UpdateRejAckAppointments" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CkeckIECODE">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/CkeckIECODE" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="insert_Importer">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/insert_Importer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Bind_Importer">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/Bind_Importer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCFSLocation">
+      <soap:operation soapAction="http://tempuri.org/IIMPORTER/GetCFSLocation" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="IMPORTER">
+    <wsdl:port name="BasicHttpBinding_IIMPORTER" binding="tns:BasicHttpBinding_IIMPORTER">
+      <soap:address location="http://localhost:61393/IMPORTER.svc" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

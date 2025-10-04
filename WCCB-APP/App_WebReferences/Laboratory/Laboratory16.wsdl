@@ -1,0 +1,934 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="Laboratory" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://localhost:63294/wcf-fssai/Laboratory.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://localhost:63294/wcf-fssai/Laboratory.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://localhost:63294/wcf-fssai/Laboratory.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/" />
+      <xsd:import schemaLocation="http://localhost:63294/wcf-fssai/Laboratory.svc?xsd=xsd3" />
+      <xsd:import schemaLocation="http://localhost:63294/wcf-fssai/Laboratory.svc?xsd=xsd4" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="ILaboratory_GetBioDtlsforClarify_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetBioDtlsforClarify" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_GetBioDtlsforClarify_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetBioDtlsforClarifyResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_UpdateTestDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateTestDetails" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_UpdateTestDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateTestDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_GetAnalysisRpt_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAnalysisRpt" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_GetAnalysisRpt_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAnalysisRptResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_InsertlabRpt_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertlabRpt" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_InsertlabRpt_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertlabRptResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_GetLabClarifiedDtls_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetLabClarifiedDtls" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_GetLabClarifiedDtls_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetLabClarifiedDtlsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_UpdtClarificationDtls_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdtClarificationDtls" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_UpdtClarificationDtls_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdtClarificationDtlsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_InserParameter_Old_InputMessage">
+    <wsdl:part name="parameters" element="tns:InserParameter_Old" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_InserParameter_Old_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InserParameter_OldResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_DelTestPara_Old_InputMessage">
+    <wsdl:part name="parameters" element="tns:DelTestPara_Old" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_DelTestPara_Old_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DelTestPara_OldResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_GetTestedPara_Old_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetTestedPara_Old" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_GetTestedPara_Old_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetTestedPara_OldResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_BindPendingResults1_Retest_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindPendingResults1_Retest" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_BindPendingResults1_Retest_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindPendingResults1_RetestResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_BindPendingResults1_SentClarification_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindPendingResults1_SentClarification" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_BindPendingResults1_SentClarification_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindPendingResults1_SentClarificationResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_GetGeneratedAnalysisRpt_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetGeneratedAnalysisRpt" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_GetGeneratedAnalysisRpt_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetGeneratedAnalysisRptResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_UpdateParmeterResult_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateParmeterResult" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_UpdateParmeterResult_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateParmeterResultResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_GetReTestedPara_Old_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetReTestedPara_Old" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_GetReTestedPara_Old_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetReTestedPara_OldResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_GetRetestTestedPara_Old_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetRetestTestedPara_Old" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_GetRetestTestedPara_Old_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetRetestTestedPara_OldResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_BindPandingAcknowledagement_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindPandingAcknowledagement" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_BindPandingAcknowledagement_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindPandingAcknowledagementResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_DoWork_InputMessage">
+    <wsdl:part name="parameters" element="tns:DoWork" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_DoWork_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DoWorkResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_BindApplicationdetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplicationdetails" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_BindApplicationdetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplicationdetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_BindSampleSentForPayement_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindSampleSentForPayement" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_BindSampleSentForPayement_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindSampleSentForPayementResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_BindSampleForPayment_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindSampleForPayment" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_BindSampleForPayment_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindSampleForPaymentResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_BindAllTested_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindAllTested" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_BindAllTested_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindAllTestedResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_BindaApplicationsInLab_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindaApplicationsInLab" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_BindaApplicationsInLab_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindaApplicationsInLabResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_BindPackType_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindPackType" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_BindPackType_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindPackTypeResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_InsertSampleAck_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertSampleAck" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_InsertSampleAck_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertSampleAckResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_BindPendingResults_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindPendingResults" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_BindPendingResults_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindPendingResultsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_BindPendingResults1_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindPendingResults1" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_BindPendingResults1_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindPendingResults1Response" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_BindTestToPerform_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindTestToPerform" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_BindTestToPerform_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindTestToPerformResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_InsertFileName_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertFileName" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_InsertFileName_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertFileNameResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_InsertResultFinal_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertResultFinal" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_InsertResultFinal_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertResultFinalResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_NewPaymentApplication_InputMessage">
+    <wsdl:part name="parameters" element="tns:NewPaymentApplication" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_NewPaymentApplication_OutputMessage">
+    <wsdl:part name="parameters" element="tns:NewPaymentApplicationResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_BindSampleNotFit_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindSampleNotFit" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_BindSampleNotFit_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindSampleNotFitResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_BindSampleNotFitDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindSampleNotFitDetails" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_BindSampleNotFitDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindSampleNotFitDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_InserParameter_InputMessage">
+    <wsdl:part name="parameters" element="tns:InserParameter" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_InserParameter_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InserParameterResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_GetTestedPara_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetTestedPara" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_GetTestedPara_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetTestedParaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_DelTestPara_InputMessage">
+    <wsdl:part name="parameters" element="tns:DelTestPara" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_DelTestPara_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DelTestParaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_BindDocs_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindDocs" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_BindDocs_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindDocsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_AddParameterAdvance_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddParameterAdvance" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_AddParameterAdvance_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddParameterAdvanceResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_GetProfileDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetProfileDetails" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_GetProfileDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetProfileDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_UpdateProfile_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateProfile" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_UpdateProfile_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateProfileResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_BindDeshBoard_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindDeshBoard" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_BindDeshBoard_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindDeshBoardResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_Insert_SignedPDF_InputMessage">
+    <wsdl:part name="parameters" element="tns:Insert_SignedPDF" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_Insert_SignedPDF_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Insert_SignedPDFResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_Delele_SignedPDF_InputMessage">
+    <wsdl:part name="parameters" element="tns:Delele_SignedPDF" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_Delele_SignedPDF_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Delele_SignedPDFResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_BindaApplicationsInLabsearch_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindaApplicationsInLabsearch" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_BindaApplicationsInLabsearch_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindaApplicationsInLabsearchResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_BindAllTestedSearch_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindAllTestedSearch" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_BindAllTestedSearch_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindAllTestedSearchResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_BindPendingResultsSearch_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindPendingResultsSearch" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_BindPendingResultsSearch_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindPendingResultsSearchResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_BindAllTestedForUploadFile_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindAllTestedForUploadFile" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_BindAllTestedForUploadFile_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindAllTestedForUploadFileResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_GetLabClarificationDtls_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetLabClarificationDtls" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_GetLabClarificationDtls_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetLabClarificationDtlsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_GetChemDtlsforClarify_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetChemDtlsforClarify" />
+  </wsdl:message>
+  <wsdl:message name="ILaboratory_GetChemDtlsforClarify_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetChemDtlsforClarifyResponse" />
+  </wsdl:message>
+  <wsdl:portType name="ILaboratory">
+    <wsdl:operation name="GetBioDtlsforClarify">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/GetBioDtlsforClarify" message="tns:ILaboratory_GetBioDtlsforClarify_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/GetBioDtlsforClarifyResponse" message="tns:ILaboratory_GetBioDtlsforClarify_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateTestDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/UpdateTestDetails" message="tns:ILaboratory_UpdateTestDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/UpdateTestDetailsResponse" message="tns:ILaboratory_UpdateTestDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAnalysisRpt">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/GetAnalysisRpt" message="tns:ILaboratory_GetAnalysisRpt_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/GetAnalysisRptResponse" message="tns:ILaboratory_GetAnalysisRpt_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertlabRpt">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/InsertlabRpt" message="tns:ILaboratory_InsertlabRpt_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/InsertlabRptResponse" message="tns:ILaboratory_InsertlabRpt_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLabClarifiedDtls">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/GetLabClarifiedDtls" message="tns:ILaboratory_GetLabClarifiedDtls_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/GetLabClarifiedDtlsResponse" message="tns:ILaboratory_GetLabClarifiedDtls_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdtClarificationDtls">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/UpdtClarificationDtls" message="tns:ILaboratory_UpdtClarificationDtls_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/UpdtClarificationDtlsResponse" message="tns:ILaboratory_UpdtClarificationDtls_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InserParameter_Old">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/InserParameter_Old" message="tns:ILaboratory_InserParameter_Old_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/InserParameter_OldResponse" message="tns:ILaboratory_InserParameter_Old_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DelTestPara_Old">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/DelTestPara_Old" message="tns:ILaboratory_DelTestPara_Old_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/DelTestPara_OldResponse" message="tns:ILaboratory_DelTestPara_Old_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTestedPara_Old">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/GetTestedPara_Old" message="tns:ILaboratory_GetTestedPara_Old_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/GetTestedPara_OldResponse" message="tns:ILaboratory_GetTestedPara_Old_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindPendingResults1_Retest">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/BindPendingResults1_Retest" message="tns:ILaboratory_BindPendingResults1_Retest_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/BindPendingResults1_RetestResponse" message="tns:ILaboratory_BindPendingResults1_Retest_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindPendingResults1_SentClarification">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/BindPendingResults1_SentClarification" message="tns:ILaboratory_BindPendingResults1_SentClarification_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/BindPendingResults1_SentClarificationResponse" message="tns:ILaboratory_BindPendingResults1_SentClarification_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetGeneratedAnalysisRpt">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/GetGeneratedAnalysisRpt" message="tns:ILaboratory_GetGeneratedAnalysisRpt_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/GetGeneratedAnalysisRptResponse" message="tns:ILaboratory_GetGeneratedAnalysisRpt_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateParmeterResult">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/UpdateParmeterResult" message="tns:ILaboratory_UpdateParmeterResult_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/UpdateParmeterResultResponse" message="tns:ILaboratory_UpdateParmeterResult_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetReTestedPara_Old">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/GetReTestedPara_Old" message="tns:ILaboratory_GetReTestedPara_Old_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/GetReTestedPara_OldResponse" message="tns:ILaboratory_GetReTestedPara_Old_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRetestTestedPara_Old">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/GetRetestTestedPara_Old" message="tns:ILaboratory_GetRetestTestedPara_Old_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/GetRetestTestedPara_OldResponse" message="tns:ILaboratory_GetRetestTestedPara_Old_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindPandingAcknowledagement">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/BindPandingAcknowledagement" message="tns:ILaboratory_BindPandingAcknowledagement_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/BindPandingAcknowledagementResponse" message="tns:ILaboratory_BindPandingAcknowledagement_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DoWork">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/DoWork" message="tns:ILaboratory_DoWork_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/DoWorkResponse" message="tns:ILaboratory_DoWork_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindApplicationdetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/BindApplicationdetails" message="tns:ILaboratory_BindApplicationdetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/BindApplicationdetailsResponse" message="tns:ILaboratory_BindApplicationdetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindSampleSentForPayement">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/BindSampleSentForPayement" message="tns:ILaboratory_BindSampleSentForPayement_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/BindSampleSentForPayementResponse" message="tns:ILaboratory_BindSampleSentForPayement_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindSampleForPayment">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/BindSampleForPayment" message="tns:ILaboratory_BindSampleForPayment_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/BindSampleForPaymentResponse" message="tns:ILaboratory_BindSampleForPayment_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindAllTested">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/BindAllTested" message="tns:ILaboratory_BindAllTested_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/BindAllTestedResponse" message="tns:ILaboratory_BindAllTested_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindaApplicationsInLab">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/BindaApplicationsInLab" message="tns:ILaboratory_BindaApplicationsInLab_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/BindaApplicationsInLabResponse" message="tns:ILaboratory_BindaApplicationsInLab_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindPackType">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/BindPackType" message="tns:ILaboratory_BindPackType_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/BindPackTypeResponse" message="tns:ILaboratory_BindPackType_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertSampleAck">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/InsertSampleAck" message="tns:ILaboratory_InsertSampleAck_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/InsertSampleAckResponse" message="tns:ILaboratory_InsertSampleAck_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindPendingResults">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/BindPendingResults" message="tns:ILaboratory_BindPendingResults_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/BindPendingResultsResponse" message="tns:ILaboratory_BindPendingResults_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindPendingResults1">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/BindPendingResults1" message="tns:ILaboratory_BindPendingResults1_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/BindPendingResults1Response" message="tns:ILaboratory_BindPendingResults1_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindTestToPerform">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/BindTestToPerform" message="tns:ILaboratory_BindTestToPerform_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/BindTestToPerformResponse" message="tns:ILaboratory_BindTestToPerform_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertFileName">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/InsertFileName" message="tns:ILaboratory_InsertFileName_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/InsertFileNameResponse" message="tns:ILaboratory_InsertFileName_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertResultFinal">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/InsertResultFinal" message="tns:ILaboratory_InsertResultFinal_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/InsertResultFinalResponse" message="tns:ILaboratory_InsertResultFinal_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="NewPaymentApplication">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/NewPaymentApplication" message="tns:ILaboratory_NewPaymentApplication_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/NewPaymentApplicationResponse" message="tns:ILaboratory_NewPaymentApplication_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindSampleNotFit">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/BindSampleNotFit" message="tns:ILaboratory_BindSampleNotFit_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/BindSampleNotFitResponse" message="tns:ILaboratory_BindSampleNotFit_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindSampleNotFitDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/BindSampleNotFitDetails" message="tns:ILaboratory_BindSampleNotFitDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/BindSampleNotFitDetailsResponse" message="tns:ILaboratory_BindSampleNotFitDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InserParameter">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/InserParameter" message="tns:ILaboratory_InserParameter_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/InserParameterResponse" message="tns:ILaboratory_InserParameter_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTestedPara">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/GetTestedPara" message="tns:ILaboratory_GetTestedPara_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/GetTestedParaResponse" message="tns:ILaboratory_GetTestedPara_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DelTestPara">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/DelTestPara" message="tns:ILaboratory_DelTestPara_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/DelTestParaResponse" message="tns:ILaboratory_DelTestPara_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindDocs">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/BindDocs" message="tns:ILaboratory_BindDocs_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/BindDocsResponse" message="tns:ILaboratory_BindDocs_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddParameterAdvance">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/AddParameterAdvance" message="tns:ILaboratory_AddParameterAdvance_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/AddParameterAdvanceResponse" message="tns:ILaboratory_AddParameterAdvance_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetProfileDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/GetProfileDetails" message="tns:ILaboratory_GetProfileDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/GetProfileDetailsResponse" message="tns:ILaboratory_GetProfileDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateProfile">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/UpdateProfile" message="tns:ILaboratory_UpdateProfile_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/UpdateProfileResponse" message="tns:ILaboratory_UpdateProfile_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindDeshBoard">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/BindDeshBoard" message="tns:ILaboratory_BindDeshBoard_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/BindDeshBoardResponse" message="tns:ILaboratory_BindDeshBoard_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Insert_SignedPDF">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/Insert_SignedPDF" message="tns:ILaboratory_Insert_SignedPDF_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/Insert_SignedPDFResponse" message="tns:ILaboratory_Insert_SignedPDF_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Delele_SignedPDF">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/Delele_SignedPDF" message="tns:ILaboratory_Delele_SignedPDF_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/Delele_SignedPDFResponse" message="tns:ILaboratory_Delele_SignedPDF_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindaApplicationsInLabsearch">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/BindaApplicationsInLabsearch" message="tns:ILaboratory_BindaApplicationsInLabsearch_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/BindaApplicationsInLabsearchResponse" message="tns:ILaboratory_BindaApplicationsInLabsearch_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindAllTestedSearch">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/BindAllTestedSearch" message="tns:ILaboratory_BindAllTestedSearch_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/BindAllTestedSearchResponse" message="tns:ILaboratory_BindAllTestedSearch_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindPendingResultsSearch">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/BindPendingResultsSearch" message="tns:ILaboratory_BindPendingResultsSearch_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/BindPendingResultsSearchResponse" message="tns:ILaboratory_BindPendingResultsSearch_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindAllTestedForUploadFile">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/BindAllTestedForUploadFile" message="tns:ILaboratory_BindAllTestedForUploadFile_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/BindAllTestedForUploadFileResponse" message="tns:ILaboratory_BindAllTestedForUploadFile_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLabClarificationDtls">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/GetLabClarificationDtls" message="tns:ILaboratory_GetLabClarificationDtls_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/GetLabClarificationDtlsResponse" message="tns:ILaboratory_GetLabClarificationDtls_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetChemDtlsforClarify">
+      <wsdl:input wsaw:Action="http://tempuri.org/ILaboratory/GetChemDtlsforClarify" message="tns:ILaboratory_GetChemDtlsforClarify_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ILaboratory/GetChemDtlsforClarifyResponse" message="tns:ILaboratory_GetChemDtlsforClarify_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_ILaboratory" type="tns:ILaboratory">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetBioDtlsforClarify">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/GetBioDtlsforClarify" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateTestDetails">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/UpdateTestDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAnalysisRpt">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/GetAnalysisRpt" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertlabRpt">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/InsertlabRpt" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLabClarifiedDtls">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/GetLabClarifiedDtls" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdtClarificationDtls">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/UpdtClarificationDtls" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InserParameter_Old">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/InserParameter_Old" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DelTestPara_Old">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/DelTestPara_Old" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTestedPara_Old">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/GetTestedPara_Old" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindPendingResults1_Retest">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/BindPendingResults1_Retest" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindPendingResults1_SentClarification">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/BindPendingResults1_SentClarification" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGeneratedAnalysisRpt">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/GetGeneratedAnalysisRpt" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateParmeterResult">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/UpdateParmeterResult" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetReTestedPara_Old">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/GetReTestedPara_Old" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRetestTestedPara_Old">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/GetRetestTestedPara_Old" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindPandingAcknowledagement">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/BindPandingAcknowledagement" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DoWork">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/DoWork" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindApplicationdetails">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/BindApplicationdetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindSampleSentForPayement">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/BindSampleSentForPayement" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindSampleForPayment">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/BindSampleForPayment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindAllTested">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/BindAllTested" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindaApplicationsInLab">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/BindaApplicationsInLab" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindPackType">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/BindPackType" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertSampleAck">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/InsertSampleAck" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindPendingResults">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/BindPendingResults" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindPendingResults1">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/BindPendingResults1" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindTestToPerform">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/BindTestToPerform" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertFileName">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/InsertFileName" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertResultFinal">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/InsertResultFinal" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NewPaymentApplication">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/NewPaymentApplication" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindSampleNotFit">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/BindSampleNotFit" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindSampleNotFitDetails">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/BindSampleNotFitDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InserParameter">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/InserParameter" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTestedPara">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/GetTestedPara" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DelTestPara">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/DelTestPara" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindDocs">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/BindDocs" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddParameterAdvance">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/AddParameterAdvance" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetProfileDetails">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/GetProfileDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateProfile">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/UpdateProfile" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindDeshBoard">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/BindDeshBoard" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Insert_SignedPDF">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/Insert_SignedPDF" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Delele_SignedPDF">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/Delele_SignedPDF" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindaApplicationsInLabsearch">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/BindaApplicationsInLabsearch" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindAllTestedSearch">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/BindAllTestedSearch" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindPendingResultsSearch">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/BindPendingResultsSearch" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindAllTestedForUploadFile">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/BindAllTestedForUploadFile" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLabClarificationDtls">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/GetLabClarificationDtls" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetChemDtlsforClarify">
+      <soap:operation soapAction="http://tempuri.org/ILaboratory/GetChemDtlsforClarify" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Laboratory">
+    <wsdl:port name="BasicHttpBinding_ILaboratory" binding="tns:BasicHttpBinding_ILaboratory">
+      <soap:address location="http://localhost:63294/wcf-fssai/Laboratory.svc" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="Customs" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://localhost:63294/wcf-fssai/Customs.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://localhost:63294/wcf-fssai/Customs.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://localhost:63294/wcf-fssai/Customs.svc?xsd=xsd2" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="ICustoms_DoWork_InputMessage">
+    <wsdl:part name="parameters" element="tns:DoWork" />
+  </wsdl:message>
+  <wsdl:message name="ICustoms_DoWork_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DoWorkResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICustoms_GetNOCList_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetNOCList" />
+  </wsdl:message>
+  <wsdl:message name="ICustoms_GetNOCList_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetNOCListResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICustoms_GetNOCByBOE_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetNOCByBOE" />
+  </wsdl:message>
+  <wsdl:message name="ICustoms_GetNOCByBOE_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetNOCByBOEResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICustoms_GetNOC1List_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetNOC1List" />
+  </wsdl:message>
+  <wsdl:message name="ICustoms_GetNOC1List_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetNOC1ListResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICustoms_GetNOC2List_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetNOC2List" />
+  </wsdl:message>
+  <wsdl:message name="ICustoms_GetNOC2List_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetNOC2ListResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICustoms_GetRECENTList_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetRECENTList" />
+  </wsdl:message>
+  <wsdl:message name="ICustoms_GetRECENTList_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetRECENTListResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICustoms_GetNOCPList_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetNOCPList" />
+  </wsdl:message>
+  <wsdl:message name="ICustoms_GetNOCPList_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetNOCPListResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICustoms_GetNOCByNOCNO_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetNOCByNOCNO" />
+  </wsdl:message>
+  <wsdl:message name="ICustoms_GetNOCByNOCNO_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetNOCByNOCNOResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICustoms_GetAllAppByPortId_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAllAppByPortId" />
+  </wsdl:message>
+  <wsdl:message name="ICustoms_GetAllAppByPortId_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAllAppByPortIdResponse" />
+  </wsdl:message>
+  <wsdl:portType name="ICustoms">
+    <wsdl:operation name="DoWork">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICustoms/DoWork" message="tns:ICustoms_DoWork_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICustoms/DoWorkResponse" message="tns:ICustoms_DoWork_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNOCList">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICustoms/GetNOCList" message="tns:ICustoms_GetNOCList_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICustoms/GetNOCListResponse" message="tns:ICustoms_GetNOCList_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNOCByBOE">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICustoms/GetNOCByBOE" message="tns:ICustoms_GetNOCByBOE_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICustoms/GetNOCByBOEResponse" message="tns:ICustoms_GetNOCByBOE_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNOC1List">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICustoms/GetNOC1List" message="tns:ICustoms_GetNOC1List_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICustoms/GetNOC1ListResponse" message="tns:ICustoms_GetNOC1List_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNOC2List">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICustoms/GetNOC2List" message="tns:ICustoms_GetNOC2List_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICustoms/GetNOC2ListResponse" message="tns:ICustoms_GetNOC2List_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRECENTList">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICustoms/GetRECENTList" message="tns:ICustoms_GetRECENTList_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICustoms/GetRECENTListResponse" message="tns:ICustoms_GetRECENTList_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNOCPList">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICustoms/GetNOCPList" message="tns:ICustoms_GetNOCPList_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICustoms/GetNOCPListResponse" message="tns:ICustoms_GetNOCPList_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNOCByNOCNO">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICustoms/GetNOCByNOCNO" message="tns:ICustoms_GetNOCByNOCNO_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICustoms/GetNOCByNOCNOResponse" message="tns:ICustoms_GetNOCByNOCNO_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllAppByPortId">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICustoms/GetAllAppByPortId" message="tns:ICustoms_GetAllAppByPortId_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICustoms/GetAllAppByPortIdResponse" message="tns:ICustoms_GetAllAppByPortId_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_ICustoms" type="tns:ICustoms">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="DoWork">
+      <soap:operation soapAction="http://tempuri.org/ICustoms/DoWork" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNOCList">
+      <soap:operation soapAction="http://tempuri.org/ICustoms/GetNOCList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNOCByBOE">
+      <soap:operation soapAction="http://tempuri.org/ICustoms/GetNOCByBOE" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNOC1List">
+      <soap:operation soapAction="http://tempuri.org/ICustoms/GetNOC1List" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNOC2List">
+      <soap:operation soapAction="http://tempuri.org/ICustoms/GetNOC2List" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRECENTList">
+      <soap:operation soapAction="http://tempuri.org/ICustoms/GetRECENTList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNOCPList">
+      <soap:operation soapAction="http://tempuri.org/ICustoms/GetNOCPList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNOCByNOCNO">
+      <soap:operation soapAction="http://tempuri.org/ICustoms/GetNOCByNOCNO" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllAppByPortId">
+      <soap:operation soapAction="http://tempuri.org/ICustoms/GetAllAppByPortId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Customs">
+    <wsdl:port name="BasicHttpBinding_ICustoms" binding="tns:BasicHttpBinding_ICustoms">
+      <soap:address location="http://localhost:63294/wcf-fssai/Customs.svc" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="2588607c-0a12-407d-9ca4-d5f685697d5e" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost:50503/ReTest.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="ReTest.wsdl" MetadataType="Wsdl" ID="33f36d2f-494e-4472-bf63-298dbb4fc8d5" SourceId="1" SourceUrl="http://localhost:50503/ReTest.svc?wsdl" />
+    <MetadataFile FileName="ReTest.xsd" MetadataType="Schema" ID="6ed34b08-95a8-4efb-82b7-d71f00206caf" SourceId="1" SourceUrl="http://localhost:50503/ReTest.svc?xsd=xsd1" />
+    <MetadataFile FileName="ReTest1.xsd" MetadataType="Schema" ID="932e3c91-2917-40c2-bf60-fd8cc5b81d9f" SourceId="1" SourceUrl="http://localhost:50503/ReTest.svc?xsd=xsd0" />
+    <MetadataFile FileName="ReTest.disco" MetadataType="Disco" ID="75e459a6-35d1-4ddb-8523-74c4fb2aaa0b" SourceId="1" SourceUrl="http://localhost:50503/ReTest.svc?disco" />
+    <MetadataFile FileName="ReTest2.xsd" MetadataType="Schema" ID="47ba9e4a-8681-40ca-9b1a-d4386aad6e7b" SourceId="1" SourceUrl="http://localhost:50503/ReTest.svc?xsd=xsd2" />
+    <MetadataFile FileName="ReTest3.xsd" MetadataType="Schema" ID="5d8c6a3a-5308-4620-a334-9df8e75a3023" SourceId="1" SourceUrl="http://localhost:50503/ReTest.svc?xsd=xsd3" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

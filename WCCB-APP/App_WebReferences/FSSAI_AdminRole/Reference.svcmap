@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="21987691-8751-40ce-9652-b3fce0b30b5e" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost:50736/wcf-fssai/FSSAI_AdminRole.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="FSSAI_AdminRole3.wsdl" MetadataType="Wsdl" ID="4afd35af-b39a-4269-a6b1-5fa0ea48f645" SourceId="1" SourceUrl="http://localhost:50736/wcf-fssai/FSSAI_AdminRole.svc?wsdl" />
+    <MetadataFile FileName="FSSAI_AdminRole11.xsd" MetadataType="Schema" ID="ec06ad15-c02c-456e-a8d2-aa7dda09fec7" SourceId="1" SourceUrl="http://localhost:50736/wcf-fssai/FSSAI_AdminRole.svc?xsd=xsd4" />
+    <MetadataFile FileName="FSSAI_AdminRole12.xsd" MetadataType="Schema" ID="9a236c78-f6c7-43ca-b653-68dcc2e6865b" SourceId="1" SourceUrl="http://localhost:50736/wcf-fssai/FSSAI_AdminRole.svc?xsd=xsd2" />
+    <MetadataFile FileName="FSSAI_AdminRole3.disco" MetadataType="Disco" ID="3b14812b-a313-4582-a833-616c21d32569" SourceId="1" SourceUrl="http://localhost:50736/wcf-fssai/FSSAI_AdminRole.svc?disco" />
+    <MetadataFile FileName="FSSAI_AdminRole13.xsd" MetadataType="Schema" ID="f7b4201e-4329-4b34-9286-138bd496b64a" SourceId="1" SourceUrl="http://localhost:50736/wcf-fssai/FSSAI_AdminRole.svc?xsd=xsd0" />
+    <MetadataFile FileName="FSSAI_AdminRole14.xsd" MetadataType="Schema" ID="4d9550a7-0e18-4308-8f56-34d84bbbcc90" SourceId="1" SourceUrl="http://localhost:50736/wcf-fssai/FSSAI_AdminRole.svc?xsd=xsd1" />
+    <MetadataFile FileName="FSSAI_AdminRole15.xsd" MetadataType="Schema" ID="cd91bf31-2d0f-4b61-9986-69cbeb02a4d5" SourceId="1" SourceUrl="http://localhost:50736/wcf-fssai/FSSAI_AdminRole.svc?xsd=xsd3" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

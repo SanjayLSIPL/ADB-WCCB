@@ -1,0 +1,3403 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tns="http://tempuri.org/" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" name="CHA" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://localhost:61393/CHA.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://localhost:61393/CHA.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://localhost:61393/CHA.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/" />
+      <xsd:import schemaLocation="http://localhost:61393/CHA.svc?xsd=xsd3" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="ICHA_Update_PADR_ClarifiedApp_InputMessage">
+    <wsdl:part name="parameters" element="tns:Update_PADR_ClarifiedApp" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Update_PADR_ClarifiedApp_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Update_PADR_ClarifiedAppResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_insert_Specimen_Copy_InputMessage">
+    <wsdl:part name="parameters" element="tns:insert_Specimen_Copy" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_insert_Specimen_Copy_OutputMessage">
+    <wsdl:part name="parameters" element="tns:insert_Specimen_CopyResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Delete_Specimen_Copy_InputMessage">
+    <wsdl:part name="parameters" element="tns:Delete_Specimen_Copy" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Delete_Specimen_Copy_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Delete_Specimen_CopyResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Delete_ProductVsDocuments_InputMessage">
+    <wsdl:part name="parameters" element="tns:Delete_ProductVsDocuments" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Delete_ProductVsDocuments_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Delete_ProductVsDocumentsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetAutoCompleteData_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAutoCompleteData" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetAutoCompleteData_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAutoCompleteDataResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BOEUpdateFIPS_InputMessage">
+    <wsdl:part name="parameters" element="tns:BOEUpdateFIPS" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BOEUpdateFIPS_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BOEUpdateFIPSResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Check_DupliacteBoE_Draft_InputMessage">
+    <wsdl:part name="parameters" element="tns:Check_DupliacteBoE_Draft" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Check_DupliacteBoE_Draft_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Check_DupliacteBoE_DraftResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindHomePageDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindHomePageDetails" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindHomePageDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindHomePageDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Get_RefNo_InputMessage">
+    <wsdl:part name="parameters" element="tns:Get_RefNo" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Get_RefNo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Get_RefNoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Delete_RefNoApplication_InputMessage">
+    <wsdl:part name="parameters" element="tns:Delete_RefNoApplication" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Delete_RefNoApplication_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Delete_RefNoApplicationResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Get_StorageTypes_InputMessage">
+    <wsdl:part name="parameters" element="tns:Get_StorageTypes" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Get_StorageTypes_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Get_StorageTypesResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetdeadApplication_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetdeadApplication" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetdeadApplication_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetdeadApplicationResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetdeadApplication_INS_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetdeadApplication_INS" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetdeadApplication_INS_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetdeadApplication_INSResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Delete_EUB_TempDocumentDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:Delete_EUB_TempDocumentDetails" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Delete_EUB_TempDocumentDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Delete_EUB_TempDocumentDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetAcknowledgeAppointments_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAcknowledgeAppointments" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetAcknowledgeAppointments_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAcknowledgeAppointmentsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_UpdateAckAppointments_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateAckAppointments" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_UpdateAckAppointments_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateAckAppointmentsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetAppointmentDtls_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAppointmentDtls" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetAppointmentDtls_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAppointmentDtlsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_UpdateNewAppointment_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateNewAppointment" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_UpdateNewAppointment_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateNewAppointmentResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetAcknowledgedAppointments_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAcknowledgedAppointments" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetAcknowledgedAppointments_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAcknowledgedAppointmentsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetRectDiscrepancy_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetRectDiscrepancy" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetRectDiscrepancy_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetRectDiscrepancyResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_UpdateDiscDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateDiscDetails" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_UpdateDiscDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateDiscDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindApplications_NOC_IssuedSearch_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplications_NOC_IssuedSearch" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindApplications_NOC_IssuedSearch_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplications_NOC_IssuedSearchResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindApplications_NOC_RejectedSearch_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplications_NOC_RejectedSearch" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindApplications_NOC_RejectedSearch_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplications_NOC_RejectedSearchResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Get_PaidAppDetailsSearch_InputMessage">
+    <wsdl:part name="parameters" element="tns:Get_PaidAppDetailsSearch" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Get_PaidAppDetailsSearch_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Get_PaidAppDetailsSearchResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetRejectedApp_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetRejectedApp" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetRejectedApp_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetRejectedAppResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_DeletTempDocDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeletTempDocDetails" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_DeletTempDocDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeletTempDocDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetAppntDtls_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAppntDtls" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetAppntDtls_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAppntDtlsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetIECodeforDoc_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetIECodeforDoc" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetIECodeforDoc_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetIECodeforDocResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetComDocDtlsOfCHA_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetComDocDtlsOfCHA" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetComDocDtlsOfCHA_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetComDocDtlsOfCHAResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetDocDtlsByIECode_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDocDtlsByIECode" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetDocDtlsByIECode_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDocDtlsByIECodeResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindDetailsforProduct_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindDetailsforProduct" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindDetailsforProduct_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindDetailsforProductResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Update_ProductDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:Update_ProductDetails" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Update_ProductDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Update_ProductDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindDetailsforProductInBulk_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindDetailsforProductInBulk" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindDetailsforProductInBulk_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindDetailsforProductInBulkResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Delete_DocumentInClarificatin_InputMessage">
+    <wsdl:part name="parameters" element="tns:Delete_DocumentInClarificatin" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Delete_DocumentInClarificatin_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Delete_DocumentInClarificatinResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Update_ImporterInClarificatin_InputMessage">
+    <wsdl:part name="parameters" element="tns:Update_ImporterInClarificatin" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Update_ImporterInClarificatin_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Update_ImporterInClarificatinResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_CheckDuplicateDraftNo_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckDuplicateDraftNo" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_CheckDuplicateDraftNo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckDuplicateDraftNoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_ListReturnSample_InputMessage">
+    <wsdl:part name="parameters" element="tns:ListReturnSample" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_ListReturnSample_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ListReturnSampleResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_ReturnSampleProcess_InputMessage">
+    <wsdl:part name="parameters" element="tns:ReturnSampleProcess" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_ReturnSampleProcess_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ReturnSampleProcessResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_UpdateSampeCollect_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateSampeCollect" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_UpdateSampeCollect_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateSampeCollectResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_ListReturnSampleSearch_InputMessage">
+    <wsdl:part name="parameters" element="tns:ListReturnSampleSearch" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_ListReturnSampleSearch_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ListReturnSampleSearchResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_insert_ProductVsDocument_InputMessage">
+    <wsdl:part name="parameters" element="tns:insert_ProductVsDocument" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_insert_ProductVsDocument_OutputMessage">
+    <wsdl:part name="parameters" element="tns:insert_ProductVsDocumentResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Delete_TempProductDocument_InputMessage">
+    <wsdl:part name="parameters" element="tns:Delete_TempProductDocument" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Delete_TempProductDocument_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Delete_TempProductDocumentResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Delete_ProductDocument_InputMessage">
+    <wsdl:part name="parameters" element="tns:Delete_ProductDocument" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Delete_ProductDocument_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Delete_ProductDocumentResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Update_ProductVsDocument_InputMessage">
+    <wsdl:part name="parameters" element="tns:Update_ProductVsDocument" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Update_ProductVsDocument_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Update_ProductVsDocumentResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_CheckDuplicateBOE_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckDuplicateBOE" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_CheckDuplicateBOE_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckDuplicateBOEResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_UpdateDocforClarificationInBulk_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateDocforClarificationInBulk" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_UpdateDocforClarificationInBulk_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateDocforClarificationInBulkResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetAppClarifyByConsId_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAppClarifyByConsId" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetAppClarifyByConsId_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAppClarifyByConsIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindListToUpdateKBE_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindListToUpdateKBE" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindListToUpdateKBE_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindListToUpdateKBEResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Select_KBOE_LogByCID_InputMessage">
+    <wsdl:part name="parameters" element="tns:Select_KBOE_LogByCID" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Select_KBOE_LogByCID_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Select_KBOE_LogByCIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Insert_BillOfentry_Log_InputMessage">
+    <wsdl:part name="parameters" element="tns:Insert_BillOfentry_Log" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Insert_BillOfentry_Log_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Insert_BillOfentry_LogResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindListWithoutBOE_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindListWithoutBOE" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindListWithoutBOE_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindListWithoutBOEResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetBOEBYConsignmnetId_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetBOEBYConsignmnetId" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetBOEBYConsignmnetId_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetBOEBYConsignmnetIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_UpdateBOE_Log_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateBOE_Log" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_UpdateBOE_Log_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateBOE_LogResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BOEForClarification_InputMessage">
+    <wsdl:part name="parameters" element="tns:BOEForClarification" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BOEForClarification_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BOEForClarificationResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindPGDetailsForConsignment_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindPGDetailsForConsignment" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindPGDetailsForConsignment_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindPGDetailsForConsignmentResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindReceiptPG_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindReceiptPG" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindReceiptPG_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindReceiptPGResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_DeleteMerchantLogDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteMerchantLogDetails" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_DeleteMerchantLogDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteMerchantLogDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Insert_MerchantTranLog_details_InputMessage">
+    <wsdl:part name="parameters" element="tns:Insert_MerchantTranLog_details" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Insert_MerchantTranLog_details_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Insert_MerchantTranLog_detailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Insert_SBIMerchantTranLog_details_InputMessage">
+    <wsdl:part name="parameters" element="tns:Insert_SBIMerchantTranLog_details" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Insert_SBIMerchantTranLog_details_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Insert_SBIMerchantTranLog_detailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_CheckDuplicateBOEByConsID_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckDuplicateBOEByConsID" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_CheckDuplicateBOEByConsID_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckDuplicateBOEByConsIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_CheckCHALicenceValidity_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckCHALicenceValidity" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_CheckCHALicenceValidity_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckCHALicenceValidityResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_CHAApplicationForApprovalRejection_InputMessage">
+    <wsdl:part name="parameters" element="tns:CHAApplicationForApprovalRejection" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_CHAApplicationForApprovalRejection_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CHAApplicationForApprovalRejectionResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_UpdateUserProfile_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateUserProfile" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_UpdateUserProfile_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateUserProfileResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindEditInfoDtls_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindEditInfoDtls" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindEditInfoDtls_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindEditInfoDtlsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_InsertEditInfoDtls_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertEditInfoDtls" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_InsertEditInfoDtls_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertEditInfoDtlsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_DeleteIGMDoc_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteIGMDoc" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_DeleteIGMDoc_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteIGMDocResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Insert_IGM_Log_InputMessage">
+    <wsdl:part name="parameters" element="tns:Insert_IGM_Log" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Insert_IGM_Log_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Insert_IGM_LogResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Bind_Port_Active_InputMessage">
+    <wsdl:part name="parameters" element="tns:Bind_Port_Active" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Bind_Port_Active_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Bind_Port_ActiveResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Insert_Cha_Port_InputMessage">
+    <wsdl:part name="parameters" element="tns:Insert_Cha_Port" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Insert_Cha_Port_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Insert_Cha_PortResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Delete_Cha_Port_InputMessage">
+    <wsdl:part name="parameters" element="tns:Delete_Cha_Port" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Delete_Cha_Port_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Delete_Cha_PortResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_CheckCHAProfileUpdateRequest_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckCHAProfileUpdateRequest" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_CheckCHAProfileUpdateRequest_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckCHAProfileUpdateRequestResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_InsertPayment_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertPayment" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_InsertPayment_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertPaymentResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_UpdateRejNewAppointment_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateRejNewAppointment" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_UpdateRejNewAppointment_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateRejNewAppointmentResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_UpdateRejAckAppointments_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateRejAckAppointments" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_UpdateRejAckAppointments_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateRejAckAppointmentsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_CheckPayStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckPayStatus" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_CheckPayStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckPayStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_CheckPaymentTimeStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckPaymentTimeStatus" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_CheckPaymentTimeStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckPaymentTimeStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_InsertGSTStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertGSTStatus" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_InsertGSTStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertGSTStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindDetailsforTempProduct_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindDetailsforTempProduct" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindDetailsforTempProduct_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindDetailsforTempProductResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_UpdateTempDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateTempDetails" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_UpdateTempDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateTempDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_CheckCustomBOE_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckCustomBOE" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_CheckCustomBOE_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckCustomBOEResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_CheckVIFeeStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckVIFeeStatus" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_CheckVIFeeStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckVIFeeStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_AddVIFee_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddVIFee" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_AddVIFee_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddVIFeeResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_UpdateVIFee_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateVIFee" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_UpdateVIFee_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateVIFeeResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindImporterMailID_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindImporterMailID" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindImporterMailID_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindImporterMailIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_InsertSupportingDocs_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertSupportingDocs" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_InsertSupportingDocs_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertSupportingDocsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetSupportingDocs_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetSupportingDocs" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetSupportingDocs_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetSupportingDocsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_DeleteDoc_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteDoc" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_DeleteDoc_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteDocResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_DeleteClrDoc_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteClrDoc" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_DeleteClrDoc_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteClrDocResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_SubmitDoc_InputMessage">
+    <wsdl:part name="parameters" element="tns:SubmitDoc" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_SubmitDoc_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SubmitDocResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_SubmitClrDoc_InputMessage">
+    <wsdl:part name="parameters" element="tns:SubmitClrDoc" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_SubmitClrDoc_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SubmitClrDocResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindRejectedAppForProcessSearch_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindRejectedAppForProcessSearch" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindRejectedAppForProcessSearch_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindRejectedAppForProcessSearchResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_InsertPaymentVeriFication_Log_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertPaymentVeriFication_Log" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_InsertPaymentVeriFication_Log_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertPaymentVeriFication_LogResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Update_PaymentVeriFication_Log_InputMessage">
+    <wsdl:part name="parameters" element="tns:Update_PaymentVeriFication_Log" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Update_PaymentVeriFication_Log_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Update_PaymentVeriFication_LogResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_DoWork_InputMessage">
+    <wsdl:part name="parameters" element="tns:DoWork" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_DoWork_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DoWorkResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_CHA_HOMEPAGE_InputMessage">
+    <wsdl:part name="parameters" element="tns:CHA_HOMEPAGE" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_CHA_HOMEPAGE_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CHA_HOMEPAGEResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_CreateNewUser_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreateNewUser" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_CreateNewUser_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreateNewUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindStates_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindStates" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindStates_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindStatesResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindSourceCountry_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindSourceCountry" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindSourceCountry_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindSourceCountryResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindDistrict_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindDistrict" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindDistrict_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindDistrictResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindPort_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindPort" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindPort_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindPortResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindImportPurpose_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindImportPurpose" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindImportPurpose_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindImportPurposeResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetAuthrisedPersonDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAuthrisedPersonDetails" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetAuthrisedPersonDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAuthrisedPersonDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_UpdateAOPersons_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateAOPersons" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_UpdateAOPersons_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateAOPersonsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindPortEntry_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindPortEntry" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindPortEntry_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindPortEntryResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetCHA_Details_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCHA_Details" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetCHA_Details_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCHA_DetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetAllProductsForApp_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAllProductsForApp" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetAllProductsForApp_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAllProductsForAppResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_DeleteAOPersons_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteAOPersons" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_DeleteAOPersons_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteAOPersonsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetCFSAgnstPortForApp_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCFSAgnstPortForApp" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetCFSAgnstPortForApp_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCFSAgnstPortForAppResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_InsertTempDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertTempDetails" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_InsertTempDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertTempDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetUnits_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUnits" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetUnits_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUnitsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetTempDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetTempDetails" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetTempDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetTempDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Bind_Document_InputMessage">
+    <wsdl:part name="parameters" element="tns:Bind_Document" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Bind_Document_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Bind_DocumentResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Get_DocumentID_InputMessage">
+    <wsdl:part name="parameters" element="tns:Get_DocumentID" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Get_DocumentID_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Get_DocumentIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_insert_DocumentDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:insert_DocumentDetails" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_insert_DocumentDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:insert_DocumentDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_insert_DocumentDetails_IMP_InputMessage">
+    <wsdl:part name="parameters" element="tns:insert_DocumentDetails_IMP" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_insert_DocumentDetails_IMP_OutputMessage">
+    <wsdl:part name="parameters" element="tns:insert_DocumentDetails_IMPResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_insert_TempApplication_InputMessage">
+    <wsdl:part name="parameters" element="tns:insert_TempApplication" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_insert_TempApplication_OutputMessage">
+    <wsdl:part name="parameters" element="tns:insert_TempApplicationResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Update_ImporterMaster_InputMessage">
+    <wsdl:part name="parameters" element="tns:Update_ImporterMaster" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Update_ImporterMaster_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Update_ImporterMasterResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Check_ImporterMaster_InputMessage">
+    <wsdl:part name="parameters" element="tns:Check_ImporterMaster" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Check_ImporterMaster_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Check_ImporterMasterResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetCHALicenseExist_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCHALicenseExist" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetCHALicenseExist_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCHALicenseExistResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindApplicationForPayment_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplicationForPayment" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindApplicationForPayment_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplicationForPaymentResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindApplicationAtHomePage_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplicationAtHomePage" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindApplicationAtHomePage_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplicationAtHomePageResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindTotalSampleAtHomePage_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindTotalSampleAtHomePage" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindTotalSampleAtHomePage_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindTotalSampleAtHomePageResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindCHAImportPermit_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindCHAImportPermit" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindCHAImportPermit_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindCHAImportPermitResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_insert_CHAImportPermit_InputMessage">
+    <wsdl:part name="parameters" element="tns:insert_CHAImportPermit" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_insert_CHAImportPermit_OutputMessage">
+    <wsdl:part name="parameters" element="tns:insert_CHAImportPermitResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Insert_Payment_details_InputMessage">
+    <wsdl:part name="parameters" element="tns:Insert_Payment_details" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Insert_Payment_details_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Insert_Payment_detailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindApplicationListForClarifation_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplicationListForClarifation" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindApplicationListForClarifation_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplicationListForClarifationResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindApplicationForClarifation_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplicationForClarifation" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindApplicationForClarifation_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplicationForClarifationResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindReceipt_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindReceipt" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindReceipt_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindReceiptResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindAmendedDoc_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindAmendedDoc" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindAmendedDoc_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindAmendedDocResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_ClarifyApplication_InputMessage">
+    <wsdl:part name="parameters" element="tns:ClarifyApplication" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_ClarifyApplication_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ClarifyApplicationResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Update_DocumentDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:Update_DocumentDetails" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Update_DocumentDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Update_DocumentDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_DeleteTempProductForGeneralApp_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteTempProductForGeneralApp" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_DeleteTempProductForGeneralApp_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteTempProductForGeneralAppResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_DeleteTempProductForBulkApp_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteTempProductForBulkApp" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_DeleteTempProductForBulkApp_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteTempProductForBulkAppResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindCHAApplicationCycle_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindCHAApplicationCycle" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindCHAApplicationCycle_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindCHAApplicationCycleResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindCHAProfile_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindCHAProfile" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindCHAProfile_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindCHAProfileResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindApplications_NOC_Issued_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplications_NOC_Issued" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindApplications_NOC_Issued_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplications_NOC_IssuedResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Insert_PaymentViaDD_details_InputMessage">
+    <wsdl:part name="parameters" element="tns:Insert_PaymentViaDD_details" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Insert_PaymentViaDD_details_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Insert_PaymentViaDD_detailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Update_PaymentViaDD_details_InputMessage">
+    <wsdl:part name="parameters" element="tns:Update_PaymentViaDD_details" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Update_PaymentViaDD_details_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Update_PaymentViaDD_detailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindPaymentOfDraft_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindPaymentOfDraft" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindPaymentOfDraft_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindPaymentOfDraftResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindApplicationAtHomePageHistory_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplicationAtHomePageHistory" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindApplicationAtHomePageHistory_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplicationAtHomePageHistoryResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_insert_Application_InputMessage">
+    <wsdl:part name="parameters" element="tns:insert_Application" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_insert_Application_OutputMessage">
+    <wsdl:part name="parameters" element="tns:insert_ApplicationResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_insert_BOE_DocumentDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:insert_BOE_DocumentDetails" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_insert_BOE_DocumentDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:insert_BOE_DocumentDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Delete_BOE_TempDocumentDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:Delete_BOE_TempDocumentDetails" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Delete_BOE_TempDocumentDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Delete_BOE_TempDocumentDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindImporterNameByIECODE_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindImporterNameByIECODE" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindImporterNameByIECODE_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindImporterNameByIECODEResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindManufacturerName_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindManufacturerName" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindManufacturerName_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindManufacturerNameResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindItemDescByHSCODE_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindItemDescByHSCODE" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindItemDescByHSCODE_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindItemDescByHSCODEResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_insert_CHARepresentative_InputMessage">
+    <wsdl:part name="parameters" element="tns:insert_CHARepresentative" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_insert_CHARepresentative_OutputMessage">
+    <wsdl:part name="parameters" element="tns:insert_CHARepresentativeResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindCHARepresentative_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindCHARepresentative" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindCHARepresentative_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindCHARepresentativeResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Delete_EO_TempDocumentDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:Delete_EO_TempDocumentDetails" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Delete_EO_TempDocumentDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Delete_EO_TempDocumentDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_DeleteCHARepresentative_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteCHARepresentative" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_DeleteCHARepresentative_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteCHARepresentativeResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindAppDetailsFull_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindAppDetailsFull" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindAppDetailsFull_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindAppDetailsFullResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Check_ProductMaster_InputMessage">
+    <wsdl:part name="parameters" element="tns:Check_ProductMaster" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Check_ProductMaster_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Check_ProductMasterResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindReprsentative_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindReprsentative" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindReprsentative_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindReprsentativeResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindApplications_NOC_Rejected_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplications_NOC_Rejected" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindApplications_NOC_Rejected_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplications_NOC_RejectedResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Update_CHA_License_InputMessage">
+    <wsdl:part name="parameters" element="tns:Update_CHA_License" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Update_CHA_License_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Update_CHA_LicenseResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Update_CHA_PhotoID_InputMessage">
+    <wsdl:part name="parameters" element="tns:Update_CHA_PhotoID" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Update_CHA_PhotoID_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Update_CHA_PhotoIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_insert_HSCode_Details_InputMessage">
+    <wsdl:part name="parameters" element="tns:insert_HSCode_Details" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_insert_HSCode_Details_OutputMessage">
+    <wsdl:part name="parameters" element="tns:insert_HSCode_DetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindAppDetailsForCHA_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindAppDetailsForCHA" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindAppDetailsForCHA_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindAppDetailsForCHAResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Get_CHA_App_DocDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:Get_CHA_App_DocDetails" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Get_CHA_App_DocDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Get_CHA_App_DocDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindNOCCerificate_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindNOCCerificate" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindNOCCerificate_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindNOCCerificateResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_DeleteDocument_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteDocument" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_DeleteDocument_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteDocumentResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindApplicationStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplicationStatus" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindApplicationStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplicationStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Bind_AssignedInspApplications_InputMessage">
+    <wsdl:part name="parameters" element="tns:Bind_AssignedInspApplications" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Bind_AssignedInspApplications_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Bind_AssignedInspApplicationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetAppClarify_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAppClarify" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_GetAppClarify_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAppClarifyResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Delete_BOE_DocumentDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:Delete_BOE_DocumentDetails" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Delete_BOE_DocumentDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Delete_BOE_DocumentDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Delete_EO_DocumentDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:Delete_EO_DocumentDetails" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Delete_EO_DocumentDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Delete_EO_DocumentDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_insert_BOE_DocDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:insert_BOE_DocDetails" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_insert_BOE_DocDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:insert_BOE_DocDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_DeleteProductForGeneralApp_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteProductForGeneralApp" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_DeleteProductForGeneralApp_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteProductForGeneralAppResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_InsertProductDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertProductDetails" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_InsertProductDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertProductDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_DeleteCHARep_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteCHARep" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_DeleteCHARep_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteCHARepResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_InsertCHARepresentative_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertCHARepresentative" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_InsertCHARepresentative_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertCHARepresentativeResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Update_ClarifiedApplication_InputMessage">
+    <wsdl:part name="parameters" element="tns:Update_ClarifiedApplication" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Update_ClarifiedApplication_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Update_ClarifiedApplicationResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindCHARepresentativeCL_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindCHARepresentativeCL" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_BindCHARepresentativeCL_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindCHARepresentativeCLResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Insert_MPaymentViaDD_details_InputMessage">
+    <wsdl:part name="parameters" element="tns:Insert_MPaymentViaDD_details" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Insert_MPaymentViaDD_details_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Insert_MPaymentViaDD_detailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Get_PaidAppDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:Get_PaidAppDetails" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Get_PaidAppDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Get_PaidAppDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Update_MPaymentViaDD_details_InputMessage">
+    <wsdl:part name="parameters" element="tns:Update_MPaymentViaDD_details" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Update_MPaymentViaDD_details_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Update_MPaymentViaDD_detailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Delete_PaymentViaDD_details_InputMessage">
+    <wsdl:part name="parameters" element="tns:Delete_PaymentViaDD_details" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Delete_PaymentViaDD_details_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Delete_PaymentViaDD_detailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Get_DraftApplications_InputMessage">
+    <wsdl:part name="parameters" element="tns:Get_DraftApplications" />
+  </wsdl:message>
+  <wsdl:message name="ICHA_Get_DraftApplications_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Get_DraftApplicationsResponse" />
+  </wsdl:message>
+  <wsdl:portType name="ICHA">
+    <wsdl:operation name="Update_PADR_ClarifiedApp">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Update_PADR_ClarifiedApp" message="tns:ICHA_Update_PADR_ClarifiedApp_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Update_PADR_ClarifiedAppResponse" message="tns:ICHA_Update_PADR_ClarifiedApp_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="insert_Specimen_Copy">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/insert_Specimen_Copy" message="tns:ICHA_insert_Specimen_Copy_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/insert_Specimen_CopyResponse" message="tns:ICHA_insert_Specimen_Copy_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Delete_Specimen_Copy">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Delete_Specimen_Copy" message="tns:ICHA_Delete_Specimen_Copy_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Delete_Specimen_CopyResponse" message="tns:ICHA_Delete_Specimen_Copy_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Delete_ProductVsDocuments">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Delete_ProductVsDocuments" message="tns:ICHA_Delete_ProductVsDocuments_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Delete_ProductVsDocumentsResponse" message="tns:ICHA_Delete_ProductVsDocuments_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAutoCompleteData">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/GetAutoCompleteData" message="tns:ICHA_GetAutoCompleteData_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/GetAutoCompleteDataResponse" message="tns:ICHA_GetAutoCompleteData_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BOEUpdateFIPS">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BOEUpdateFIPS" message="tns:ICHA_BOEUpdateFIPS_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BOEUpdateFIPSResponse" message="tns:ICHA_BOEUpdateFIPS_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Check_DupliacteBoE_Draft">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Check_DupliacteBoE_Draft" message="tns:ICHA_Check_DupliacteBoE_Draft_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Check_DupliacteBoE_DraftResponse" message="tns:ICHA_Check_DupliacteBoE_Draft_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindHomePageDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindHomePageDetails" message="tns:ICHA_BindHomePageDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindHomePageDetailsResponse" message="tns:ICHA_BindHomePageDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Get_RefNo">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Get_RefNo" message="tns:ICHA_Get_RefNo_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Get_RefNoResponse" message="tns:ICHA_Get_RefNo_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Delete_RefNoApplication">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Delete_RefNoApplication" message="tns:ICHA_Delete_RefNoApplication_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Delete_RefNoApplicationResponse" message="tns:ICHA_Delete_RefNoApplication_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Get_StorageTypes">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Get_StorageTypes" message="tns:ICHA_Get_StorageTypes_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Get_StorageTypesResponse" message="tns:ICHA_Get_StorageTypes_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetdeadApplication">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/GetdeadApplication" message="tns:ICHA_GetdeadApplication_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/GetdeadApplicationResponse" message="tns:ICHA_GetdeadApplication_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetdeadApplication_INS">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/GetdeadApplication_INS" message="tns:ICHA_GetdeadApplication_INS_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/GetdeadApplication_INSResponse" message="tns:ICHA_GetdeadApplication_INS_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Delete_EUB_TempDocumentDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Delete_EUB_TempDocumentDetails" message="tns:ICHA_Delete_EUB_TempDocumentDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Delete_EUB_TempDocumentDetailsResponse" message="tns:ICHA_Delete_EUB_TempDocumentDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAcknowledgeAppointments">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/GetAcknowledgeAppointments" message="tns:ICHA_GetAcknowledgeAppointments_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/GetAcknowledgeAppointmentsResponse" message="tns:ICHA_GetAcknowledgeAppointments_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateAckAppointments">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/UpdateAckAppointments" message="tns:ICHA_UpdateAckAppointments_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/UpdateAckAppointmentsResponse" message="tns:ICHA_UpdateAckAppointments_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAppointmentDtls">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/GetAppointmentDtls" message="tns:ICHA_GetAppointmentDtls_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/GetAppointmentDtlsResponse" message="tns:ICHA_GetAppointmentDtls_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateNewAppointment">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/UpdateNewAppointment" message="tns:ICHA_UpdateNewAppointment_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/UpdateNewAppointmentResponse" message="tns:ICHA_UpdateNewAppointment_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAcknowledgedAppointments">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/GetAcknowledgedAppointments" message="tns:ICHA_GetAcknowledgedAppointments_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/GetAcknowledgedAppointmentsResponse" message="tns:ICHA_GetAcknowledgedAppointments_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRectDiscrepancy">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/GetRectDiscrepancy" message="tns:ICHA_GetRectDiscrepancy_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/GetRectDiscrepancyResponse" message="tns:ICHA_GetRectDiscrepancy_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDiscDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/UpdateDiscDetails" message="tns:ICHA_UpdateDiscDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/UpdateDiscDetailsResponse" message="tns:ICHA_UpdateDiscDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindApplications_NOC_IssuedSearch">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindApplications_NOC_IssuedSearch" message="tns:ICHA_BindApplications_NOC_IssuedSearch_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindApplications_NOC_IssuedSearchResponse" message="tns:ICHA_BindApplications_NOC_IssuedSearch_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindApplications_NOC_RejectedSearch">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindApplications_NOC_RejectedSearch" message="tns:ICHA_BindApplications_NOC_RejectedSearch_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindApplications_NOC_RejectedSearchResponse" message="tns:ICHA_BindApplications_NOC_RejectedSearch_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Get_PaidAppDetailsSearch">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Get_PaidAppDetailsSearch" message="tns:ICHA_Get_PaidAppDetailsSearch_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Get_PaidAppDetailsSearchResponse" message="tns:ICHA_Get_PaidAppDetailsSearch_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRejectedApp">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/GetRejectedApp" message="tns:ICHA_GetRejectedApp_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/GetRejectedAppResponse" message="tns:ICHA_GetRejectedApp_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeletTempDocDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/DeletTempDocDetails" message="tns:ICHA_DeletTempDocDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/DeletTempDocDetailsResponse" message="tns:ICHA_DeletTempDocDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAppntDtls">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/GetAppntDtls" message="tns:ICHA_GetAppntDtls_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/GetAppntDtlsResponse" message="tns:ICHA_GetAppntDtls_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetIECodeforDoc">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/GetIECodeforDoc" message="tns:ICHA_GetIECodeforDoc_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/GetIECodeforDocResponse" message="tns:ICHA_GetIECodeforDoc_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetComDocDtlsOfCHA">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/GetComDocDtlsOfCHA" message="tns:ICHA_GetComDocDtlsOfCHA_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/GetComDocDtlsOfCHAResponse" message="tns:ICHA_GetComDocDtlsOfCHA_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDocDtlsByIECode">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/GetDocDtlsByIECode" message="tns:ICHA_GetDocDtlsByIECode_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/GetDocDtlsByIECodeResponse" message="tns:ICHA_GetDocDtlsByIECode_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindDetailsforProduct">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindDetailsforProduct" message="tns:ICHA_BindDetailsforProduct_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindDetailsforProductResponse" message="tns:ICHA_BindDetailsforProduct_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Update_ProductDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Update_ProductDetails" message="tns:ICHA_Update_ProductDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Update_ProductDetailsResponse" message="tns:ICHA_Update_ProductDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindDetailsforProductInBulk">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindDetailsforProductInBulk" message="tns:ICHA_BindDetailsforProductInBulk_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindDetailsforProductInBulkResponse" message="tns:ICHA_BindDetailsforProductInBulk_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Delete_DocumentInClarificatin">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Delete_DocumentInClarificatin" message="tns:ICHA_Delete_DocumentInClarificatin_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Delete_DocumentInClarificatinResponse" message="tns:ICHA_Delete_DocumentInClarificatin_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Update_ImporterInClarificatin">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Update_ImporterInClarificatin" message="tns:ICHA_Update_ImporterInClarificatin_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Update_ImporterInClarificatinResponse" message="tns:ICHA_Update_ImporterInClarificatin_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckDuplicateDraftNo">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/CheckDuplicateDraftNo" message="tns:ICHA_CheckDuplicateDraftNo_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/CheckDuplicateDraftNoResponse" message="tns:ICHA_CheckDuplicateDraftNo_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ListReturnSample">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/ListReturnSample" message="tns:ICHA_ListReturnSample_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/ListReturnSampleResponse" message="tns:ICHA_ListReturnSample_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ReturnSampleProcess">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/ReturnSampleProcess" message="tns:ICHA_ReturnSampleProcess_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/ReturnSampleProcessResponse" message="tns:ICHA_ReturnSampleProcess_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateSampeCollect">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/UpdateSampeCollect" message="tns:ICHA_UpdateSampeCollect_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/UpdateSampeCollectResponse" message="tns:ICHA_UpdateSampeCollect_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ListReturnSampleSearch">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/ListReturnSampleSearch" message="tns:ICHA_ListReturnSampleSearch_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/ListReturnSampleSearchResponse" message="tns:ICHA_ListReturnSampleSearch_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="insert_ProductVsDocument">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/insert_ProductVsDocument" message="tns:ICHA_insert_ProductVsDocument_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/insert_ProductVsDocumentResponse" message="tns:ICHA_insert_ProductVsDocument_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Delete_TempProductDocument">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Delete_TempProductDocument" message="tns:ICHA_Delete_TempProductDocument_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Delete_TempProductDocumentResponse" message="tns:ICHA_Delete_TempProductDocument_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Delete_ProductDocument">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Delete_ProductDocument" message="tns:ICHA_Delete_ProductDocument_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Delete_ProductDocumentResponse" message="tns:ICHA_Delete_ProductDocument_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Update_ProductVsDocument">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Update_ProductVsDocument" message="tns:ICHA_Update_ProductVsDocument_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Update_ProductVsDocumentResponse" message="tns:ICHA_Update_ProductVsDocument_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckDuplicateBOE">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/CheckDuplicateBOE" message="tns:ICHA_CheckDuplicateBOE_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/CheckDuplicateBOEResponse" message="tns:ICHA_CheckDuplicateBOE_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDocforClarificationInBulk">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/UpdateDocforClarificationInBulk" message="tns:ICHA_UpdateDocforClarificationInBulk_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/UpdateDocforClarificationInBulkResponse" message="tns:ICHA_UpdateDocforClarificationInBulk_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAppClarifyByConsId">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/GetAppClarifyByConsId" message="tns:ICHA_GetAppClarifyByConsId_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/GetAppClarifyByConsIdResponse" message="tns:ICHA_GetAppClarifyByConsId_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindListToUpdateKBE">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindListToUpdateKBE" message="tns:ICHA_BindListToUpdateKBE_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindListToUpdateKBEResponse" message="tns:ICHA_BindListToUpdateKBE_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Select_KBOE_LogByCID">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Select_KBOE_LogByCID" message="tns:ICHA_Select_KBOE_LogByCID_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Select_KBOE_LogByCIDResponse" message="tns:ICHA_Select_KBOE_LogByCID_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Insert_BillOfentry_Log">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Insert_BillOfentry_Log" message="tns:ICHA_Insert_BillOfentry_Log_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Insert_BillOfentry_LogResponse" message="tns:ICHA_Insert_BillOfentry_Log_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindListWithoutBOE">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindListWithoutBOE" message="tns:ICHA_BindListWithoutBOE_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindListWithoutBOEResponse" message="tns:ICHA_BindListWithoutBOE_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetBOEBYConsignmnetId">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/GetBOEBYConsignmnetId" message="tns:ICHA_GetBOEBYConsignmnetId_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/GetBOEBYConsignmnetIdResponse" message="tns:ICHA_GetBOEBYConsignmnetId_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateBOE_Log">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/UpdateBOE_Log" message="tns:ICHA_UpdateBOE_Log_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/UpdateBOE_LogResponse" message="tns:ICHA_UpdateBOE_Log_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BOEForClarification">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BOEForClarification" message="tns:ICHA_BOEForClarification_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BOEForClarificationResponse" message="tns:ICHA_BOEForClarification_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindPGDetailsForConsignment">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindPGDetailsForConsignment" message="tns:ICHA_BindPGDetailsForConsignment_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindPGDetailsForConsignmentResponse" message="tns:ICHA_BindPGDetailsForConsignment_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindReceiptPG">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindReceiptPG" message="tns:ICHA_BindReceiptPG_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindReceiptPGResponse" message="tns:ICHA_BindReceiptPG_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteMerchantLogDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/DeleteMerchantLogDetails" message="tns:ICHA_DeleteMerchantLogDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/DeleteMerchantLogDetailsResponse" message="tns:ICHA_DeleteMerchantLogDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Insert_MerchantTranLog_details">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Insert_MerchantTranLog_details" message="tns:ICHA_Insert_MerchantTranLog_details_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Insert_MerchantTranLog_detailsResponse" message="tns:ICHA_Insert_MerchantTranLog_details_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Insert_SBIMerchantTranLog_details">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Insert_SBIMerchantTranLog_details" message="tns:ICHA_Insert_SBIMerchantTranLog_details_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Insert_SBIMerchantTranLog_detailsResponse" message="tns:ICHA_Insert_SBIMerchantTranLog_details_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckDuplicateBOEByConsID">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/CheckDuplicateBOEByConsID" message="tns:ICHA_CheckDuplicateBOEByConsID_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/CheckDuplicateBOEByConsIDResponse" message="tns:ICHA_CheckDuplicateBOEByConsID_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckCHALicenceValidity">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/CheckCHALicenceValidity" message="tns:ICHA_CheckCHALicenceValidity_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/CheckCHALicenceValidityResponse" message="tns:ICHA_CheckCHALicenceValidity_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CHAApplicationForApprovalRejection">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/CHAApplicationForApprovalRejection" message="tns:ICHA_CHAApplicationForApprovalRejection_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/CHAApplicationForApprovalRejectionResponse" message="tns:ICHA_CHAApplicationForApprovalRejection_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateUserProfile">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/UpdateUserProfile" message="tns:ICHA_UpdateUserProfile_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/UpdateUserProfileResponse" message="tns:ICHA_UpdateUserProfile_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindEditInfoDtls">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindEditInfoDtls" message="tns:ICHA_BindEditInfoDtls_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindEditInfoDtlsResponse" message="tns:ICHA_BindEditInfoDtls_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertEditInfoDtls">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/InsertEditInfoDtls" message="tns:ICHA_InsertEditInfoDtls_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/InsertEditInfoDtlsResponse" message="tns:ICHA_InsertEditInfoDtls_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteIGMDoc">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/DeleteIGMDoc" message="tns:ICHA_DeleteIGMDoc_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/DeleteIGMDocResponse" message="tns:ICHA_DeleteIGMDoc_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Insert_IGM_Log">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Insert_IGM_Log" message="tns:ICHA_Insert_IGM_Log_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Insert_IGM_LogResponse" message="tns:ICHA_Insert_IGM_Log_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Bind_Port_Active">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Bind_Port_Active" message="tns:ICHA_Bind_Port_Active_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Bind_Port_ActiveResponse" message="tns:ICHA_Bind_Port_Active_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Insert_Cha_Port">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Insert_Cha_Port" message="tns:ICHA_Insert_Cha_Port_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Insert_Cha_PortResponse" message="tns:ICHA_Insert_Cha_Port_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Delete_Cha_Port">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Delete_Cha_Port" message="tns:ICHA_Delete_Cha_Port_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Delete_Cha_PortResponse" message="tns:ICHA_Delete_Cha_Port_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckCHAProfileUpdateRequest">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/CheckCHAProfileUpdateRequest" message="tns:ICHA_CheckCHAProfileUpdateRequest_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/CheckCHAProfileUpdateRequestResponse" message="tns:ICHA_CheckCHAProfileUpdateRequest_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertPayment">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/InsertPayment" message="tns:ICHA_InsertPayment_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/InsertPaymentResponse" message="tns:ICHA_InsertPayment_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateRejNewAppointment">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/UpdateRejNewAppointment" message="tns:ICHA_UpdateRejNewAppointment_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/UpdateRejNewAppointmentResponse" message="tns:ICHA_UpdateRejNewAppointment_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateRejAckAppointments">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/UpdateRejAckAppointments" message="tns:ICHA_UpdateRejAckAppointments_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/UpdateRejAckAppointmentsResponse" message="tns:ICHA_UpdateRejAckAppointments_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckPayStatus">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/CheckPayStatus" message="tns:ICHA_CheckPayStatus_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/CheckPayStatusResponse" message="tns:ICHA_CheckPayStatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckPaymentTimeStatus">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/CheckPaymentTimeStatus" message="tns:ICHA_CheckPaymentTimeStatus_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/CheckPaymentTimeStatusResponse" message="tns:ICHA_CheckPaymentTimeStatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertGSTStatus">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/InsertGSTStatus" message="tns:ICHA_InsertGSTStatus_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/InsertGSTStatusResponse" message="tns:ICHA_InsertGSTStatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindDetailsforTempProduct">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindDetailsforTempProduct" message="tns:ICHA_BindDetailsforTempProduct_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindDetailsforTempProductResponse" message="tns:ICHA_BindDetailsforTempProduct_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateTempDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/UpdateTempDetails" message="tns:ICHA_UpdateTempDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/UpdateTempDetailsResponse" message="tns:ICHA_UpdateTempDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckCustomBOE">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/CheckCustomBOE" message="tns:ICHA_CheckCustomBOE_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/CheckCustomBOEResponse" message="tns:ICHA_CheckCustomBOE_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckVIFeeStatus">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/CheckVIFeeStatus" message="tns:ICHA_CheckVIFeeStatus_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/CheckVIFeeStatusResponse" message="tns:ICHA_CheckVIFeeStatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddVIFee">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/AddVIFee" message="tns:ICHA_AddVIFee_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/AddVIFeeResponse" message="tns:ICHA_AddVIFee_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateVIFee">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/UpdateVIFee" message="tns:ICHA_UpdateVIFee_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/UpdateVIFeeResponse" message="tns:ICHA_UpdateVIFee_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindImporterMailID">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindImporterMailID" message="tns:ICHA_BindImporterMailID_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindImporterMailIDResponse" message="tns:ICHA_BindImporterMailID_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertSupportingDocs">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/InsertSupportingDocs" message="tns:ICHA_InsertSupportingDocs_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/InsertSupportingDocsResponse" message="tns:ICHA_InsertSupportingDocs_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSupportingDocs">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/GetSupportingDocs" message="tns:ICHA_GetSupportingDocs_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/GetSupportingDocsResponse" message="tns:ICHA_GetSupportingDocs_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteDoc">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/DeleteDoc" message="tns:ICHA_DeleteDoc_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/DeleteDocResponse" message="tns:ICHA_DeleteDoc_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteClrDoc">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/DeleteClrDoc" message="tns:ICHA_DeleteClrDoc_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/DeleteClrDocResponse" message="tns:ICHA_DeleteClrDoc_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SubmitDoc">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/SubmitDoc" message="tns:ICHA_SubmitDoc_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/SubmitDocResponse" message="tns:ICHA_SubmitDoc_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SubmitClrDoc">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/SubmitClrDoc" message="tns:ICHA_SubmitClrDoc_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/SubmitClrDocResponse" message="tns:ICHA_SubmitClrDoc_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindRejectedAppForProcessSearch">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindRejectedAppForProcessSearch" message="tns:ICHA_BindRejectedAppForProcessSearch_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindRejectedAppForProcessSearchResponse" message="tns:ICHA_BindRejectedAppForProcessSearch_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertPaymentVeriFication_Log">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/InsertPaymentVeriFication_Log" message="tns:ICHA_InsertPaymentVeriFication_Log_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/InsertPaymentVeriFication_LogResponse" message="tns:ICHA_InsertPaymentVeriFication_Log_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Update_PaymentVeriFication_Log">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Update_PaymentVeriFication_Log" message="tns:ICHA_Update_PaymentVeriFication_Log_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Update_PaymentVeriFication_LogResponse" message="tns:ICHA_Update_PaymentVeriFication_Log_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DoWork">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/DoWork" message="tns:ICHA_DoWork_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/DoWorkResponse" message="tns:ICHA_DoWork_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CHA_HOMEPAGE">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/CHA_HOMEPAGE" message="tns:ICHA_CHA_HOMEPAGE_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/CHA_HOMEPAGEResponse" message="tns:ICHA_CHA_HOMEPAGE_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateNewUser">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/CreateNewUser" message="tns:ICHA_CreateNewUser_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/CreateNewUserResponse" message="tns:ICHA_CreateNewUser_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindStates">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindStates" message="tns:ICHA_BindStates_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindStatesResponse" message="tns:ICHA_BindStates_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindSourceCountry">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindSourceCountry" message="tns:ICHA_BindSourceCountry_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindSourceCountryResponse" message="tns:ICHA_BindSourceCountry_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindDistrict">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindDistrict" message="tns:ICHA_BindDistrict_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindDistrictResponse" message="tns:ICHA_BindDistrict_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindPort">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindPort" message="tns:ICHA_BindPort_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindPortResponse" message="tns:ICHA_BindPort_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindImportPurpose">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindImportPurpose" message="tns:ICHA_BindImportPurpose_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindImportPurposeResponse" message="tns:ICHA_BindImportPurpose_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAuthrisedPersonDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/GetAuthrisedPersonDetails" message="tns:ICHA_GetAuthrisedPersonDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/GetAuthrisedPersonDetailsResponse" message="tns:ICHA_GetAuthrisedPersonDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateAOPersons">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/UpdateAOPersons" message="tns:ICHA_UpdateAOPersons_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/UpdateAOPersonsResponse" message="tns:ICHA_UpdateAOPersons_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindPortEntry">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindPortEntry" message="tns:ICHA_BindPortEntry_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindPortEntryResponse" message="tns:ICHA_BindPortEntry_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCHA_Details">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/GetCHA_Details" message="tns:ICHA_GetCHA_Details_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/GetCHA_DetailsResponse" message="tns:ICHA_GetCHA_Details_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllProductsForApp">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/GetAllProductsForApp" message="tns:ICHA_GetAllProductsForApp_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/GetAllProductsForAppResponse" message="tns:ICHA_GetAllProductsForApp_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteAOPersons">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/DeleteAOPersons" message="tns:ICHA_DeleteAOPersons_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/DeleteAOPersonsResponse" message="tns:ICHA_DeleteAOPersons_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCFSAgnstPortForApp">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/GetCFSAgnstPortForApp" message="tns:ICHA_GetCFSAgnstPortForApp_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/GetCFSAgnstPortForAppResponse" message="tns:ICHA_GetCFSAgnstPortForApp_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertTempDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/InsertTempDetails" message="tns:ICHA_InsertTempDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/InsertTempDetailsResponse" message="tns:ICHA_InsertTempDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUnits">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/GetUnits" message="tns:ICHA_GetUnits_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/GetUnitsResponse" message="tns:ICHA_GetUnits_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTempDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/GetTempDetails" message="tns:ICHA_GetTempDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/GetTempDetailsResponse" message="tns:ICHA_GetTempDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Bind_Document">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Bind_Document" message="tns:ICHA_Bind_Document_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Bind_DocumentResponse" message="tns:ICHA_Bind_Document_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Get_DocumentID">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Get_DocumentID" message="tns:ICHA_Get_DocumentID_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Get_DocumentIDResponse" message="tns:ICHA_Get_DocumentID_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="insert_DocumentDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/insert_DocumentDetails" message="tns:ICHA_insert_DocumentDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/insert_DocumentDetailsResponse" message="tns:ICHA_insert_DocumentDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="insert_DocumentDetails_IMP">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/insert_DocumentDetails_IMP" message="tns:ICHA_insert_DocumentDetails_IMP_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/insert_DocumentDetails_IMPResponse" message="tns:ICHA_insert_DocumentDetails_IMP_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="insert_TempApplication">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/insert_TempApplication" message="tns:ICHA_insert_TempApplication_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/insert_TempApplicationResponse" message="tns:ICHA_insert_TempApplication_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Update_ImporterMaster">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Update_ImporterMaster" message="tns:ICHA_Update_ImporterMaster_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Update_ImporterMasterResponse" message="tns:ICHA_Update_ImporterMaster_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Check_ImporterMaster">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Check_ImporterMaster" message="tns:ICHA_Check_ImporterMaster_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Check_ImporterMasterResponse" message="tns:ICHA_Check_ImporterMaster_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCHALicenseExist">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/GetCHALicenseExist" message="tns:ICHA_GetCHALicenseExist_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/GetCHALicenseExistResponse" message="tns:ICHA_GetCHALicenseExist_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindApplicationForPayment">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindApplicationForPayment" message="tns:ICHA_BindApplicationForPayment_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindApplicationForPaymentResponse" message="tns:ICHA_BindApplicationForPayment_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindApplicationAtHomePage">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindApplicationAtHomePage" message="tns:ICHA_BindApplicationAtHomePage_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindApplicationAtHomePageResponse" message="tns:ICHA_BindApplicationAtHomePage_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindTotalSampleAtHomePage">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindTotalSampleAtHomePage" message="tns:ICHA_BindTotalSampleAtHomePage_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindTotalSampleAtHomePageResponse" message="tns:ICHA_BindTotalSampleAtHomePage_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindCHAImportPermit">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindCHAImportPermit" message="tns:ICHA_BindCHAImportPermit_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindCHAImportPermitResponse" message="tns:ICHA_BindCHAImportPermit_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="insert_CHAImportPermit">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/insert_CHAImportPermit" message="tns:ICHA_insert_CHAImportPermit_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/insert_CHAImportPermitResponse" message="tns:ICHA_insert_CHAImportPermit_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Insert_Payment_details">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Insert_Payment_details" message="tns:ICHA_Insert_Payment_details_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Insert_Payment_detailsResponse" message="tns:ICHA_Insert_Payment_details_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindApplicationListForClarifation">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindApplicationListForClarifation" message="tns:ICHA_BindApplicationListForClarifation_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindApplicationListForClarifationResponse" message="tns:ICHA_BindApplicationListForClarifation_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindApplicationForClarifation">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindApplicationForClarifation" message="tns:ICHA_BindApplicationForClarifation_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindApplicationForClarifationResponse" message="tns:ICHA_BindApplicationForClarifation_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindReceipt">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindReceipt" message="tns:ICHA_BindReceipt_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindReceiptResponse" message="tns:ICHA_BindReceipt_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindAmendedDoc">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindAmendedDoc" message="tns:ICHA_BindAmendedDoc_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindAmendedDocResponse" message="tns:ICHA_BindAmendedDoc_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ClarifyApplication">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/ClarifyApplication" message="tns:ICHA_ClarifyApplication_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/ClarifyApplicationResponse" message="tns:ICHA_ClarifyApplication_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Update_DocumentDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Update_DocumentDetails" message="tns:ICHA_Update_DocumentDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Update_DocumentDetailsResponse" message="tns:ICHA_Update_DocumentDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteTempProductForGeneralApp">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/DeleteTempProductForGeneralApp" message="tns:ICHA_DeleteTempProductForGeneralApp_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/DeleteTempProductForGeneralAppResponse" message="tns:ICHA_DeleteTempProductForGeneralApp_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteTempProductForBulkApp">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/DeleteTempProductForBulkApp" message="tns:ICHA_DeleteTempProductForBulkApp_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/DeleteTempProductForBulkAppResponse" message="tns:ICHA_DeleteTempProductForBulkApp_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindCHAApplicationCycle">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindCHAApplicationCycle" message="tns:ICHA_BindCHAApplicationCycle_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindCHAApplicationCycleResponse" message="tns:ICHA_BindCHAApplicationCycle_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindCHAProfile">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindCHAProfile" message="tns:ICHA_BindCHAProfile_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindCHAProfileResponse" message="tns:ICHA_BindCHAProfile_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindApplications_NOC_Issued">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindApplications_NOC_Issued" message="tns:ICHA_BindApplications_NOC_Issued_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindApplications_NOC_IssuedResponse" message="tns:ICHA_BindApplications_NOC_Issued_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Insert_PaymentViaDD_details">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Insert_PaymentViaDD_details" message="tns:ICHA_Insert_PaymentViaDD_details_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Insert_PaymentViaDD_detailsResponse" message="tns:ICHA_Insert_PaymentViaDD_details_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Update_PaymentViaDD_details">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Update_PaymentViaDD_details" message="tns:ICHA_Update_PaymentViaDD_details_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Update_PaymentViaDD_detailsResponse" message="tns:ICHA_Update_PaymentViaDD_details_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindPaymentOfDraft">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindPaymentOfDraft" message="tns:ICHA_BindPaymentOfDraft_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindPaymentOfDraftResponse" message="tns:ICHA_BindPaymentOfDraft_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindApplicationAtHomePageHistory">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindApplicationAtHomePageHistory" message="tns:ICHA_BindApplicationAtHomePageHistory_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindApplicationAtHomePageHistoryResponse" message="tns:ICHA_BindApplicationAtHomePageHistory_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="insert_Application">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/insert_Application" message="tns:ICHA_insert_Application_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/insert_ApplicationResponse" message="tns:ICHA_insert_Application_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="insert_BOE_DocumentDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/insert_BOE_DocumentDetails" message="tns:ICHA_insert_BOE_DocumentDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/insert_BOE_DocumentDetailsResponse" message="tns:ICHA_insert_BOE_DocumentDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Delete_BOE_TempDocumentDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Delete_BOE_TempDocumentDetails" message="tns:ICHA_Delete_BOE_TempDocumentDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Delete_BOE_TempDocumentDetailsResponse" message="tns:ICHA_Delete_BOE_TempDocumentDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindImporterNameByIECODE">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindImporterNameByIECODE" message="tns:ICHA_BindImporterNameByIECODE_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindImporterNameByIECODEResponse" message="tns:ICHA_BindImporterNameByIECODE_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindManufacturerName">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindManufacturerName" message="tns:ICHA_BindManufacturerName_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindManufacturerNameResponse" message="tns:ICHA_BindManufacturerName_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindItemDescByHSCODE">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindItemDescByHSCODE" message="tns:ICHA_BindItemDescByHSCODE_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindItemDescByHSCODEResponse" message="tns:ICHA_BindItemDescByHSCODE_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="insert_CHARepresentative">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/insert_CHARepresentative" message="tns:ICHA_insert_CHARepresentative_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/insert_CHARepresentativeResponse" message="tns:ICHA_insert_CHARepresentative_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindCHARepresentative">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindCHARepresentative" message="tns:ICHA_BindCHARepresentative_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindCHARepresentativeResponse" message="tns:ICHA_BindCHARepresentative_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Delete_EO_TempDocumentDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Delete_EO_TempDocumentDetails" message="tns:ICHA_Delete_EO_TempDocumentDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Delete_EO_TempDocumentDetailsResponse" message="tns:ICHA_Delete_EO_TempDocumentDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteCHARepresentative">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/DeleteCHARepresentative" message="tns:ICHA_DeleteCHARepresentative_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/DeleteCHARepresentativeResponse" message="tns:ICHA_DeleteCHARepresentative_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindAppDetailsFull">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindAppDetailsFull" message="tns:ICHA_BindAppDetailsFull_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindAppDetailsFullResponse" message="tns:ICHA_BindAppDetailsFull_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Check_ProductMaster">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Check_ProductMaster" message="tns:ICHA_Check_ProductMaster_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Check_ProductMasterResponse" message="tns:ICHA_Check_ProductMaster_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindReprsentative">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindReprsentative" message="tns:ICHA_BindReprsentative_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindReprsentativeResponse" message="tns:ICHA_BindReprsentative_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindApplications_NOC_Rejected">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindApplications_NOC_Rejected" message="tns:ICHA_BindApplications_NOC_Rejected_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindApplications_NOC_RejectedResponse" message="tns:ICHA_BindApplications_NOC_Rejected_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Update_CHA_License">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Update_CHA_License" message="tns:ICHA_Update_CHA_License_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Update_CHA_LicenseResponse" message="tns:ICHA_Update_CHA_License_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Update_CHA_PhotoID">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Update_CHA_PhotoID" message="tns:ICHA_Update_CHA_PhotoID_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Update_CHA_PhotoIDResponse" message="tns:ICHA_Update_CHA_PhotoID_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="insert_HSCode_Details">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/insert_HSCode_Details" message="tns:ICHA_insert_HSCode_Details_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/insert_HSCode_DetailsResponse" message="tns:ICHA_insert_HSCode_Details_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindAppDetailsForCHA">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindAppDetailsForCHA" message="tns:ICHA_BindAppDetailsForCHA_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindAppDetailsForCHAResponse" message="tns:ICHA_BindAppDetailsForCHA_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Get_CHA_App_DocDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Get_CHA_App_DocDetails" message="tns:ICHA_Get_CHA_App_DocDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Get_CHA_App_DocDetailsResponse" message="tns:ICHA_Get_CHA_App_DocDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindNOCCerificate">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindNOCCerificate" message="tns:ICHA_BindNOCCerificate_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindNOCCerificateResponse" message="tns:ICHA_BindNOCCerificate_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteDocument">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/DeleteDocument" message="tns:ICHA_DeleteDocument_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/DeleteDocumentResponse" message="tns:ICHA_DeleteDocument_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindApplicationStatus">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindApplicationStatus" message="tns:ICHA_BindApplicationStatus_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindApplicationStatusResponse" message="tns:ICHA_BindApplicationStatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Bind_AssignedInspApplications">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Bind_AssignedInspApplications" message="tns:ICHA_Bind_AssignedInspApplications_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Bind_AssignedInspApplicationsResponse" message="tns:ICHA_Bind_AssignedInspApplications_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAppClarify">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/GetAppClarify" message="tns:ICHA_GetAppClarify_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/GetAppClarifyResponse" message="tns:ICHA_GetAppClarify_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Delete_BOE_DocumentDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Delete_BOE_DocumentDetails" message="tns:ICHA_Delete_BOE_DocumentDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Delete_BOE_DocumentDetailsResponse" message="tns:ICHA_Delete_BOE_DocumentDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Delete_EO_DocumentDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Delete_EO_DocumentDetails" message="tns:ICHA_Delete_EO_DocumentDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Delete_EO_DocumentDetailsResponse" message="tns:ICHA_Delete_EO_DocumentDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="insert_BOE_DocDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/insert_BOE_DocDetails" message="tns:ICHA_insert_BOE_DocDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/insert_BOE_DocDetailsResponse" message="tns:ICHA_insert_BOE_DocDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteProductForGeneralApp">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/DeleteProductForGeneralApp" message="tns:ICHA_DeleteProductForGeneralApp_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/DeleteProductForGeneralAppResponse" message="tns:ICHA_DeleteProductForGeneralApp_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertProductDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/InsertProductDetails" message="tns:ICHA_InsertProductDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/InsertProductDetailsResponse" message="tns:ICHA_InsertProductDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteCHARep">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/DeleteCHARep" message="tns:ICHA_DeleteCHARep_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/DeleteCHARepResponse" message="tns:ICHA_DeleteCHARep_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertCHARepresentative">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/InsertCHARepresentative" message="tns:ICHA_InsertCHARepresentative_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/InsertCHARepresentativeResponse" message="tns:ICHA_InsertCHARepresentative_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Update_ClarifiedApplication">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Update_ClarifiedApplication" message="tns:ICHA_Update_ClarifiedApplication_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Update_ClarifiedApplicationResponse" message="tns:ICHA_Update_ClarifiedApplication_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindCHARepresentativeCL">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/BindCHARepresentativeCL" message="tns:ICHA_BindCHARepresentativeCL_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/BindCHARepresentativeCLResponse" message="tns:ICHA_BindCHARepresentativeCL_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Insert_MPaymentViaDD_details">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Insert_MPaymentViaDD_details" message="tns:ICHA_Insert_MPaymentViaDD_details_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Insert_MPaymentViaDD_detailsResponse" message="tns:ICHA_Insert_MPaymentViaDD_details_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Get_PaidAppDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Get_PaidAppDetails" message="tns:ICHA_Get_PaidAppDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Get_PaidAppDetailsResponse" message="tns:ICHA_Get_PaidAppDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Update_MPaymentViaDD_details">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Update_MPaymentViaDD_details" message="tns:ICHA_Update_MPaymentViaDD_details_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Update_MPaymentViaDD_detailsResponse" message="tns:ICHA_Update_MPaymentViaDD_details_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Delete_PaymentViaDD_details">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Delete_PaymentViaDD_details" message="tns:ICHA_Delete_PaymentViaDD_details_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Delete_PaymentViaDD_detailsResponse" message="tns:ICHA_Delete_PaymentViaDD_details_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Get_DraftApplications">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICHA/Get_DraftApplications" message="tns:ICHA_Get_DraftApplications_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICHA/Get_DraftApplicationsResponse" message="tns:ICHA_Get_DraftApplications_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_ICHA" type="tns:ICHA">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="Update_PADR_ClarifiedApp">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Update_PADR_ClarifiedApp" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="insert_Specimen_Copy">
+      <soap:operation soapAction="http://tempuri.org/ICHA/insert_Specimen_Copy" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Delete_Specimen_Copy">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Delete_Specimen_Copy" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Delete_ProductVsDocuments">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Delete_ProductVsDocuments" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAutoCompleteData">
+      <soap:operation soapAction="http://tempuri.org/ICHA/GetAutoCompleteData" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BOEUpdateFIPS">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BOEUpdateFIPS" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Check_DupliacteBoE_Draft">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Check_DupliacteBoE_Draft" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindHomePageDetails">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindHomePageDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Get_RefNo">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Get_RefNo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Delete_RefNoApplication">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Delete_RefNoApplication" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Get_StorageTypes">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Get_StorageTypes" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetdeadApplication">
+      <soap:operation soapAction="http://tempuri.org/ICHA/GetdeadApplication" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetdeadApplication_INS">
+      <soap:operation soapAction="http://tempuri.org/ICHA/GetdeadApplication_INS" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Delete_EUB_TempDocumentDetails">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Delete_EUB_TempDocumentDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAcknowledgeAppointments">
+      <soap:operation soapAction="http://tempuri.org/ICHA/GetAcknowledgeAppointments" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateAckAppointments">
+      <soap:operation soapAction="http://tempuri.org/ICHA/UpdateAckAppointments" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppointmentDtls">
+      <soap:operation soapAction="http://tempuri.org/ICHA/GetAppointmentDtls" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateNewAppointment">
+      <soap:operation soapAction="http://tempuri.org/ICHA/UpdateNewAppointment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAcknowledgedAppointments">
+      <soap:operation soapAction="http://tempuri.org/ICHA/GetAcknowledgedAppointments" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRectDiscrepancy">
+      <soap:operation soapAction="http://tempuri.org/ICHA/GetRectDiscrepancy" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDiscDetails">
+      <soap:operation soapAction="http://tempuri.org/ICHA/UpdateDiscDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindApplications_NOC_IssuedSearch">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindApplications_NOC_IssuedSearch" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindApplications_NOC_RejectedSearch">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindApplications_NOC_RejectedSearch" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Get_PaidAppDetailsSearch">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Get_PaidAppDetailsSearch" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRejectedApp">
+      <soap:operation soapAction="http://tempuri.org/ICHA/GetRejectedApp" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeletTempDocDetails">
+      <soap:operation soapAction="http://tempuri.org/ICHA/DeletTempDocDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppntDtls">
+      <soap:operation soapAction="http://tempuri.org/ICHA/GetAppntDtls" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIECodeforDoc">
+      <soap:operation soapAction="http://tempuri.org/ICHA/GetIECodeforDoc" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetComDocDtlsOfCHA">
+      <soap:operation soapAction="http://tempuri.org/ICHA/GetComDocDtlsOfCHA" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDocDtlsByIECode">
+      <soap:operation soapAction="http://tempuri.org/ICHA/GetDocDtlsByIECode" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindDetailsforProduct">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindDetailsforProduct" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Update_ProductDetails">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Update_ProductDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindDetailsforProductInBulk">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindDetailsforProductInBulk" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Delete_DocumentInClarificatin">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Delete_DocumentInClarificatin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Update_ImporterInClarificatin">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Update_ImporterInClarificatin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckDuplicateDraftNo">
+      <soap:operation soapAction="http://tempuri.org/ICHA/CheckDuplicateDraftNo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListReturnSample">
+      <soap:operation soapAction="http://tempuri.org/ICHA/ListReturnSample" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReturnSampleProcess">
+      <soap:operation soapAction="http://tempuri.org/ICHA/ReturnSampleProcess" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateSampeCollect">
+      <soap:operation soapAction="http://tempuri.org/ICHA/UpdateSampeCollect" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListReturnSampleSearch">
+      <soap:operation soapAction="http://tempuri.org/ICHA/ListReturnSampleSearch" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="insert_ProductVsDocument">
+      <soap:operation soapAction="http://tempuri.org/ICHA/insert_ProductVsDocument" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Delete_TempProductDocument">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Delete_TempProductDocument" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Delete_ProductDocument">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Delete_ProductDocument" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Update_ProductVsDocument">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Update_ProductVsDocument" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckDuplicateBOE">
+      <soap:operation soapAction="http://tempuri.org/ICHA/CheckDuplicateBOE" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDocforClarificationInBulk">
+      <soap:operation soapAction="http://tempuri.org/ICHA/UpdateDocforClarificationInBulk" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppClarifyByConsId">
+      <soap:operation soapAction="http://tempuri.org/ICHA/GetAppClarifyByConsId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindListToUpdateKBE">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindListToUpdateKBE" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Select_KBOE_LogByCID">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Select_KBOE_LogByCID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Insert_BillOfentry_Log">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Insert_BillOfentry_Log" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindListWithoutBOE">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindListWithoutBOE" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBOEBYConsignmnetId">
+      <soap:operation soapAction="http://tempuri.org/ICHA/GetBOEBYConsignmnetId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateBOE_Log">
+      <soap:operation soapAction="http://tempuri.org/ICHA/UpdateBOE_Log" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BOEForClarification">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BOEForClarification" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindPGDetailsForConsignment">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindPGDetailsForConsignment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindReceiptPG">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindReceiptPG" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteMerchantLogDetails">
+      <soap:operation soapAction="http://tempuri.org/ICHA/DeleteMerchantLogDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Insert_MerchantTranLog_details">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Insert_MerchantTranLog_details" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Insert_SBIMerchantTranLog_details">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Insert_SBIMerchantTranLog_details" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckDuplicateBOEByConsID">
+      <soap:operation soapAction="http://tempuri.org/ICHA/CheckDuplicateBOEByConsID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckCHALicenceValidity">
+      <soap:operation soapAction="http://tempuri.org/ICHA/CheckCHALicenceValidity" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CHAApplicationForApprovalRejection">
+      <soap:operation soapAction="http://tempuri.org/ICHA/CHAApplicationForApprovalRejection" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateUserProfile">
+      <soap:operation soapAction="http://tempuri.org/ICHA/UpdateUserProfile" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindEditInfoDtls">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindEditInfoDtls" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertEditInfoDtls">
+      <soap:operation soapAction="http://tempuri.org/ICHA/InsertEditInfoDtls" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteIGMDoc">
+      <soap:operation soapAction="http://tempuri.org/ICHA/DeleteIGMDoc" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Insert_IGM_Log">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Insert_IGM_Log" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Bind_Port_Active">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Bind_Port_Active" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Insert_Cha_Port">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Insert_Cha_Port" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Delete_Cha_Port">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Delete_Cha_Port" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckCHAProfileUpdateRequest">
+      <soap:operation soapAction="http://tempuri.org/ICHA/CheckCHAProfileUpdateRequest" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertPayment">
+      <soap:operation soapAction="http://tempuri.org/ICHA/InsertPayment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateRejNewAppointment">
+      <soap:operation soapAction="http://tempuri.org/ICHA/UpdateRejNewAppointment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateRejAckAppointments">
+      <soap:operation soapAction="http://tempuri.org/ICHA/UpdateRejAckAppointments" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckPayStatus">
+      <soap:operation soapAction="http://tempuri.org/ICHA/CheckPayStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckPaymentTimeStatus">
+      <soap:operation soapAction="http://tempuri.org/ICHA/CheckPaymentTimeStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertGSTStatus">
+      <soap:operation soapAction="http://tempuri.org/ICHA/InsertGSTStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindDetailsforTempProduct">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindDetailsforTempProduct" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateTempDetails">
+      <soap:operation soapAction="http://tempuri.org/ICHA/UpdateTempDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckCustomBOE">
+      <soap:operation soapAction="http://tempuri.org/ICHA/CheckCustomBOE" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckVIFeeStatus">
+      <soap:operation soapAction="http://tempuri.org/ICHA/CheckVIFeeStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddVIFee">
+      <soap:operation soapAction="http://tempuri.org/ICHA/AddVIFee" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateVIFee">
+      <soap:operation soapAction="http://tempuri.org/ICHA/UpdateVIFee" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindImporterMailID">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindImporterMailID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertSupportingDocs">
+      <soap:operation soapAction="http://tempuri.org/ICHA/InsertSupportingDocs" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSupportingDocs">
+      <soap:operation soapAction="http://tempuri.org/ICHA/GetSupportingDocs" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteDoc">
+      <soap:operation soapAction="http://tempuri.org/ICHA/DeleteDoc" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteClrDoc">
+      <soap:operation soapAction="http://tempuri.org/ICHA/DeleteClrDoc" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitDoc">
+      <soap:operation soapAction="http://tempuri.org/ICHA/SubmitDoc" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitClrDoc">
+      <soap:operation soapAction="http://tempuri.org/ICHA/SubmitClrDoc" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindRejectedAppForProcessSearch">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindRejectedAppForProcessSearch" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertPaymentVeriFication_Log">
+      <soap:operation soapAction="http://tempuri.org/ICHA/InsertPaymentVeriFication_Log" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Update_PaymentVeriFication_Log">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Update_PaymentVeriFication_Log" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DoWork">
+      <soap:operation soapAction="http://tempuri.org/ICHA/DoWork" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CHA_HOMEPAGE">
+      <soap:operation soapAction="http://tempuri.org/ICHA/CHA_HOMEPAGE" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateNewUser">
+      <soap:operation soapAction="http://tempuri.org/ICHA/CreateNewUser" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindStates">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindStates" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindSourceCountry">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindSourceCountry" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindDistrict">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindDistrict" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindPort">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindPort" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindImportPurpose">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindImportPurpose" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAuthrisedPersonDetails">
+      <soap:operation soapAction="http://tempuri.org/ICHA/GetAuthrisedPersonDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateAOPersons">
+      <soap:operation soapAction="http://tempuri.org/ICHA/UpdateAOPersons" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindPortEntry">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindPortEntry" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCHA_Details">
+      <soap:operation soapAction="http://tempuri.org/ICHA/GetCHA_Details" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllProductsForApp">
+      <soap:operation soapAction="http://tempuri.org/ICHA/GetAllProductsForApp" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteAOPersons">
+      <soap:operation soapAction="http://tempuri.org/ICHA/DeleteAOPersons" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCFSAgnstPortForApp">
+      <soap:operation soapAction="http://tempuri.org/ICHA/GetCFSAgnstPortForApp" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertTempDetails">
+      <soap:operation soapAction="http://tempuri.org/ICHA/InsertTempDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUnits">
+      <soap:operation soapAction="http://tempuri.org/ICHA/GetUnits" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTempDetails">
+      <soap:operation soapAction="http://tempuri.org/ICHA/GetTempDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Bind_Document">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Bind_Document" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Get_DocumentID">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Get_DocumentID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="insert_DocumentDetails">
+      <soap:operation soapAction="http://tempuri.org/ICHA/insert_DocumentDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="insert_DocumentDetails_IMP">
+      <soap:operation soapAction="http://tempuri.org/ICHA/insert_DocumentDetails_IMP" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="insert_TempApplication">
+      <soap:operation soapAction="http://tempuri.org/ICHA/insert_TempApplication" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Update_ImporterMaster">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Update_ImporterMaster" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Check_ImporterMaster">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Check_ImporterMaster" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCHALicenseExist">
+      <soap:operation soapAction="http://tempuri.org/ICHA/GetCHALicenseExist" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindApplicationForPayment">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindApplicationForPayment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindApplicationAtHomePage">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindApplicationAtHomePage" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindTotalSampleAtHomePage">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindTotalSampleAtHomePage" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindCHAImportPermit">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindCHAImportPermit" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="insert_CHAImportPermit">
+      <soap:operation soapAction="http://tempuri.org/ICHA/insert_CHAImportPermit" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Insert_Payment_details">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Insert_Payment_details" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindApplicationListForClarifation">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindApplicationListForClarifation" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindApplicationForClarifation">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindApplicationForClarifation" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindReceipt">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindReceipt" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindAmendedDoc">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindAmendedDoc" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ClarifyApplication">
+      <soap:operation soapAction="http://tempuri.org/ICHA/ClarifyApplication" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Update_DocumentDetails">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Update_DocumentDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteTempProductForGeneralApp">
+      <soap:operation soapAction="http://tempuri.org/ICHA/DeleteTempProductForGeneralApp" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteTempProductForBulkApp">
+      <soap:operation soapAction="http://tempuri.org/ICHA/DeleteTempProductForBulkApp" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindCHAApplicationCycle">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindCHAApplicationCycle" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindCHAProfile">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindCHAProfile" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindApplications_NOC_Issued">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindApplications_NOC_Issued" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Insert_PaymentViaDD_details">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Insert_PaymentViaDD_details" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Update_PaymentViaDD_details">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Update_PaymentViaDD_details" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindPaymentOfDraft">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindPaymentOfDraft" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindApplicationAtHomePageHistory">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindApplicationAtHomePageHistory" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="insert_Application">
+      <soap:operation soapAction="http://tempuri.org/ICHA/insert_Application" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="insert_BOE_DocumentDetails">
+      <soap:operation soapAction="http://tempuri.org/ICHA/insert_BOE_DocumentDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Delete_BOE_TempDocumentDetails">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Delete_BOE_TempDocumentDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindImporterNameByIECODE">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindImporterNameByIECODE" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindManufacturerName">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindManufacturerName" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindItemDescByHSCODE">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindItemDescByHSCODE" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="insert_CHARepresentative">
+      <soap:operation soapAction="http://tempuri.org/ICHA/insert_CHARepresentative" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindCHARepresentative">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindCHARepresentative" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Delete_EO_TempDocumentDetails">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Delete_EO_TempDocumentDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteCHARepresentative">
+      <soap:operation soapAction="http://tempuri.org/ICHA/DeleteCHARepresentative" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindAppDetailsFull">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindAppDetailsFull" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Check_ProductMaster">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Check_ProductMaster" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindReprsentative">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindReprsentative" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindApplications_NOC_Rejected">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindApplications_NOC_Rejected" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Update_CHA_License">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Update_CHA_License" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Update_CHA_PhotoID">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Update_CHA_PhotoID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="insert_HSCode_Details">
+      <soap:operation soapAction="http://tempuri.org/ICHA/insert_HSCode_Details" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindAppDetailsForCHA">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindAppDetailsForCHA" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Get_CHA_App_DocDetails">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Get_CHA_App_DocDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindNOCCerificate">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindNOCCerificate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteDocument">
+      <soap:operation soapAction="http://tempuri.org/ICHA/DeleteDocument" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindApplicationStatus">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindApplicationStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Bind_AssignedInspApplications">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Bind_AssignedInspApplications" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppClarify">
+      <soap:operation soapAction="http://tempuri.org/ICHA/GetAppClarify" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Delete_BOE_DocumentDetails">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Delete_BOE_DocumentDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Delete_EO_DocumentDetails">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Delete_EO_DocumentDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="insert_BOE_DocDetails">
+      <soap:operation soapAction="http://tempuri.org/ICHA/insert_BOE_DocDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteProductForGeneralApp">
+      <soap:operation soapAction="http://tempuri.org/ICHA/DeleteProductForGeneralApp" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertProductDetails">
+      <soap:operation soapAction="http://tempuri.org/ICHA/InsertProductDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteCHARep">
+      <soap:operation soapAction="http://tempuri.org/ICHA/DeleteCHARep" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertCHARepresentative">
+      <soap:operation soapAction="http://tempuri.org/ICHA/InsertCHARepresentative" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Update_ClarifiedApplication">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Update_ClarifiedApplication" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindCHARepresentativeCL">
+      <soap:operation soapAction="http://tempuri.org/ICHA/BindCHARepresentativeCL" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Insert_MPaymentViaDD_details">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Insert_MPaymentViaDD_details" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Get_PaidAppDetails">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Get_PaidAppDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Update_MPaymentViaDD_details">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Update_MPaymentViaDD_details" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Delete_PaymentViaDD_details">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Delete_PaymentViaDD_details" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Get_DraftApplications">
+      <soap:operation soapAction="http://tempuri.org/ICHA/Get_DraftApplications" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="CHA">
+    <wsdl:port name="BasicHttpBinding_ICHA" binding="tns:BasicHttpBinding_ICHA">
+      <soap:address location="http://localhost:61393/CHA.svc" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

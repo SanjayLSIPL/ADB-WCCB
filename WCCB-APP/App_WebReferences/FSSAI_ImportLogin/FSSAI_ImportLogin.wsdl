@@ -1,0 +1,610 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tns="http://tempuri.org/" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" name="FSSAI_ImportLogin" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://localhost:55170/FSSAI_ImportLogin.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://localhost:55170/FSSAI_ImportLogin.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://localhost:55170/FSSAI_ImportLogin.svc?xsd=xsd2" />
+      <xsd:import schemaLocation="http://localhost:55170/FSSAI_ImportLogin.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IFSSAI_ImportLogin_Consignment_ScoreResult_InputMessage">
+    <wsdl:part name="parameters" element="tns:Consignment_ScoreResult" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_Consignment_ScoreResult_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Consignment_ScoreResultResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_Consignment_InsertScorecard_InputMessage">
+    <wsdl:part name="parameters" element="tns:Consignment_InsertScorecard" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_Consignment_InsertScorecard_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Consignment_InsertScorecardResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_GetNewConsignmentsHSCODE_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetNewConsignmentsHSCODE" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_GetNewConsignmentsHSCODE_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetNewConsignmentsHSCODEResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_Consignment_AllreadyScoreGenerated_InputMessage">
+    <wsdl:part name="parameters" element="tns:Consignment_AllreadyScoreGenerated" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_Consignment_AllreadyScoreGenerated_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Consignment_AllreadyScoreGeneratedResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_BindProductForConsignmentScorecard_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindProductForConsignmentScorecard" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_BindProductForConsignmentScorecard_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindProductForConsignmentScorecardResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_ScoreCardStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:ScoreCardStatus" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_ScoreCardStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ScoreCardStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_Update_ScoreCardStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:Update_ScoreCardStatus" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_Update_ScoreCardStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Update_ScoreCardStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_DoWork_InputMessage">
+    <wsdl:part name="parameters" element="tns:DoWork" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_DoWork_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DoWorkResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_Chart_InputMessage">
+    <wsdl:part name="parameters" element="tns:Chart" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_Chart_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ChartResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_ValidateUser_InputMessage">
+    <wsdl:part name="parameters" element="tns:ValidateUser" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_ValidateUser_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ValidateUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_BindUser_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindUser" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_BindUser_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_GetUserMenu_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserMenu" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_GetUserMenu_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserMenuResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_ChangePassword_InputMessage">
+    <wsdl:part name="parameters" element="tns:ChangePassword" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_ChangePassword_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ChangePasswordResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_BindQuestion_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindQuestion" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_BindQuestion_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindQuestionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_ErrorLog_InputMessage">
+    <wsdl:part name="parameters" element="tns:ErrorLog" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_ErrorLog_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ErrorLogResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_ValidateSecurityQuestion_InputMessage">
+    <wsdl:part name="parameters" element="tns:ValidateSecurityQuestion" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_ValidateSecurityQuestion_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ValidateSecurityQuestionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_UpdateUserPassword_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateUserPassword" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_UpdateUserPassword_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateUserPasswordResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_IPtrack_InputMessage">
+    <wsdl:part name="parameters" element="tns:IPtrack" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_IPtrack_OutputMessage">
+    <wsdl:part name="parameters" element="tns:IPtrackResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_IPtrackUp_InputMessage">
+    <wsdl:part name="parameters" element="tns:IPtrackUp" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_IPtrackUp_OutputMessage">
+    <wsdl:part name="parameters" element="tns:IPtrackUpResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_GetLastLogin_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetLastLogin" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_GetLastLogin_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetLastLoginResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_EmailLog_InputMessage">
+    <wsdl:part name="parameters" element="tns:EmailLog" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_EmailLog_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EmailLogResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_SMSLog_InputMessage">
+    <wsdl:part name="parameters" element="tns:SMSLog" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_SMSLog_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SMSLogResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_ChartForRegistration_InputMessage">
+    <wsdl:part name="parameters" element="tns:ChartForRegistration" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_ChartForRegistration_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ChartForRegistrationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_ChartPreceesed_VS_Pending_InputMessage">
+    <wsdl:part name="parameters" element="tns:ChartPreceesed_VS_Pending" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_ChartPreceesed_VS_Pending_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ChartPreceesed_VS_PendingResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_GetUserDetailsforchangePassword_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserDetailsforchangePassword" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_GetUserDetailsforchangePassword_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserDetailsforchangePasswordResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_Consignment_SamplingRequired_InputMessage">
+    <wsdl:part name="parameters" element="tns:Consignment_SamplingRequired" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_Consignment_SamplingRequired_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Consignment_SamplingRequiredResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_LastFiveTestRecord_InputMessage">
+    <wsdl:part name="parameters" element="tns:LastFiveTestRecord" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_LastFiveTestRecord_OutputMessage">
+    <wsdl:part name="parameters" element="tns:LastFiveTestRecordResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_GethelpDeskCount_InputMessage">
+    <wsdl:part name="parameters" element="tns:GethelpDeskCount" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_GethelpDeskCount_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GethelpDeskCountResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_SMSCount_InputMessage">
+    <wsdl:part name="parameters" element="tns:SMSCount" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_SMSCount_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SMSCountResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_GetFIPS_RecommDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetFIPS_RecommDetails" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_GetFIPS_RecommDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetFIPS_RecommDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_BindSuperAdmin_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindSuperAdmin" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_ImportLogin_BindSuperAdmin_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindSuperAdminResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IFSSAI_ImportLogin">
+    <wsdl:operation name="Consignment_ScoreResult">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/Consignment_ScoreResult" message="tns:IFSSAI_ImportLogin_Consignment_ScoreResult_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/Consignment_ScoreResultResponse" message="tns:IFSSAI_ImportLogin_Consignment_ScoreResult_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Consignment_InsertScorecard">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/Consignment_InsertScorecard" message="tns:IFSSAI_ImportLogin_Consignment_InsertScorecard_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/Consignment_InsertScorecardResponse" message="tns:IFSSAI_ImportLogin_Consignment_InsertScorecard_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNewConsignmentsHSCODE">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/GetNewConsignmentsHSCODE" message="tns:IFSSAI_ImportLogin_GetNewConsignmentsHSCODE_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/GetNewConsignmentsHSCODEResponse" message="tns:IFSSAI_ImportLogin_GetNewConsignmentsHSCODE_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Consignment_AllreadyScoreGenerated">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/Consignment_AllreadyScoreGenerated" message="tns:IFSSAI_ImportLogin_Consignment_AllreadyScoreGenerated_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/Consignment_AllreadyScoreGeneratedResponse" message="tns:IFSSAI_ImportLogin_Consignment_AllreadyScoreGenerated_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindProductForConsignmentScorecard">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/BindProductForConsignmentScorecard" message="tns:IFSSAI_ImportLogin_BindProductForConsignmentScorecard_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/BindProductForConsignmentScorecardResponse" message="tns:IFSSAI_ImportLogin_BindProductForConsignmentScorecard_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ScoreCardStatus">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/ScoreCardStatus" message="tns:IFSSAI_ImportLogin_ScoreCardStatus_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/ScoreCardStatusResponse" message="tns:IFSSAI_ImportLogin_ScoreCardStatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Update_ScoreCardStatus">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/Update_ScoreCardStatus" message="tns:IFSSAI_ImportLogin_Update_ScoreCardStatus_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/Update_ScoreCardStatusResponse" message="tns:IFSSAI_ImportLogin_Update_ScoreCardStatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DoWork">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/DoWork" message="tns:IFSSAI_ImportLogin_DoWork_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/DoWorkResponse" message="tns:IFSSAI_ImportLogin_DoWork_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Chart">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/Chart" message="tns:IFSSAI_ImportLogin_Chart_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/ChartResponse" message="tns:IFSSAI_ImportLogin_Chart_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ValidateUser">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/ValidateUser" message="tns:IFSSAI_ImportLogin_ValidateUser_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/ValidateUserResponse" message="tns:IFSSAI_ImportLogin_ValidateUser_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindUser">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/BindUser" message="tns:IFSSAI_ImportLogin_BindUser_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/BindUserResponse" message="tns:IFSSAI_ImportLogin_BindUser_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserMenu">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/GetUserMenu" message="tns:IFSSAI_ImportLogin_GetUserMenu_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/GetUserMenuResponse" message="tns:IFSSAI_ImportLogin_GetUserMenu_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ChangePassword">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/ChangePassword" message="tns:IFSSAI_ImportLogin_ChangePassword_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/ChangePasswordResponse" message="tns:IFSSAI_ImportLogin_ChangePassword_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindQuestion">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/BindQuestion" message="tns:IFSSAI_ImportLogin_BindQuestion_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/BindQuestionResponse" message="tns:IFSSAI_ImportLogin_BindQuestion_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ErrorLog">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/ErrorLog" message="tns:IFSSAI_ImportLogin_ErrorLog_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/ErrorLogResponse" message="tns:IFSSAI_ImportLogin_ErrorLog_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ValidateSecurityQuestion">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/ValidateSecurityQuestion" message="tns:IFSSAI_ImportLogin_ValidateSecurityQuestion_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/ValidateSecurityQuestionResponse" message="tns:IFSSAI_ImportLogin_ValidateSecurityQuestion_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateUserPassword">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/UpdateUserPassword" message="tns:IFSSAI_ImportLogin_UpdateUserPassword_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/UpdateUserPasswordResponse" message="tns:IFSSAI_ImportLogin_UpdateUserPassword_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="IPtrack">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/IPtrack" message="tns:IFSSAI_ImportLogin_IPtrack_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/IPtrackResponse" message="tns:IFSSAI_ImportLogin_IPtrack_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="IPtrackUp">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/IPtrackUp" message="tns:IFSSAI_ImportLogin_IPtrackUp_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/IPtrackUpResponse" message="tns:IFSSAI_ImportLogin_IPtrackUp_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLastLogin">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/GetLastLogin" message="tns:IFSSAI_ImportLogin_GetLastLogin_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/GetLastLoginResponse" message="tns:IFSSAI_ImportLogin_GetLastLogin_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EmailLog">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/EmailLog" message="tns:IFSSAI_ImportLogin_EmailLog_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/EmailLogResponse" message="tns:IFSSAI_ImportLogin_EmailLog_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SMSLog">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/SMSLog" message="tns:IFSSAI_ImportLogin_SMSLog_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/SMSLogResponse" message="tns:IFSSAI_ImportLogin_SMSLog_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ChartForRegistration">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/ChartForRegistration" message="tns:IFSSAI_ImportLogin_ChartForRegistration_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/ChartForRegistrationResponse" message="tns:IFSSAI_ImportLogin_ChartForRegistration_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ChartPreceesed_VS_Pending">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/ChartPreceesed_VS_Pending" message="tns:IFSSAI_ImportLogin_ChartPreceesed_VS_Pending_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/ChartPreceesed_VS_PendingResponse" message="tns:IFSSAI_ImportLogin_ChartPreceesed_VS_Pending_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserDetailsforchangePassword">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/GetUserDetailsforchangePassword" message="tns:IFSSAI_ImportLogin_GetUserDetailsforchangePassword_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/GetUserDetailsforchangePasswordResponse" message="tns:IFSSAI_ImportLogin_GetUserDetailsforchangePassword_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Consignment_SamplingRequired">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/Consignment_SamplingRequired" message="tns:IFSSAI_ImportLogin_Consignment_SamplingRequired_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/Consignment_SamplingRequiredResponse" message="tns:IFSSAI_ImportLogin_Consignment_SamplingRequired_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="LastFiveTestRecord">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/LastFiveTestRecord" message="tns:IFSSAI_ImportLogin_LastFiveTestRecord_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/LastFiveTestRecordResponse" message="tns:IFSSAI_ImportLogin_LastFiveTestRecord_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GethelpDeskCount">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/GethelpDeskCount" message="tns:IFSSAI_ImportLogin_GethelpDeskCount_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/GethelpDeskCountResponse" message="tns:IFSSAI_ImportLogin_GethelpDeskCount_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SMSCount">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/SMSCount" message="tns:IFSSAI_ImportLogin_SMSCount_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/SMSCountResponse" message="tns:IFSSAI_ImportLogin_SMSCount_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetFIPS_RecommDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/GetFIPS_RecommDetails" message="tns:IFSSAI_ImportLogin_GetFIPS_RecommDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/GetFIPS_RecommDetailsResponse" message="tns:IFSSAI_ImportLogin_GetFIPS_RecommDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindSuperAdmin">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/BindSuperAdmin" message="tns:IFSSAI_ImportLogin_BindSuperAdmin_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_ImportLogin/BindSuperAdminResponse" message="tns:IFSSAI_ImportLogin_BindSuperAdmin_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_IFSSAI_ImportLogin" type="tns:IFSSAI_ImportLogin">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="Consignment_ScoreResult">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_ImportLogin/Consignment_ScoreResult" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Consignment_InsertScorecard">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_ImportLogin/Consignment_InsertScorecard" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNewConsignmentsHSCODE">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_ImportLogin/GetNewConsignmentsHSCODE" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Consignment_AllreadyScoreGenerated">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_ImportLogin/Consignment_AllreadyScoreGenerated" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindProductForConsignmentScorecard">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_ImportLogin/BindProductForConsignmentScorecard" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ScoreCardStatus">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_ImportLogin/ScoreCardStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Update_ScoreCardStatus">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_ImportLogin/Update_ScoreCardStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DoWork">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_ImportLogin/DoWork" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Chart">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_ImportLogin/Chart" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidateUser">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_ImportLogin/ValidateUser" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindUser">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_ImportLogin/BindUser" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserMenu">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_ImportLogin/GetUserMenu" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangePassword">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_ImportLogin/ChangePassword" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindQuestion">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_ImportLogin/BindQuestion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ErrorLog">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_ImportLogin/ErrorLog" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidateSecurityQuestion">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_ImportLogin/ValidateSecurityQuestion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateUserPassword">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_ImportLogin/UpdateUserPassword" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IPtrack">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_ImportLogin/IPtrack" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IPtrackUp">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_ImportLogin/IPtrackUp" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLastLogin">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_ImportLogin/GetLastLogin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EmailLog">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_ImportLogin/EmailLog" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SMSLog">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_ImportLogin/SMSLog" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChartForRegistration">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_ImportLogin/ChartForRegistration" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChartPreceesed_VS_Pending">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_ImportLogin/ChartPreceesed_VS_Pending" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserDetailsforchangePassword">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_ImportLogin/GetUserDetailsforchangePassword" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Consignment_SamplingRequired">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_ImportLogin/Consignment_SamplingRequired" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LastFiveTestRecord">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_ImportLogin/LastFiveTestRecord" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GethelpDeskCount">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_ImportLogin/GethelpDeskCount" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SMSCount">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_ImportLogin/SMSCount" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFIPS_RecommDetails">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_ImportLogin/GetFIPS_RecommDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindSuperAdmin">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_ImportLogin/BindSuperAdmin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="FSSAI_ImportLogin">
+    <wsdl:port name="BasicHttpBinding_IFSSAI_ImportLogin" binding="tns:BasicHttpBinding_IFSSAI_ImportLogin">
+      <soap:address location="http://localhost:55170/FSSAI_ImportLogin.svc" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

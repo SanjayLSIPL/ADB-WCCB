@@ -1,0 +1,1903 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tns="http://tempuri.org/" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" name="InspectionOfficer" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://localhost:61393/InspectionOfficer.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://localhost:61393/InspectionOfficer.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://localhost:61393/InspectionOfficer.svc?xsd=xsd2" />
+      <xsd:import schemaLocation="http://localhost:61393/InspectionOfficer.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/" />
+      <xsd:import schemaLocation="http://localhost:61393/InspectionOfficer.svc?xsd=xsd4" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IInspectionOfficer_BindListSampleForNOC_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindListSampleForNOC" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindListSampleForNOC_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindListSampleForNOCResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_SearchSampleListForNOC_InputMessage">
+    <wsdl:part name="parameters" element="tns:SearchSampleListForNOC" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_SearchSampleListForNOC_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SearchSampleListForNOCResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_InsertNOCLOG_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertNOCLOG" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_InsertNOCLOG_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertNOCLOGResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_IssueNOC_InputMessage">
+    <wsdl:part name="parameters" element="tns:IssueNOC" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_IssueNOC_OutputMessage">
+    <wsdl:part name="parameters" element="tns:IssueNOCResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindUserDetailsForMailMsg_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindUserDetailsForMailMsg" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindUserDetailsForMailMsg_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindUserDetailsForMailMsgResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindNOCCerificate_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindNOCCerificate" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindNOCCerificate_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindNOCCerificateResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindApprovedNOC_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindApprovedNOC" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindApprovedNOC_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindApprovedNOCResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_SearchBindApprovedNOC_InputMessage">
+    <wsdl:part name="parameters" element="tns:SearchBindApprovedNOC" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_SearchBindApprovedNOC_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SearchBindApprovedNOCResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_CheckSampleStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckSampleStatus" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_CheckSampleStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckSampleStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_CheckSampleRecondedNOCStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckSampleRecondedNOCStatus" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_CheckSampleRecondedNOCStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckSampleRecondedNOCStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindPortName_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindPortName" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindPortName_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindPortNameResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindUpdatedVisualInsp_INS_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindUpdatedVisualInsp_INS" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindUpdatedVisualInsp_INS_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindUpdatedVisualInsp_INSResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindSampleforUpdateVisualInsp_INS_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindSampleforUpdateVisualInsp_INS" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindSampleforUpdateVisualInsp_INS_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindSampleforUpdateVisualInsp_INSResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindApplicationForScrutiny_AO_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplicationForScrutiny_AO" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindApplicationForScrutiny_AO_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplicationForScrutiny_AOResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_DoWork_InputMessage">
+    <wsdl:part name="parameters" element="tns:DoWork" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_DoWork_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DoWorkResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindSampleGeneratedInForm1_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindSampleGeneratedInForm1" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindSampleGeneratedInForm1_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindSampleGeneratedInForm1Response" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindSampleGeneratedInForm_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindSampleGeneratedInForm" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindSampleGeneratedInForm_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindSampleGeneratedInFormResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindaAppAckByAO_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindaAppAckByAO" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindaAppAckByAO_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindaAppAckByAOResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_InsertSampleID_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertSampleID" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_InsertSampleID_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertSampleIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_GetLastSampleid_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetLastSampleid" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_GetLastSampleid_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetLastSampleidResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindDropDowns_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindDropDowns" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindDropDowns_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindDropDownsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindAppforUpdateVisualInsp_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindAppforUpdateVisualInsp" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindAppforUpdateVisualInsp_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindAppforUpdateVisualInspResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindSampleforUpdateVisualInsp_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindSampleforUpdateVisualInsp" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindSampleforUpdateVisualInsp_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindSampleforUpdateVisualInspResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindSampleforUpdateVisualInsp_BHQ_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindSampleforUpdateVisualInsp_BHQ" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindSampleforUpdateVisualInsp_BHQ_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindSampleforUpdateVisualInsp_BHQResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindUpdatedVisualInsp_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindUpdatedVisualInsp" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindUpdatedVisualInsp_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindUpdatedVisualInspResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindUpdatedVisualInsp_BHQ_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindUpdatedVisualInsp_BHQ" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindUpdatedVisualInsp_BHQ_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindUpdatedVisualInsp_BHQResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_InsertVisual_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertVisual" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_InsertVisual_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertVisualResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindSampleListForSumissionToLab_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindSampleListForSumissionToLab" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindSampleListForSumissionToLab_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindSampleListForSumissionToLabResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindSampleForSumissionToLab_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindSampleForSumissionToLab" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindSampleForSumissionToLab_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindSampleForSumissionToLabResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_ForwardSampletoLab_InputMessage">
+    <wsdl:part name="parameters" element="tns:ForwardSampletoLab" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_ForwardSampletoLab_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ForwardSampletoLabResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindSampleListSubmittedToLab_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindSampleListSubmittedToLab" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindSampleListSubmittedToLab_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindSampleListSubmittedToLabResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindSampleForSubmittedToLab_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindSampleForSubmittedToLab" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindSampleForSubmittedToLab_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindSampleForSubmittedToLabResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindAppDetailsForAppointinInspOfficer_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindAppDetailsForAppointinInspOfficer" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindAppDetailsForAppointinInspOfficer_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindAppDetailsForAppointinInspOfficerResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindVisualInspection_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindVisualInspection" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindVisualInspection_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindVisualInspectionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindSampleResendToLab_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindSampleResendToLab" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindSampleResendToLab_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindSampleResendToLabResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindLabDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindLabDetails" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindLabDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindLabDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_ResendSampletoLab_InputMessage">
+    <wsdl:part name="parameters" element="tns:ResendSampletoLab" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_ResendSampletoLab_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ResendSampletoLabResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_SamplingNotDone_InputMessage">
+    <wsdl:part name="parameters" element="tns:SamplingNotDone" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_SamplingNotDone_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SamplingNotDoneResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_InspectionLog_InputMessage">
+    <wsdl:part name="parameters" element="tns:InspectionLog" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_InspectionLog_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InspectionLogResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindSampleGeneratedInFormNew_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindSampleGeneratedInFormNew" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindSampleGeneratedInFormNew_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindSampleGeneratedInFormNewResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindProfileDetailsForUpdate_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindProfileDetailsForUpdate" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindProfileDetailsForUpdate_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindProfileDetailsForUpdateResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_UpdateProfile_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateProfile" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_UpdateProfile_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateProfileResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_UpdatePassword_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdatePassword" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_UpdatePassword_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdatePasswordResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_INSPHome_InputMessage">
+    <wsdl:part name="parameters" element="tns:INSPHome" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_INSPHome_OutputMessage">
+    <wsdl:part name="parameters" element="tns:INSPHomeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_GetAcknowledgedAppointments_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAcknowledgedAppointments" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_GetAcknowledgedAppointments_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAcknowledgedAppointmentsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_InsCFS_NotVisited_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsCFS_NotVisited" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_InsCFS_NotVisited_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsCFS_NotVisitedResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_InsSampleNotCollected_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsSampleNotCollected" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_InsSampleNotCollected_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsSampleNotCollectedResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_InsRejRecom_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsRejRecom" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_InsRejRecom_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsRejRecomResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_InsAllDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsAllDetails" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_InsAllDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsAllDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_AnalysisAndLabDetailsManual_InputMessage">
+    <wsdl:part name="parameters" element="tns:AnalysisAndLabDetailsManual" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_AnalysisAndLabDetailsManual_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AnalysisAndLabDetailsManualResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_AnalysisAndLabDetailsAuto_InputMessage">
+    <wsdl:part name="parameters" element="tns:AnalysisAndLabDetailsAuto" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_AnalysisAndLabDetailsAuto_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AnalysisAndLabDetailsAutoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_InsertLabAuto_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertLabAuto" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_InsertLabAuto_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertLabAutoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindAssignedLabGrid_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindAssignedLabGrid" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindAssignedLabGrid_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindAssignedLabGridResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_InsertLabManual_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertLabManual" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_InsertLabManual_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertLabManualResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindDescripencyDetai_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindDescripencyDetai" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindDescripencyDetai_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindDescripencyDetaiResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_ViewDescripencyDetail_InputMessage">
+    <wsdl:part name="parameters" element="tns:ViewDescripencyDetail" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_ViewDescripencyDetail_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ViewDescripencyDetailResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindFixedDescripencyDetail_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindFixedDescripencyDetail" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindFixedDescripencyDetail_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindFixedDescripencyDetailResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_GetDiscDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDiscDetails" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_GetDiscDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDiscDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_UpdateDiscDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateDiscDetails" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_UpdateDiscDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateDiscDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindDescripencyDetaiLSearch_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindDescripencyDetaiLSearch" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindDescripencyDetaiLSearch_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindDescripencyDetaiLSearchResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindFixedDescripencyDetailSearch_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindFixedDescripencyDetailSearch" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindFixedDescripencyDetailSearch_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindFixedDescripencyDetailSearchResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_GetPrdSampDtls_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPrdSampDtls" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_GetPrdSampDtls_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPrdSampDtlsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_GenerateSample_InputMessage">
+    <wsdl:part name="parameters" element="tns:GenerateSample" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_GenerateSample_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GenerateSampleResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_GetSampleDtls_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetSampleDtls" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_GetSampleDtls_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetSampleDtlsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_GetSampleDtlsforSubToLab_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetSampleDtlsforSubToLab" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_GetSampleDtlsforSubToLab_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetSampleDtlsforSubToLabResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_GetAcknowledgedAppointmentsSearch_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAcknowledgedAppointmentsSearch" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_GetAcknowledgedAppointmentsSearch_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAcknowledgedAppointmentsSearchResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindSampleforUpdateVisualInspSearch_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindSampleforUpdateVisualInspSearch" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindSampleforUpdateVisualInspSearch_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindSampleforUpdateVisualInspSearchResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_GetDiscDetailsSearch_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDiscDetailsSearch" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_GetDiscDetailsSearch_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDiscDetailsSearchResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindSampleListForSumissionToLabSearch_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindSampleListForSumissionToLabSearch" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindSampleListForSumissionToLabSearch_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindSampleListForSumissionToLabSearchResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindSampleListSubmittedToLabSearch_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindSampleListSubmittedToLabSearch" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindSampleListSubmittedToLabSearch_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindSampleListSubmittedToLabSearchResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindUpdatedVisualInspSearch_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindUpdatedVisualInspSearch" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindUpdatedVisualInspSearch_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindUpdatedVisualInspSearchResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindSelectedLab_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindSelectedLab" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindSelectedLab_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindSelectedLabResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_InsertLabManual_OLD_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertLabManual_OLD" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_InsertLabManual_OLD_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertLabManual_OLDResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_GetSampDtlsCFSLocWise_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetSampDtlsCFSLocWise" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_GetSampDtlsCFSLocWise_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetSampDtlsCFSLocWiseResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_GetContainerDtls_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetContainerDtls" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_GetContainerDtls_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetContainerDtlsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_InsertInspPrdDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertInspPrdDetails" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_InsertInspPrdDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertInspPrdDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_Search_InputMessage">
+    <wsdl:part name="parameters" element="tns:Search" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_Search_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SearchResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_RejRecommClarification_InputMessage">
+    <wsdl:part name="parameters" element="tns:RejRecommClarification" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_RejRecommClarification_OutputMessage">
+    <wsdl:part name="parameters" element="tns:RejRecommClarificationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_UpdateRejRecommClarification_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateRejRecommClarification" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_UpdateRejRecommClarification_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateRejRecommClarificationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_GetRejRecAppointment_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetRejRecAppointment" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_GetRejRecAppointment_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetRejRecAppointmentResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_GetRejRecProduct_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetRejRecProduct" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_GetRejRecProduct_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetRejRecProductResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_CFS_NOT_Visited_InputMessage">
+    <wsdl:part name="parameters" element="tns:CFS_NOT_Visited" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_CFS_NOT_Visited_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CFS_NOT_VisitedResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_VI_NOT_DONE_InputMessage">
+    <wsdl:part name="parameters" element="tns:VI_NOT_DONE" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_VI_NOT_DONE_OutputMessage">
+    <wsdl:part name="parameters" element="tns:VI_NOT_DONEResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_GererateSampleID_InputMessage">
+    <wsdl:part name="parameters" element="tns:GererateSampleID" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_GererateSampleID_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GererateSampleIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_CheckLabSelectionLog_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckLabSelectionLog" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_CheckLabSelectionLog_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckLabSelectionLogResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_InsertLabSelection_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertLabSelection" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_InsertLabSelection_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertLabSelectionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindPrdforUpdateDates_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindPrdforUpdateDates" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindPrdforUpdateDates_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindPrdforUpdateDatesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_Insert_LabelsDate_Log_InputMessage">
+    <wsdl:part name="parameters" element="tns:Insert_LabelsDate_Log" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_Insert_LabelsDate_Log_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Insert_LabelsDate_LogResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_ForwardSecondSample_InputMessage">
+    <wsdl:part name="parameters" element="tns:ForwardSecondSample" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_ForwardSecondSample_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ForwardSecondSampleResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindApplicationForScrutiny_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplicationForScrutiny" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindApplicationForScrutiny_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplicationForScrutinyResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindApplicationForScrutiny_BHQ_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplicationForScrutiny_BHQ" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindApplicationForScrutiny_BHQ_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplicationForScrutiny_BHQResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindApplicationForScrutinySearch_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplicationForScrutinySearch" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindApplicationForScrutinySearch_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplicationForScrutinySearchResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_TO_DenyApplication_InputMessage">
+    <wsdl:part name="parameters" element="tns:TO_DenyApplication" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_TO_DenyApplication_OutputMessage">
+    <wsdl:part name="parameters" element="tns:TO_DenyApplicationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_CheckRecalledApp_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckRecalledApp" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_CheckRecalledApp_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckRecalledAppResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindListNOC_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindListNOC" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindListNOC_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindListNOCResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_SearchBindListNOC_InputMessage">
+    <wsdl:part name="parameters" element="tns:SearchBindListNOC" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_SearchBindListNOC_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SearchBindListNOCResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindNOCForm_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindNOCForm" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_BindNOCForm_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindNOCFormResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_SentSampForClarification_InputMessage">
+    <wsdl:part name="parameters" element="tns:SentSampForClarification" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_SentSampForClarification_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SentSampForClarificationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_RecommTONOC_NCC_InputMessage">
+    <wsdl:part name="parameters" element="tns:RecommTONOC_NCC" />
+  </wsdl:message>
+  <wsdl:message name="IInspectionOfficer_RecommTONOC_NCC_OutputMessage">
+    <wsdl:part name="parameters" element="tns:RecommTONOC_NCCResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IInspectionOfficer">
+    <wsdl:operation name="BindListSampleForNOC">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindListSampleForNOC" message="tns:IInspectionOfficer_BindListSampleForNOC_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindListSampleForNOCResponse" message="tns:IInspectionOfficer_BindListSampleForNOC_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SearchSampleListForNOC">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/SearchSampleListForNOC" message="tns:IInspectionOfficer_SearchSampleListForNOC_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/SearchSampleListForNOCResponse" message="tns:IInspectionOfficer_SearchSampleListForNOC_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertNOCLOG">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/InsertNOCLOG" message="tns:IInspectionOfficer_InsertNOCLOG_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/InsertNOCLOGResponse" message="tns:IInspectionOfficer_InsertNOCLOG_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="IssueNOC">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/IssueNOC" message="tns:IInspectionOfficer_IssueNOC_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/IssueNOCResponse" message="tns:IInspectionOfficer_IssueNOC_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindUserDetailsForMailMsg">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindUserDetailsForMailMsg" message="tns:IInspectionOfficer_BindUserDetailsForMailMsg_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindUserDetailsForMailMsgResponse" message="tns:IInspectionOfficer_BindUserDetailsForMailMsg_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindNOCCerificate">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindNOCCerificate" message="tns:IInspectionOfficer_BindNOCCerificate_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindNOCCerificateResponse" message="tns:IInspectionOfficer_BindNOCCerificate_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindApprovedNOC">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindApprovedNOC" message="tns:IInspectionOfficer_BindApprovedNOC_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindApprovedNOCResponse" message="tns:IInspectionOfficer_BindApprovedNOC_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SearchBindApprovedNOC">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/SearchBindApprovedNOC" message="tns:IInspectionOfficer_SearchBindApprovedNOC_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/SearchBindApprovedNOCResponse" message="tns:IInspectionOfficer_SearchBindApprovedNOC_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckSampleStatus">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/CheckSampleStatus" message="tns:IInspectionOfficer_CheckSampleStatus_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/CheckSampleStatusResponse" message="tns:IInspectionOfficer_CheckSampleStatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckSampleRecondedNOCStatus">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/CheckSampleRecondedNOCStatus" message="tns:IInspectionOfficer_CheckSampleRecondedNOCStatus_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/CheckSampleRecondedNOCStatusResponse" message="tns:IInspectionOfficer_CheckSampleRecondedNOCStatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindPortName">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindPortName" message="tns:IInspectionOfficer_BindPortName_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindPortNameResponse" message="tns:IInspectionOfficer_BindPortName_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindUpdatedVisualInsp_INS">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindUpdatedVisualInsp_INS" message="tns:IInspectionOfficer_BindUpdatedVisualInsp_INS_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindUpdatedVisualInsp_INSResponse" message="tns:IInspectionOfficer_BindUpdatedVisualInsp_INS_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindSampleforUpdateVisualInsp_INS">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindSampleforUpdateVisualInsp_INS" message="tns:IInspectionOfficer_BindSampleforUpdateVisualInsp_INS_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindSampleforUpdateVisualInsp_INSResponse" message="tns:IInspectionOfficer_BindSampleforUpdateVisualInsp_INS_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindApplicationForScrutiny_AO">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindApplicationForScrutiny_AO" message="tns:IInspectionOfficer_BindApplicationForScrutiny_AO_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindApplicationForScrutiny_AOResponse" message="tns:IInspectionOfficer_BindApplicationForScrutiny_AO_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DoWork">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/DoWork" message="tns:IInspectionOfficer_DoWork_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/DoWorkResponse" message="tns:IInspectionOfficer_DoWork_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindSampleGeneratedInForm1">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindSampleGeneratedInForm1" message="tns:IInspectionOfficer_BindSampleGeneratedInForm1_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindSampleGeneratedInForm1Response" message="tns:IInspectionOfficer_BindSampleGeneratedInForm1_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindSampleGeneratedInForm">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindSampleGeneratedInForm" message="tns:IInspectionOfficer_BindSampleGeneratedInForm_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindSampleGeneratedInFormResponse" message="tns:IInspectionOfficer_BindSampleGeneratedInForm_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindaAppAckByAO">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindaAppAckByAO" message="tns:IInspectionOfficer_BindaAppAckByAO_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindaAppAckByAOResponse" message="tns:IInspectionOfficer_BindaAppAckByAO_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertSampleID">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/InsertSampleID" message="tns:IInspectionOfficer_InsertSampleID_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/InsertSampleIDResponse" message="tns:IInspectionOfficer_InsertSampleID_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLastSampleid">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/GetLastSampleid" message="tns:IInspectionOfficer_GetLastSampleid_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/GetLastSampleidResponse" message="tns:IInspectionOfficer_GetLastSampleid_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindDropDowns">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindDropDowns" message="tns:IInspectionOfficer_BindDropDowns_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindDropDownsResponse" message="tns:IInspectionOfficer_BindDropDowns_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindAppforUpdateVisualInsp">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindAppforUpdateVisualInsp" message="tns:IInspectionOfficer_BindAppforUpdateVisualInsp_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindAppforUpdateVisualInspResponse" message="tns:IInspectionOfficer_BindAppforUpdateVisualInsp_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindSampleforUpdateVisualInsp">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindSampleforUpdateVisualInsp" message="tns:IInspectionOfficer_BindSampleforUpdateVisualInsp_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindSampleforUpdateVisualInspResponse" message="tns:IInspectionOfficer_BindSampleforUpdateVisualInsp_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindSampleforUpdateVisualInsp_BHQ">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindSampleforUpdateVisualInsp_BHQ" message="tns:IInspectionOfficer_BindSampleforUpdateVisualInsp_BHQ_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindSampleforUpdateVisualInsp_BHQResponse" message="tns:IInspectionOfficer_BindSampleforUpdateVisualInsp_BHQ_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindUpdatedVisualInsp">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindUpdatedVisualInsp" message="tns:IInspectionOfficer_BindUpdatedVisualInsp_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindUpdatedVisualInspResponse" message="tns:IInspectionOfficer_BindUpdatedVisualInsp_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindUpdatedVisualInsp_BHQ">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindUpdatedVisualInsp_BHQ" message="tns:IInspectionOfficer_BindUpdatedVisualInsp_BHQ_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindUpdatedVisualInsp_BHQResponse" message="tns:IInspectionOfficer_BindUpdatedVisualInsp_BHQ_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertVisual">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/InsertVisual" message="tns:IInspectionOfficer_InsertVisual_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/InsertVisualResponse" message="tns:IInspectionOfficer_InsertVisual_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindSampleListForSumissionToLab">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindSampleListForSumissionToLab" message="tns:IInspectionOfficer_BindSampleListForSumissionToLab_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindSampleListForSumissionToLabResponse" message="tns:IInspectionOfficer_BindSampleListForSumissionToLab_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindSampleForSumissionToLab">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindSampleForSumissionToLab" message="tns:IInspectionOfficer_BindSampleForSumissionToLab_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindSampleForSumissionToLabResponse" message="tns:IInspectionOfficer_BindSampleForSumissionToLab_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ForwardSampletoLab">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/ForwardSampletoLab" message="tns:IInspectionOfficer_ForwardSampletoLab_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/ForwardSampletoLabResponse" message="tns:IInspectionOfficer_ForwardSampletoLab_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindSampleListSubmittedToLab">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindSampleListSubmittedToLab" message="tns:IInspectionOfficer_BindSampleListSubmittedToLab_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindSampleListSubmittedToLabResponse" message="tns:IInspectionOfficer_BindSampleListSubmittedToLab_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindSampleForSubmittedToLab">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindSampleForSubmittedToLab" message="tns:IInspectionOfficer_BindSampleForSubmittedToLab_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindSampleForSubmittedToLabResponse" message="tns:IInspectionOfficer_BindSampleForSubmittedToLab_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindAppDetailsForAppointinInspOfficer">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindAppDetailsForAppointinInspOfficer" message="tns:IInspectionOfficer_BindAppDetailsForAppointinInspOfficer_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindAppDetailsForAppointinInspOfficerResponse" message="tns:IInspectionOfficer_BindAppDetailsForAppointinInspOfficer_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindVisualInspection">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindVisualInspection" message="tns:IInspectionOfficer_BindVisualInspection_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindVisualInspectionResponse" message="tns:IInspectionOfficer_BindVisualInspection_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindSampleResendToLab">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindSampleResendToLab" message="tns:IInspectionOfficer_BindSampleResendToLab_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindSampleResendToLabResponse" message="tns:IInspectionOfficer_BindSampleResendToLab_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindLabDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindLabDetails" message="tns:IInspectionOfficer_BindLabDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindLabDetailsResponse" message="tns:IInspectionOfficer_BindLabDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ResendSampletoLab">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/ResendSampletoLab" message="tns:IInspectionOfficer_ResendSampletoLab_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/ResendSampletoLabResponse" message="tns:IInspectionOfficer_ResendSampletoLab_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SamplingNotDone">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/SamplingNotDone" message="tns:IInspectionOfficer_SamplingNotDone_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/SamplingNotDoneResponse" message="tns:IInspectionOfficer_SamplingNotDone_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InspectionLog">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/InspectionLog" message="tns:IInspectionOfficer_InspectionLog_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/InspectionLogResponse" message="tns:IInspectionOfficer_InspectionLog_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindSampleGeneratedInFormNew">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindSampleGeneratedInFormNew" message="tns:IInspectionOfficer_BindSampleGeneratedInFormNew_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindSampleGeneratedInFormNewResponse" message="tns:IInspectionOfficer_BindSampleGeneratedInFormNew_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindProfileDetailsForUpdate">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindProfileDetailsForUpdate" message="tns:IInspectionOfficer_BindProfileDetailsForUpdate_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindProfileDetailsForUpdateResponse" message="tns:IInspectionOfficer_BindProfileDetailsForUpdate_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateProfile">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/UpdateProfile" message="tns:IInspectionOfficer_UpdateProfile_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/UpdateProfileResponse" message="tns:IInspectionOfficer_UpdateProfile_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdatePassword">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/UpdatePassword" message="tns:IInspectionOfficer_UpdatePassword_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/UpdatePasswordResponse" message="tns:IInspectionOfficer_UpdatePassword_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="INSPHome">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/INSPHome" message="tns:IInspectionOfficer_INSPHome_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/INSPHomeResponse" message="tns:IInspectionOfficer_INSPHome_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAcknowledgedAppointments">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/GetAcknowledgedAppointments" message="tns:IInspectionOfficer_GetAcknowledgedAppointments_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/GetAcknowledgedAppointmentsResponse" message="tns:IInspectionOfficer_GetAcknowledgedAppointments_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsCFS_NotVisited">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/InsCFS_NotVisited" message="tns:IInspectionOfficer_InsCFS_NotVisited_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/InsCFS_NotVisitedResponse" message="tns:IInspectionOfficer_InsCFS_NotVisited_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsSampleNotCollected">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/InsSampleNotCollected" message="tns:IInspectionOfficer_InsSampleNotCollected_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/InsSampleNotCollectedResponse" message="tns:IInspectionOfficer_InsSampleNotCollected_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsRejRecom">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/InsRejRecom" message="tns:IInspectionOfficer_InsRejRecom_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/InsRejRecomResponse" message="tns:IInspectionOfficer_InsRejRecom_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsAllDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/InsAllDetails" message="tns:IInspectionOfficer_InsAllDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/InsAllDetailsResponse" message="tns:IInspectionOfficer_InsAllDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AnalysisAndLabDetailsManual">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/AnalysisAndLabDetailsManual" message="tns:IInspectionOfficer_AnalysisAndLabDetailsManual_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/AnalysisAndLabDetailsManualResponse" message="tns:IInspectionOfficer_AnalysisAndLabDetailsManual_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AnalysisAndLabDetailsAuto">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/AnalysisAndLabDetailsAuto" message="tns:IInspectionOfficer_AnalysisAndLabDetailsAuto_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/AnalysisAndLabDetailsAutoResponse" message="tns:IInspectionOfficer_AnalysisAndLabDetailsAuto_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertLabAuto">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/InsertLabAuto" message="tns:IInspectionOfficer_InsertLabAuto_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/InsertLabAutoResponse" message="tns:IInspectionOfficer_InsertLabAuto_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindAssignedLabGrid">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindAssignedLabGrid" message="tns:IInspectionOfficer_BindAssignedLabGrid_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindAssignedLabGridResponse" message="tns:IInspectionOfficer_BindAssignedLabGrid_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertLabManual">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/InsertLabManual" message="tns:IInspectionOfficer_InsertLabManual_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/InsertLabManualResponse" message="tns:IInspectionOfficer_InsertLabManual_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindDescripencyDetai">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindDescripencyDetai" message="tns:IInspectionOfficer_BindDescripencyDetai_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindDescripencyDetaiResponse" message="tns:IInspectionOfficer_BindDescripencyDetai_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ViewDescripencyDetail">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/ViewDescripencyDetail" message="tns:IInspectionOfficer_ViewDescripencyDetail_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/ViewDescripencyDetailResponse" message="tns:IInspectionOfficer_ViewDescripencyDetail_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindFixedDescripencyDetail">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindFixedDescripencyDetail" message="tns:IInspectionOfficer_BindFixedDescripencyDetail_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindFixedDescripencyDetailResponse" message="tns:IInspectionOfficer_BindFixedDescripencyDetail_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDiscDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/GetDiscDetails" message="tns:IInspectionOfficer_GetDiscDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/GetDiscDetailsResponse" message="tns:IInspectionOfficer_GetDiscDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDiscDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/UpdateDiscDetails" message="tns:IInspectionOfficer_UpdateDiscDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/UpdateDiscDetailsResponse" message="tns:IInspectionOfficer_UpdateDiscDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindDescripencyDetaiLSearch">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindDescripencyDetaiLSearch" message="tns:IInspectionOfficer_BindDescripencyDetaiLSearch_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindDescripencyDetaiLSearchResponse" message="tns:IInspectionOfficer_BindDescripencyDetaiLSearch_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindFixedDescripencyDetailSearch">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindFixedDescripencyDetailSearch" message="tns:IInspectionOfficer_BindFixedDescripencyDetailSearch_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindFixedDescripencyDetailSearchResponse" message="tns:IInspectionOfficer_BindFixedDescripencyDetailSearch_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPrdSampDtls">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/GetPrdSampDtls" message="tns:IInspectionOfficer_GetPrdSampDtls_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/GetPrdSampDtlsResponse" message="tns:IInspectionOfficer_GetPrdSampDtls_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GenerateSample">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/GenerateSample" message="tns:IInspectionOfficer_GenerateSample_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/GenerateSampleResponse" message="tns:IInspectionOfficer_GenerateSample_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSampleDtls">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/GetSampleDtls" message="tns:IInspectionOfficer_GetSampleDtls_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/GetSampleDtlsResponse" message="tns:IInspectionOfficer_GetSampleDtls_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSampleDtlsforSubToLab">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/GetSampleDtlsforSubToLab" message="tns:IInspectionOfficer_GetSampleDtlsforSubToLab_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/GetSampleDtlsforSubToLabResponse" message="tns:IInspectionOfficer_GetSampleDtlsforSubToLab_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAcknowledgedAppointmentsSearch">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/GetAcknowledgedAppointmentsSearch" message="tns:IInspectionOfficer_GetAcknowledgedAppointmentsSearch_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/GetAcknowledgedAppointmentsSearchResponse" message="tns:IInspectionOfficer_GetAcknowledgedAppointmentsSearch_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindSampleforUpdateVisualInspSearch">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindSampleforUpdateVisualInspSearch" message="tns:IInspectionOfficer_BindSampleforUpdateVisualInspSearch_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindSampleforUpdateVisualInspSearchResponse" message="tns:IInspectionOfficer_BindSampleforUpdateVisualInspSearch_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDiscDetailsSearch">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/GetDiscDetailsSearch" message="tns:IInspectionOfficer_GetDiscDetailsSearch_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/GetDiscDetailsSearchResponse" message="tns:IInspectionOfficer_GetDiscDetailsSearch_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindSampleListForSumissionToLabSearch">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindSampleListForSumissionToLabSearch" message="tns:IInspectionOfficer_BindSampleListForSumissionToLabSearch_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindSampleListForSumissionToLabSearchResponse" message="tns:IInspectionOfficer_BindSampleListForSumissionToLabSearch_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindSampleListSubmittedToLabSearch">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindSampleListSubmittedToLabSearch" message="tns:IInspectionOfficer_BindSampleListSubmittedToLabSearch_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindSampleListSubmittedToLabSearchResponse" message="tns:IInspectionOfficer_BindSampleListSubmittedToLabSearch_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindUpdatedVisualInspSearch">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindUpdatedVisualInspSearch" message="tns:IInspectionOfficer_BindUpdatedVisualInspSearch_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindUpdatedVisualInspSearchResponse" message="tns:IInspectionOfficer_BindUpdatedVisualInspSearch_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindSelectedLab">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindSelectedLab" message="tns:IInspectionOfficer_BindSelectedLab_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindSelectedLabResponse" message="tns:IInspectionOfficer_BindSelectedLab_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertLabManual_OLD">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/InsertLabManual_OLD" message="tns:IInspectionOfficer_InsertLabManual_OLD_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/InsertLabManual_OLDResponse" message="tns:IInspectionOfficer_InsertLabManual_OLD_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSampDtlsCFSLocWise">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/GetSampDtlsCFSLocWise" message="tns:IInspectionOfficer_GetSampDtlsCFSLocWise_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/GetSampDtlsCFSLocWiseResponse" message="tns:IInspectionOfficer_GetSampDtlsCFSLocWise_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetContainerDtls">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/GetContainerDtls" message="tns:IInspectionOfficer_GetContainerDtls_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/GetContainerDtlsResponse" message="tns:IInspectionOfficer_GetContainerDtls_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertInspPrdDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/InsertInspPrdDetails" message="tns:IInspectionOfficer_InsertInspPrdDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/InsertInspPrdDetailsResponse" message="tns:IInspectionOfficer_InsertInspPrdDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Search">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/Search" message="tns:IInspectionOfficer_Search_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/SearchResponse" message="tns:IInspectionOfficer_Search_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="RejRecommClarification">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/RejRecommClarification" message="tns:IInspectionOfficer_RejRecommClarification_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/RejRecommClarificationResponse" message="tns:IInspectionOfficer_RejRecommClarification_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateRejRecommClarification">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/UpdateRejRecommClarification" message="tns:IInspectionOfficer_UpdateRejRecommClarification_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/UpdateRejRecommClarificationResponse" message="tns:IInspectionOfficer_UpdateRejRecommClarification_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRejRecAppointment">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/GetRejRecAppointment" message="tns:IInspectionOfficer_GetRejRecAppointment_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/GetRejRecAppointmentResponse" message="tns:IInspectionOfficer_GetRejRecAppointment_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRejRecProduct">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/GetRejRecProduct" message="tns:IInspectionOfficer_GetRejRecProduct_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/GetRejRecProductResponse" message="tns:IInspectionOfficer_GetRejRecProduct_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CFS_NOT_Visited">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/CFS_NOT_Visited" message="tns:IInspectionOfficer_CFS_NOT_Visited_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/CFS_NOT_VisitedResponse" message="tns:IInspectionOfficer_CFS_NOT_Visited_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="VI_NOT_DONE">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/VI_NOT_DONE" message="tns:IInspectionOfficer_VI_NOT_DONE_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/VI_NOT_DONEResponse" message="tns:IInspectionOfficer_VI_NOT_DONE_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GererateSampleID">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/GererateSampleID" message="tns:IInspectionOfficer_GererateSampleID_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/GererateSampleIDResponse" message="tns:IInspectionOfficer_GererateSampleID_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckLabSelectionLog">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/CheckLabSelectionLog" message="tns:IInspectionOfficer_CheckLabSelectionLog_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/CheckLabSelectionLogResponse" message="tns:IInspectionOfficer_CheckLabSelectionLog_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertLabSelection">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/InsertLabSelection" message="tns:IInspectionOfficer_InsertLabSelection_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/InsertLabSelectionResponse" message="tns:IInspectionOfficer_InsertLabSelection_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindPrdforUpdateDates">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindPrdforUpdateDates" message="tns:IInspectionOfficer_BindPrdforUpdateDates_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindPrdforUpdateDatesResponse" message="tns:IInspectionOfficer_BindPrdforUpdateDates_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Insert_LabelsDate_Log">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/Insert_LabelsDate_Log" message="tns:IInspectionOfficer_Insert_LabelsDate_Log_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/Insert_LabelsDate_LogResponse" message="tns:IInspectionOfficer_Insert_LabelsDate_Log_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ForwardSecondSample">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/ForwardSecondSample" message="tns:IInspectionOfficer_ForwardSecondSample_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/ForwardSecondSampleResponse" message="tns:IInspectionOfficer_ForwardSecondSample_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindApplicationForScrutiny">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindApplicationForScrutiny" message="tns:IInspectionOfficer_BindApplicationForScrutiny_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindApplicationForScrutinyResponse" message="tns:IInspectionOfficer_BindApplicationForScrutiny_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindApplicationForScrutiny_BHQ">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindApplicationForScrutiny_BHQ" message="tns:IInspectionOfficer_BindApplicationForScrutiny_BHQ_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindApplicationForScrutiny_BHQResponse" message="tns:IInspectionOfficer_BindApplicationForScrutiny_BHQ_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindApplicationForScrutinySearch">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindApplicationForScrutinySearch" message="tns:IInspectionOfficer_BindApplicationForScrutinySearch_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindApplicationForScrutinySearchResponse" message="tns:IInspectionOfficer_BindApplicationForScrutinySearch_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="TO_DenyApplication">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/TO_DenyApplication" message="tns:IInspectionOfficer_TO_DenyApplication_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/TO_DenyApplicationResponse" message="tns:IInspectionOfficer_TO_DenyApplication_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckRecalledApp">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/CheckRecalledApp" message="tns:IInspectionOfficer_CheckRecalledApp_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/CheckRecalledAppResponse" message="tns:IInspectionOfficer_CheckRecalledApp_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindListNOC">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindListNOC" message="tns:IInspectionOfficer_BindListNOC_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindListNOCResponse" message="tns:IInspectionOfficer_BindListNOC_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SearchBindListNOC">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/SearchBindListNOC" message="tns:IInspectionOfficer_SearchBindListNOC_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/SearchBindListNOCResponse" message="tns:IInspectionOfficer_SearchBindListNOC_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindNOCForm">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/BindNOCForm" message="tns:IInspectionOfficer_BindNOCForm_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/BindNOCFormResponse" message="tns:IInspectionOfficer_BindNOCForm_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SentSampForClarification">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/SentSampForClarification" message="tns:IInspectionOfficer_SentSampForClarification_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/SentSampForClarificationResponse" message="tns:IInspectionOfficer_SentSampForClarification_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="RecommTONOC_NCC">
+      <wsdl:input wsaw:Action="http://tempuri.org/IInspectionOfficer/RecommTONOC_NCC" message="tns:IInspectionOfficer_RecommTONOC_NCC_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IInspectionOfficer/RecommTONOC_NCCResponse" message="tns:IInspectionOfficer_RecommTONOC_NCC_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_IInspectionOfficer" type="tns:IInspectionOfficer">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="BindListSampleForNOC">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindListSampleForNOC" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchSampleListForNOC">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/SearchSampleListForNOC" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertNOCLOG">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/InsertNOCLOG" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IssueNOC">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/IssueNOC" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindUserDetailsForMailMsg">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindUserDetailsForMailMsg" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindNOCCerificate">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindNOCCerificate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindApprovedNOC">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindApprovedNOC" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchBindApprovedNOC">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/SearchBindApprovedNOC" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckSampleStatus">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/CheckSampleStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckSampleRecondedNOCStatus">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/CheckSampleRecondedNOCStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindPortName">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindPortName" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindUpdatedVisualInsp_INS">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindUpdatedVisualInsp_INS" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindSampleforUpdateVisualInsp_INS">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindSampleforUpdateVisualInsp_INS" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindApplicationForScrutiny_AO">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindApplicationForScrutiny_AO" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DoWork">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/DoWork" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindSampleGeneratedInForm1">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindSampleGeneratedInForm1" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindSampleGeneratedInForm">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindSampleGeneratedInForm" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindaAppAckByAO">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindaAppAckByAO" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertSampleID">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/InsertSampleID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLastSampleid">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/GetLastSampleid" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindDropDowns">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindDropDowns" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindAppforUpdateVisualInsp">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindAppforUpdateVisualInsp" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindSampleforUpdateVisualInsp">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindSampleforUpdateVisualInsp" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindSampleforUpdateVisualInsp_BHQ">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindSampleforUpdateVisualInsp_BHQ" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindUpdatedVisualInsp">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindUpdatedVisualInsp" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindUpdatedVisualInsp_BHQ">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindUpdatedVisualInsp_BHQ" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertVisual">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/InsertVisual" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindSampleListForSumissionToLab">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindSampleListForSumissionToLab" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindSampleForSumissionToLab">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindSampleForSumissionToLab" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ForwardSampletoLab">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/ForwardSampletoLab" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindSampleListSubmittedToLab">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindSampleListSubmittedToLab" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindSampleForSubmittedToLab">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindSampleForSubmittedToLab" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindAppDetailsForAppointinInspOfficer">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindAppDetailsForAppointinInspOfficer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindVisualInspection">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindVisualInspection" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindSampleResendToLab">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindSampleResendToLab" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindLabDetails">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindLabDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ResendSampletoLab">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/ResendSampletoLab" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SamplingNotDone">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/SamplingNotDone" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InspectionLog">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/InspectionLog" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindSampleGeneratedInFormNew">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindSampleGeneratedInFormNew" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindProfileDetailsForUpdate">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindProfileDetailsForUpdate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateProfile">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/UpdateProfile" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdatePassword">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/UpdatePassword" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="INSPHome">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/INSPHome" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAcknowledgedAppointments">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/GetAcknowledgedAppointments" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsCFS_NotVisited">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/InsCFS_NotVisited" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsSampleNotCollected">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/InsSampleNotCollected" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsRejRecom">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/InsRejRecom" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsAllDetails">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/InsAllDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AnalysisAndLabDetailsManual">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/AnalysisAndLabDetailsManual" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AnalysisAndLabDetailsAuto">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/AnalysisAndLabDetailsAuto" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertLabAuto">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/InsertLabAuto" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindAssignedLabGrid">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindAssignedLabGrid" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertLabManual">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/InsertLabManual" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindDescripencyDetai">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindDescripencyDetai" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ViewDescripencyDetail">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/ViewDescripencyDetail" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindFixedDescripencyDetail">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindFixedDescripencyDetail" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDiscDetails">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/GetDiscDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDiscDetails">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/UpdateDiscDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindDescripencyDetaiLSearch">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindDescripencyDetaiLSearch" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindFixedDescripencyDetailSearch">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindFixedDescripencyDetailSearch" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPrdSampDtls">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/GetPrdSampDtls" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GenerateSample">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/GenerateSample" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSampleDtls">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/GetSampleDtls" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSampleDtlsforSubToLab">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/GetSampleDtlsforSubToLab" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAcknowledgedAppointmentsSearch">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/GetAcknowledgedAppointmentsSearch" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindSampleforUpdateVisualInspSearch">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindSampleforUpdateVisualInspSearch" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDiscDetailsSearch">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/GetDiscDetailsSearch" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindSampleListForSumissionToLabSearch">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindSampleListForSumissionToLabSearch" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindSampleListSubmittedToLabSearch">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindSampleListSubmittedToLabSearch" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindUpdatedVisualInspSearch">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindUpdatedVisualInspSearch" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindSelectedLab">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindSelectedLab" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertLabManual_OLD">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/InsertLabManual_OLD" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSampDtlsCFSLocWise">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/GetSampDtlsCFSLocWise" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetContainerDtls">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/GetContainerDtls" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertInspPrdDetails">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/InsertInspPrdDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Search">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/Search" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RejRecommClarification">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/RejRecommClarification" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateRejRecommClarification">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/UpdateRejRecommClarification" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRejRecAppointment">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/GetRejRecAppointment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRejRecProduct">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/GetRejRecProduct" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CFS_NOT_Visited">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/CFS_NOT_Visited" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VI_NOT_DONE">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/VI_NOT_DONE" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GererateSampleID">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/GererateSampleID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckLabSelectionLog">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/CheckLabSelectionLog" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertLabSelection">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/InsertLabSelection" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindPrdforUpdateDates">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindPrdforUpdateDates" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Insert_LabelsDate_Log">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/Insert_LabelsDate_Log" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ForwardSecondSample">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/ForwardSecondSample" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindApplicationForScrutiny">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindApplicationForScrutiny" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindApplicationForScrutiny_BHQ">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindApplicationForScrutiny_BHQ" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindApplicationForScrutinySearch">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindApplicationForScrutinySearch" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TO_DenyApplication">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/TO_DenyApplication" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckRecalledApp">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/CheckRecalledApp" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindListNOC">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindListNOC" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchBindListNOC">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/SearchBindListNOC" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindNOCForm">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/BindNOCForm" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SentSampForClarification">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/SentSampForClarification" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RecommTONOC_NCC">
+      <soap:operation soapAction="http://tempuri.org/IInspectionOfficer/RecommTONOC_NCC" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="InspectionOfficer">
+    <wsdl:port name="BasicHttpBinding_IInspectionOfficer" binding="tns:BasicHttpBinding_IInspectionOfficer">
+      <soap:address location="http://localhost:61393/InspectionOfficer.svc" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

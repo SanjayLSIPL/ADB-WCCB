@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="38e8aa8f-0692-4d39-9cad-d5c9c1bd75b8" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost:49492/FSSAI_Support.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="FSSAI_Support.disco" MetadataType="Disco" ID="0d4a8aac-9b06-46ea-9e3e-dedcffc188ae" SourceId="1" SourceUrl="http://localhost:49492/FSSAI_Support.svc?disco" />
+    <MetadataFile FileName="FSSAI_Support.wsdl" MetadataType="Wsdl" ID="abe0e411-2999-4d93-9da0-10f69580a1dc" SourceId="1" SourceUrl="http://localhost:49492/FSSAI_Support.svc?wsdl" />
+    <MetadataFile FileName="FSSAI_Support.xsd" MetadataType="Schema" ID="45c48c9f-407e-49f8-acea-f504f0b0f1ad" SourceId="1" SourceUrl="http://localhost:49492/FSSAI_Support.svc?xsd=xsd1" />
+    <MetadataFile FileName="FSSAI_Support1.xsd" MetadataType="Schema" ID="fa452ea3-3a9b-42f6-9baf-39536203f4ce" SourceId="1" SourceUrl="http://localhost:49492/FSSAI_Support.svc?xsd=xsd0" />
+    <MetadataFile FileName="FSSAI_Support2.xsd" MetadataType="Schema" ID="0289e666-52ff-4dcd-af98-e7e8085202ce" SourceId="1" SourceUrl="http://localhost:49492/FSSAI_Support.svc?xsd=xsd3" />
+    <MetadataFile FileName="FSSAI_Support3.xsd" MetadataType="Schema" ID="766adb77-150d-4101-8ff0-21110cdbab2d" SourceId="1" SourceUrl="http://localhost:49492/FSSAI_Support.svc?xsd=xsd2" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

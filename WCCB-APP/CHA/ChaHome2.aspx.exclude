@@ -1,0 +1,173 @@
+﻿<%@ Page Language="C#" MasterPageFile="~/SiteInner.master" AutoEventWireup="true"
+    CodeFile="ChaHome2.aspx.cs" Inherits="CHA_ChaHome2" Title="Untitled Page" %>
+
+<asp:Content ID="Content1" ContentPlaceHolderID="ContentMainINSIDE" runat="Server">
+    <asp:ScriptManager ID="SM" runat="server">
+    </asp:ScriptManager>
+    <table width="100%" cellpadding="0" cellspacing="0" style="margin: 0;">
+        <tr>
+            <td colspan="2" align="right" style="border: 1px solid #C0C0C0">
+                <table>
+                    <tr>
+                        <td style="font-family: 'Trebuchet MS'; font-size: small; font-weight: bold">
+                            Search By :&nbsp;
+                        </td>
+                        <td style="vertical-align: middle;">
+                            <asp:DropDownList BackColor="#EBEBEB" runat="server" ID="drp_Search" Font-Bold="True"
+                                Font-Names="Trebuchet MS" Font-Size="Smaller">
+                                <asp:ListItem Selected="True" Text="Consignment ID" Value="CID"></asp:ListItem>
+                                <asp:ListItem Text="Importer IE Code" Value="IEC"></asp:ListItem>
+                                <asp:ListItem Text="Importer Name" Value="IMP"></asp:ListItem>
+                                <asp:ListItem Text="Source Country" Value="SRC"></asp:ListItem>
+                                <asp:ListItem Text="Product Name" Value="PRD"></asp:ListItem>
+                                <asp:ListItem Text="Product HS Code" Value="HSC"></asp:ListItem>
+                                <asp:ListItem Text="Bill Of Entry" Value="BOE"></asp:ListItem>
+                                <asp:ListItem Text="Custom House Agent" Value="CHA"></asp:ListItem>
+                            </asp:DropDownList>
+                        </td>
+                        <td>
+                            <asp:TextBox runat="server" ID="txt_Search" CssClass="textEntry1"></asp:TextBox>
+                        </td>
+                        <td>
+                            <asp:Button runat="server" ID="btn_Search" Width="60px" Text="Find" CssClass="button" />
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td style="width: 50%">
+                <fieldset style="margin: 0;" runat="server" id="Fieldset1" class="login">
+                    <legend>Scrutiny and Payment(s)</legend>
+                    <table width="100%" cellpadding="0" cellspacing="0" style="margin: 0;">
+                        <tr>
+                            <td align="left" style="border-style: solid solid solid solid; width: 85%; border-width: 1px;
+                                border-color: #CCCCCC; padding-left: 5px;">
+                                <span style="color: #404040; font-weight: bold; font-size: smaller;">Total New NOC Application(s)
+                                    : </span>
+                            </td>
+                            <td align="center" style="border-style: solid solid solid none; width: 15%; border-width: 1px;
+                                border-color: #CCCCCC">
+                                <asp:LinkButton runat="server" ID="lnk_New" ToolTip="Click To View" Font-Bold="True"
+                                    Text="" Font-Names="tahoma" ForeColor="#3B5998" Font-Size="X-Large" Font-Underline="false"
+                                    OnClick="lnk_New_Click"></asp:LinkButton>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td align="left" style="border-style: none solid solid solid; width: 85%; border-width: 1px;
+                                border-color: #CCCCCC; padding-left: 5px;">
+                                <span style="color: #404040; font-weight: bold; font-size: smaller;">Application(s)
+                                    Waiting for Payment :</span>
+                            </td>
+                            <td align="center" style="border-style: none solid solid none; width: 15%; border-width: 1px;
+                                border-color: #CCCCCC">
+                                <asp:LinkButton runat="server" ID="lnk_Sent_Clarification" ToolTip="Click To View"
+                                    Text="" Font-Bold="True" Font-Names="tahoma" ForeColor="#3B5998" Font-Size="X-Large"
+                                    Font-Underline="false" OnClick="lnk_Sent_Clarification_Click"></asp:LinkButton>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td align="left" style="border-style: none solid solid solid; width: 85%; border-width: 1px;
+                                border-color: #CCCCCC; padding-left: 5px;">
+                                <span style="color: #404040; font-weight: bold; font-size: x-small;">Application(s)
+                                    Waiting for Clarification :</span>
+                            </td>
+                            <td align="center" style="border-style: none solid solid none; width: 15%; border-width: 1px;
+                                border-color: #CCCCCC">
+                                <asp:LinkButton runat="server" ID="lnk_Clarified" ToolTip="Click To View" Font-Bold="True"
+                                    Text="" Font-Names="tahoma" ForeColor="#3B5998" Font-Size="X-Large" Font-Underline="false"
+                                    OnClick="lnk_Clarified_Click"></asp:LinkButton>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td align="left" style="border-style: none solid solid solid; width: 85%; border-width: 1px;
+                                border-color: #CCCCCC; padding-left: 5px;">
+                                <span style="color: #404040; font-weight: bold; font-size: smaller;">Application(s)
+                                    Waiting for Clarification :</span>
+                            </td>
+                            <td align="center" style="border-style: none solid solid none; width: 15%; border-width: 1px;
+                                border-color: #CCCCCC">
+                                <asp:LinkButton runat="server" ID="lnk_Payment_Done" ToolTip="Click To View" Font-Bold="True"
+                                    Text="" Font-Names="tahoma" ForeColor="#3B5998" Font-Size="X-Large" Font-Underline="false"
+                                    OnClick="lnk_Payment_Done_Click"></asp:LinkButton>
+                            </td>
+                        </tr>
+                    </table>
+                </fieldset>
+            </td>
+            <td style="width: 50%">
+                <fieldset style="margin: 0;" runat="server" id="Fieldset2" class="login">
+                    <legend>Appointment(s) and Visual Inspection</legend>
+                    <table width="100%" cellpadding="0" cellspacing="0" style="margin: 0;">
+                        <tr>
+                            <td align="left" style="border-style: solid; width: 85%; border-width: 1px; border-color: #CCCCCC;
+                                padding-left: 5px;">
+                                <span style="color: #404040; font-weight: bold; font-size: x-small;">Application(s)
+                                    Waiting for Appointment : </span>
+                            </td>
+                            <td align="center" style="border-style: solid solid solid none; width: 15%; border-width: 1px;
+                                border-color: #CCCCCC">
+                                <asp:LinkButton runat="server" ID="lnk_Waiting_Appoint" ToolTip="Click To View" Font-Bold="True"
+                                    Text="" Font-Names="tahoma" ForeColor="#3B5998" Font-Size="X-Large" Font-Underline="false"></asp:LinkButton>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td align="left" style="border-style: none solid solid solid; width: 85%; border-width: 1px;
+                                border-color: #CCCCCC; padding-left: 5px;">
+                                <span style="color: #404040; font-weight: bold; font-size: x-small;">Appointment(s)
+                                    Waiting for User Acknowledgement : </span>
+                            </td>
+                            <td align="center" style="border-style: none solid solid none; width: 15%; border-width: 1px;
+                                border-color: #CCCCCC">
+                                <asp:LinkButton runat="server" ID="lnk_Wtng_UsrAck" ToolTip="Click To View" Font-Bold="True"
+                                    Text="" Font-Names="tahoma" ForeColor="#3B5998" Font-Size="X-Large" Font-Underline="false"></asp:LinkButton>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td align="left" style="border-style: none solid solid solid; width: 85%; border-width: 1px;
+                                border-color: #CCCCCC; padding-left: 5px;">
+                                <span style="color: #404040; font-weight: bold; font-size: x-small;">Appointment Change
+                                    Request(s) by Applicants : </span>
+                            </td>
+                            <td align="center" style="border-style: none solid solid none; width: 15%; border-width: 1px;
+                                border-color: #CCCCCC">
+                                <asp:LinkButton runat="server" ID="lnk_CR_Applicant" ToolTip="Click To View" Font-Bold="True"
+                                    Text="" Font-Names="tahoma" ForeColor="#3B5998" Font-Size="X-Large" Font-Underline="false"></asp:LinkButton>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td align="left" style="border-style: none solid solid solid; width: 85%; border-width: 1px;
+                                border-color: #CCCCCC; padding-left: 5px;">
+                                <span style="color: #404040; font-weight: bold; font-size: x-small;">Appointment Change
+                                    Request(s) by Inspectors : </span>
+                            </td>
+                            <td align="center" style="border-style: none solid solid none; width: 15%; border-width: 1px;
+                                border-color: #CCCCCC">
+                                <asp:LinkButton runat="server" ID="lnk_CR_INS" ToolTip="Click To View" Font-Bold="True"
+                                    Text="" Font-Names="tahoma" ForeColor="#3B5998" Font-Size="X-Large" Font-Underline="false"></asp:LinkButton>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td align="left" style="border-style: none solid solid solid; width: 85%; border-width: 1px;
+                                border-color: #CCCCCC; padding-left: 5px;">
+                                <span style="color: #404040; font-weight: bold; font-size: x-small;">Application(s)
+                                    for which discrepancies Reported by Inspector : </span>
+                            </td>
+                            <td align="center" style="border-style: none solid solid none; width: 15%; border-width: 1px;
+                                border-color: #CCCCCC">
+                                <asp:LinkButton runat="server" ID="lnk_discrepancies_INS" ToolTip="Click To View"
+                                    Font-Bold="True" Text="" Font-Names="tahoma" ForeColor="#3B5998" Font-Size="X-Large"
+                                    Font-Underline="false" OnClick="lnk_discrepancies_INS_Click"></asp:LinkButton>
+                            </td>
+                        </tr>
+                    </table>
+                </fieldset>
+            </td>
+        </tr>
+    </table>
+    <%--</ContentTemplate>
+        <Triggers>
+            <asp:AsyncPostBackTrigger ControlID="Timer" EventName="Tick" />
+        </Triggers>
+    </asp:UpdatePanel>--%>
+</asp:Content>

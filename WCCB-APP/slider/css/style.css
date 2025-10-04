@@ -1,0 +1,189 @@
+body{
+	margin:0px;
+	padding:0px;
+	background-color: #828282;
+}
+.footleft{
+float:left;
+width:300px;
+font-family:Arial;
+font-size:11px;
+color:white;
+text-decoration:none;
+padding-left:7px;
+line-height:25px;
+font-weight:bold;
+}
+
+.powered{
+float:right;
+width:207px;
+	font-family:Arial;
+font-size:11px;
+color:#536675;
+line-height:25px;
+font-weight:bold;
+text-decoration:none;
+	margin-left: 56px;
+}
+.powered a{
+font-family:Arial;
+color:#536675;
+font-weight:bold;
+text-decoration:none;
+}
+.powered a:hover{
+text-decoration:underline;
+}
+.acc{
+font-family:Arial, Helvetica, sans-serif;
+font-size:16px;
+color:white;
+font-weight:bold;
+padding-left:10px;
+line-height:40px;
+}
+.tboxbg{
+
+background-image:url(../images/tboxbg.png);
+height:19px;
+width:310px;
+border:1px solid #DDDDDD;
+margin-left:5px;
+font-family:Arial, Helvetica, sans-serif;
+font-size:12px;
+padding-left:5px;
+
+}
+.uname{
+font-family:Arial, Helvetica, sans-serif;
+font-size:12px;
+color:#4D4D4D;
+text-align:left;
+line-height:25px;
+font-weight:bold;
+padding-left:5px;
+}
+.for{
+font-family:Arial, Helvetica, sans-serif;
+font-size:12px;
+color:white;
+}
+.for a{
+font-family:Arial, Helvetica, sans-serif;
+font-size:13px;
+color:#EC480F;
+font-weight:bold;
+padding-left:5px;
+text-decoration:underline;
+}
+.for a:hover{
+text-decoration:none;
+}
+
+.otsign{
+font-family:Arial, Helvetica, sans-serif;
+font-size:12px;
+color:#151588;
+}
+.otsign a{
+font-family:Arial, Helvetica, sans-serif;
+font-size:13px;
+color:#151588;
+font-weight:bold;
+
+}
+.otsign a:hover{
+text-decoration:none;
+}
+.logbod{
+border-bottom:1px solid #D1D1D1;
+border-right:1px solid #D1D1D1;
+border-left:1px solid #D1D1D1;
+}
+.logbod1{
+border-top:1px solid #D1D1D1;
+border-bottom:1px solid #D1D1D1;
+border-right:1px solid #D1D1D1;
+border-left:1px solid #D1D1D1;
+}
+.send1{
+background:url(../images/submit.gif) no-repeat left;
+width:77px;
+height:26px;
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+color:#ffffff;
+border:0px;
+font-weight:bold;
+vertical-align:text-top;
+}
+.abthd{
+font-family:Arial, Helvetica, sans-serif;
+font-size:12px;
+color:#E94511;
+font-weight:bold;
+padding-left:5px;
+}
+
+.abu{
+font-family:Arial, Helvetica, sans-serif;
+font-size:12px;
+color:#5D5D5D;
+text-align:justify;
+line-height:25px;
+}
+
+
+#marqueecontainer{
+position: relative;								
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:12px;
+color:#536675;
+line-height:20px;
+overflow: hidden;
+left:0px;
+z-index:0;
+margin-right:5px;
+text-align:justify;
+height:200px;
+
+}
+
+#marqueecontainer1{
+position: relative;								
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+color:#2E5F97;
+line-height:20px;
+overflow: hidden;
+left:0px;
+z-index:0;
+margin-right:5px;
+font-weight:bold;
+text-align:justify;
+}
+#marqueecontainer1 a{
+text-decoration:none;
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+color:#2E5F97;
+text-decoration:none;
+}
+
+#marqueecontainer1 a:hover{
+color:#DD4C1F;
+}
+#vmarquee a{
+text-decoration:none;
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:12px;
+color:#536675;
+text-decoration:none;
+}
+#vmarquee a:hover{
+text-decoration:underline;
+}
+
+.style2 {color: white}
+.style3 {color: #536675}

@@ -1,0 +1,116 @@
+﻿using System;
+using System.Collections;
+using System.Configuration;
+using System.Data;
+using System.Linq;
+using System.Web;
+using System.Web.Security;
+using System.Web.UI;
+using System.Web.UI.HtmlControls;
+using System.Web.UI.WebControls;
+using System.Web.UI.WebControls.WebParts;
+using System.Xml.Linq;
+using FSSAI_Officer;
+using FSSAI_ImportLogin;
+
+public partial class TEST_RejectionReport : System.Web.UI.Page
+{
+    string App_ID, HS, BOE, Item;
+
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        if (Session["USERID"] == null || Session["USERTYPE"] == null || Session["USERTYPE"].ToString() != "FAO")
+        {
+            Response.Redirect("~/error.htm");
+        }
+            if (!IsPostBack)
+            {
+                BindProductDetails();
+            }
+            else
+           {
+                BlockCSRF obj = new BlockCSRF();
+                bool ValidFlag = obj.CheckInputPage(Request.QueryString["ReqID"].ToString(), Session["AdminRandomNumber"].ToString());
+
+                if (!ValidFlag)
+                {
+                    Session.Abandon();
+                    Response.Redirect("../csrfattack.htm");
+                }
+        }
+
+    }
+    /// <summary>
+    /// Purpose                     : To bind the Product Details
+    /// Created by                  : FICS Development Team
+    /// Created on                  : Feb 2011
+    /// Modification History        : 
+    /// Modification History        : Comments Added by Saroj on 30-11-2012
+    /// </summary>
+
+    private void BindProductDetails()
+    {
+        App_ID = "ICA20120800005348";
+        BOE = "7695329";
+        HS = "08051000";
+        Item = "1";
+
+        FSSAI_OfficerClient client = new FSSAI_OfficerClient();
+        FSSAI_ImportLoginClient LGN = new FSSAI_ImportLoginClient();
+        CommonFunctions CF = new CommonFunctions();
+        DataSet ds = new DataSet();
+
+        try
+        {
+            client.Open();
+            ds = client.BindNONConCerificate(App_ID, HS, BOE, Item);
+            client.Close();
+
+            lblBEDt.Text = ds.Tables[0].Rows[0]["BOEDt"].ToString(); //"Nov 23 2012";
+            lblBENo.Text = ds.Tables[0].Rows[0]["BOE"].ToString();// "ICA20120500002943";
+            lblChaLNo.Text = ds.Tables[0].Rows[0]["CHALCNCE"].ToString();//"ICA20120500002943";
+            lblCHANm.Text = ds.Tables[0].Rows[0]["CHA"].ToString();//"HARSHWARDHAN SINGH THAKUR"; 
+            lblFdImpby.Text = ds.Tables[0].Rows[0]["IMPCo"].ToString();//"MARICO LIMITED-FORMERLY KNOWN AS MARICO INDS. LTD.";
+            //lblIGMDt.Text = ds.Tables[0].Rows[0]["IMPCo"].ToString();//"Nov 23 2012";
+            lblIGMNo.Text = ds.Tables[0].Rows[0]["IGM"].ToString();//"ICA20120500002943";
+            lblImoportedBy.Text = ds.Tables[0].Rows[0]["IMPCo"].ToString();//"MARICO LIMITED-FORMERLY KNOWN AS MARICO INDS. LTD.";
+            lblImpLicenseNo.Text = ds.Tables[0].Rows[0]["IEC"].ToString();//"ICA20120500002943";
+            lblInspectedOn.Text = ds.Tables[0].Rows[0]["VIDATE"].ToString();
+            lblRemark.Text = ds.Tables[0].Rows[0]["Rem"].ToString(); //"Remark by the AO";
+            lblSubject.Text = "Subject"; //ds.Tables[0].Rows[0]["Rem"].ToString();"for the rejection of consignment";
+            lblVesselNm.Text = ds.Tables[0].Rows[0]["ContNo"].ToString();//"Vessel 001"; 
+            lblSeal.Text = "";//"AO Seal";3
+
+            gridProductDtls.DataSource = ds.Tables[3];
+            gridProductDtls.DataBind();
+        }
+        catch (Exception Ex)
+        {
+            string PageName = System.IO.Path.GetFileName(Request.Path);
+            string Method_name = new System.Diagnostics.StackTrace().GetFrame(0).GetMethod().Name;
+            string ssn;
+            if (Session["USERTYPE"] == null)
+            {
+                ssn = "TMO";
+            }
+            else
+            {
+                ssn = Session["USERTYPE"].ToString();
+            }
+            LGN.Open();
+            int a = LGN.ErrorLog(PageName, Method_name, Ex.Message, ssn);
+            LGN.Close();
+
+        }
+
+        finally
+        {
+            CF.WCFProxyHandlingContracts(ref client);
+            CF.WCFProxyHandlingContracts(ref LGN);
+            ds.Dispose();
+            ds = null;
+        }
+
+    }
+
+}

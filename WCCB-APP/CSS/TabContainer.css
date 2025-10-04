@@ -1,0 +1,72 @@
+﻿body
+{
+}
+
+a
+{
+	color: #000000;
+}
+#NavLeftMenu
+{
+	font-family:Tahoma;
+	padding-bottom: 0;
+	padding-top: 0;
+	margin: 0;
+	padding: 1px 1px 0;
+	background: #white url(Images/gradient.jpg); /*line-height: 100%; 	border-radius: 2em; 	-webkit-border-radius: 2em; 	-moz-border-radius: 2em; 	-webkit-box-shadow: 0 1px 3px rgba(0,0,0, .4); 	-moz-box-shadow: 0 1px 3px rgba(0,0,0, .4);*/
+	color:Black;
+}
+#NavLeftMenu li
+{
+	font-family:Tahoma;
+	margin: 0 11px;
+	padding: 0 0 2px;
+	float: left;
+	position: relative;
+	list-style: none;
+}
+
+
+/* main level link */
+#NavLeftMenu a
+{
+	font-family:Tahoma;
+	font-size: 10px;
+	font-weight: bold;
+	color: black;
+	text-decoration: none;
+	display: block;
+	padding: 6px 7px;
+	margin: 0;
+}
+
+#NavLeftMenu LinkButton
+{
+	font-family:Tahoma;
+	font-size: 10px;
+	font-weight: bold;
+	color: black;
+	text-decoration: none;
+	display: block;
+	padding: 6px 7px;
+	margin: 0;
+	width:1;
+}
+
+#NavLeftMenu a:hover
+{
+
+	font-family:Tahoma;
+	background: #FFFFFF;
+	color: #fff;
+}
+
+/* main level link hover */
+#NavLeftMenu .current a, #NavLeftMenu li:hover > a
+{
+
+	background: #CAE1FF;
+	color: #000000; /*border-top: solid 1px #f8f8f8;*/ /*-webkit-box-shadow: 0 1px 1px rgba(0,0,0, .2); 	-moz-box-shadow: 0 1px 1px rgba(0,0,0, .2); 	box-shadow: 0 1px 1px rgba(0,0,0, .2); 	text-shadow: 0 1px 0 rgba(255,255,255, 1);*/
+}
+
+/* sub levels link hover */

@@ -1,0 +1,399 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>UziSecureSmtpClient</name>
+    </assembly>
+    <members>
+        <member name="T:UziSecureSmtpClient.AttachmentType">
+            <summary>
+            Email attachment type
+            </summary>
+        </member>
+        <member name="F:UziSecureSmtpClient.AttachmentType.Attachment">
+            <summary>
+            Attachment file
+            </summary>
+        </member>
+        <member name="F:UziSecureSmtpClient.AttachmentType.Inline">
+            <summary>
+            Inline attachment. i.e. image for html content
+            </summary>
+        </member>
+        <member name="T:UziSecureSmtpClient.SecureSmtpAttachment">
+            <summary>
+            Email attachement
+            </summary>
+            <remarks>
+            The SecureSmtpAttachment class is a child class of the
+            SecureSmtpMessage class. It holds an email attachement.
+            </remarks>
+        </member>
+        <member name="F:UziSecureSmtpClient.SecureSmtpAttachment.ContentID">
+            <summary>
+            Content ID for linking attachment to html element
+            </summary>
+        </member>
+        <member name="F:UziSecureSmtpClient.SecureSmtpAttachment.Name">
+            <summary>
+            Attachment name
+            </summary>
+        </member>
+        <member name="F:UziSecureSmtpClient.SecureSmtpAttachment.FileName">
+            <summary>
+            Attachement file name
+            </summary>
+        </member>
+        <member name="F:UziSecureSmtpClient.SecureSmtpAttachment.MediaType">
+            <summary>
+            Medial type string i.e. text/html
+            </summary>
+        </member>
+        <member name="F:UziSecureSmtpClient.SecureSmtpAttachment.ContentTransferEncoding">
+            <summary>
+            Transfer encoding i.e. Base64 or QuotedPrintable
+            </summary>
+        </member>
+        <member name="M:UziSecureSmtpClient.SecureSmtpAttachment.#ctor(UziSecureSmtpClient.AttachmentType,System.String,System.String)">
+            <summary>
+            Attachment from disk file
+            </summary>
+            <param name="Type">Type of attachment</param>
+            <param name="AttachmentFileName">Attachment file name</param>
+            <param name="ContentID">Html content id</param>
+        </member>
+        <member name="M:UziSecureSmtpClient.SecureSmtpAttachment.#ctor(UziSecureSmtpClient.AttachmentType,System.Byte[],System.String,System.String)">
+            <summary>
+            Attachment from byte array
+            </summary>
+            <param name="Type">Attachment type</param>
+            <param name="ByteArray">Byte array</param>
+            <param name="Name">Attachment name</param>
+            <param name="ContentID">Html content id</param>
+        </member>
+        <member name="M:UziSecureSmtpClient.SecureSmtpAttachment.#ctor(UziSecureSmtpClient.AttachmentType,System.IO.Stream,System.String,System.String)">
+            <summary>
+            Attachment from stream
+            </summary>
+            <param name="Type">Attachment type</param>
+            <param name="AttachmentStream">Attachment stream</param>
+            <param name="Name">Attachment name</param>
+            <param name="ContentID">Html content id</param>
+        </member>
+        <member name="T:UziSecureSmtpClient.IOAuth2">
+            <summary>
+            OAuth2 interface
+            </summary>
+        </member>
+        <member name="M:UziSecureSmtpClient.IOAuth2.OAuth2Password">
+            <summary>
+            Get OAuth2 password
+            </summary>
+            <returns>OAuth2 password</returns>
+        </member>
+        <member name="T:UziSecureSmtpClient.ConnectMethod">
+            <summary>
+            Connection method
+            </summary>
+        </member>
+        <member name="F:UziSecureSmtpClient.ConnectMethod.Unsecure">
+            <summary>
+            Unsecure (not using SSL stream)
+            </summary>
+        </member>
+        <member name="F:UziSecureSmtpClient.ConnectMethod.Secure">
+            <summary>
+            Secure (using SSL stream)
+            </summary>
+        </member>
+        <member name="T:UziSecureSmtpClient.SecureSmtpClient">
+            <summary>
+            Class for handling an SMTP connection.
+            </summary>
+            <remarks>
+            The SecureSmtpClient class handles the communication
+            between your application and the mail server.
+            </remarks>
+        </member>
+        <member name="M:UziSecureSmtpClient.SecureSmtpClient.#ctor(UziSecureSmtpClient.ConnectMethod,System.String,System.String,System.String)">
+            <summary>
+            Secure SMTP Client constructor for plain text authorization
+            </summary>
+            <param name="ConnMethod">Connect method (secure/Unsecure)</param>
+            <param name="Host">Email server host name</param>
+            <param name="UserName">User name (host login id)</param>
+            <param name="UserPassword">User password (host login password)</param>
+        </member>
+        <member name="M:UziSecureSmtpClient.SecureSmtpClient.#ctor(System.String,System.String,UziSecureSmtpClient.IOAuth2)">
+            <summary>
+            Secure SMTP Client constructor for OAuth2 authorization
+            </summary>
+            <param name="Host">Email server host name</param>
+            <param name="UserName">User name (host login id)</param>
+            <param name="OAuth2">Class implementing IOAuth2 interface</param>
+        </member>
+        <member name="P:UziSecureSmtpClient.SecureSmtpClient.PortNo">
+            <summary>
+            Host port number (override default value)
+            </summary>
+        </member>
+        <member name="P:UziSecureSmtpClient.SecureSmtpClient.Timeout">
+            <summary>
+            Connection timeout (override default value)
+            </summary>
+        </member>
+        <member name="M:UziSecureSmtpClient.SecureSmtpClient.SendMail(UziSecureSmtpClient.SecureSmtpMessage)">
+            <summary>
+            Send the email message to the mail server
+            </summary>
+            <param name="Message">Email message</param>
+        </member>
+        <member name="M:UziSecureSmtpClient.SecureSmtpClient.Dispose">
+            <summary>
+            Close SecureSmtpClient object
+            </summary>
+        </member>
+        <member name="T:UziSecureSmtpClient.ContentType">
+            <summary>
+            Content type (plain or html)
+            </summary>
+        </member>
+        <member name="F:UziSecureSmtpClient.ContentType.Plain">
+            <summary>
+            Plain text content
+            </summary>
+        </member>
+        <member name="F:UziSecureSmtpClient.ContentType.Html">
+            <summary>
+            HTML content
+            </summary>
+        </member>
+        <member name="T:UziSecureSmtpClient.SecureSmtpContent">
+            <summary>
+            Content part
+            </summary>
+            <remarks>
+            The SecureSmtpCcontent class is a child class of the
+            SecureSmtpMessage class. It holds the content plain text part,
+            or the html part.
+            </remarks>
+        </member>
+        <member name="F:UziSecureSmtpClient.SecureSmtpContent.CharSet">
+            <summary>
+            Character set (override default utf-7)
+            </summary>
+        </member>
+        <member name="F:UziSecureSmtpClient.SecureSmtpContent.MediaType">
+            <summary>
+            Media type (override default  "text/html" or "text/plain")
+            </summary>
+        </member>
+        <member name="F:UziSecureSmtpClient.SecureSmtpContent.ContentTransferEncoding">
+            <summary>
+            Content transfer encoding (override QuotedPrintable)
+            </summary>
+        </member>
+        <member name="M:UziSecureSmtpClient.SecureSmtpContent.#ctor(UziSecureSmtpClient.ContentType,System.String)">
+            <summary>
+            Email content as a string
+            </summary>
+            <param name="Type">Content media type</param>
+            <param name="ContentString">Content string</param>
+        </member>
+        <member name="M:UziSecureSmtpClient.SecureSmtpContent.#ctor(UziSecureSmtpClient.ContentType,System.IO.Stream)">
+            <summary>
+            Email content as a stream
+            </summary>
+            <param name="Type">Content media type</param>
+            <param name="ContentStream">Content stream</param>
+        </member>
+        <member name="T:UziSecureSmtpClient.SecureSmtpMessage">
+            <summary>
+            Secure Smtp Message body
+            </summary>
+            <remarks>
+            The SecureSmtpMessage class represent the email message.
+            </remarks>
+        </member>
+        <member name="F:UziSecureSmtpClient.SecureSmtpMessage.Subject">
+            <summary>
+            Message subject line
+            </summary>
+        </member>
+        <member name="F:UziSecureSmtpClient.SecureSmtpMessage.From">
+            <summary>
+            Message from address
+            </summary>
+        </member>
+        <member name="F:UziSecureSmtpClient.SecureSmtpMessage.To">
+            <summary>
+            Message list of to addresses
+            </summary>
+        </member>
+        <member name="F:UziSecureSmtpClient.SecureSmtpMessage.Cc">
+            <summary>
+            Message list of CC addresses
+            </summary>
+        </member>
+        <member name="F:UziSecureSmtpClient.SecureSmtpMessage.Bcc">
+            <summary>
+            Message list of BCC addresses
+            </summary>
+        </member>
+        <member name="F:UziSecureSmtpClient.SecureSmtpMessage.RootPart">
+            <summary>
+            Message root part. It can be content, attachment or multipart boundary.
+            </summary>
+        </member>
+        <member name="M:UziSecureSmtpClient.SecureSmtpMessage.#ctor">
+            <summary>
+            Message default constructor
+            </summary>
+        </member>
+        <member name="T:UziSecureSmtpClient.MultipartType">
+            <summary>
+            Multipart type
+            </summary>
+        </member>
+        <member name="F:UziSecureSmtpClient.MultipartType.Mixed">
+            <summary>
+            Mixed
+            </summary>
+        </member>
+        <member name="F:UziSecureSmtpClient.MultipartType.Alternative">
+            <summary>
+            Alternative
+            </summary>
+        </member>
+        <member name="F:UziSecureSmtpClient.MultipartType.Related">
+            <summary>
+            Related
+            </summary>
+        </member>
+        <member name="T:UziSecureSmtpClient.SecureSmtpMultipart">
+            <summary>
+            Multipart constructor
+            </summary>
+            <remarks>
+            The SecureSmtpMultipart class is a child class of SecureSmtpMessage
+            class. It holds multipart boundary information.
+            </remarks>
+        </member>
+        <member name="M:UziSecureSmtpClient.SecureSmtpMultipart.#ctor(UziSecureSmtpClient.MultipartType)">
+            <summary>
+            Multipart constructor
+            </summary>
+            <param name="Type">Multipart type: Mixed, Alternative, Related</param>
+        </member>
+        <member name="M:UziSecureSmtpClient.SecureSmtpMultipart.AddPart(UziSecureSmtpClient.SecureSmtpPart)">
+            <summary>
+            Add child part to list of parts
+            </summary>
+            <param name="Part">Derived class from SecureSmtpPart</param>
+        </member>
+        <member name="T:UziSecureSmtpClient.SecureSmtpOAuth2">
+            <summary>
+            Expose OAuth2Password member
+            </summary>
+            <remarks>
+            The SecureSmtpOAuth2 class calculates the host login password
+            from the GMail refresh token file.
+            </remarks>
+        </member>
+        <member name="M:UziSecureSmtpClient.SecureSmtpOAuth2.#ctor(System.String)">
+            <summary>
+            Secure SMTP OAuth2 constructor
+            </summary>
+            <param name="RefreshTokenFileName">Refresh token file name</param>
+        </member>
+        <member name="M:UziSecureSmtpClient.SecureSmtpOAuth2.OAuth2Password">
+            <summary>
+            get OAuth2 password
+            </summary>
+            <returns>OAuth2 password</returns>
+        </member>
+        <member name="T:UziSecureSmtpClient.SecureSmtpPart">
+            <summary>
+            Secure SMTP Part base class for message parts
+            </summary>
+        </member>
+        <member name="F:UziSecureSmtpClient.SecureSmtpPart.Writer">
+            <summary>
+            Stream writer
+            </summary>
+        </member>
+        <member name="F:UziSecureSmtpClient.SecureSmtpPart.Hex">
+            <summary>
+            Hex conversion
+            </summary>
+        </member>
+        <member name="M:UziSecureSmtpClient.SecureSmtpPart.#ctor">
+            <summary>
+            Default constructor
+            </summary>
+        </member>
+        <member name="M:UziSecureSmtpClient.SecureSmtpPart.SendDataLine(System.String)">
+            <summary>
+            Send data line
+            </summary>
+            <param name="Text">Text to send</param>
+        </member>
+        <member name="M:UziSecureSmtpClient.SecureSmtpPart.SendEndOfLine">
+            <summary>
+            Send end of line
+            </summary>
+        </member>
+        <member name="M:UziSecureSmtpClient.SecureSmtpPart.SendDataBlock(System.String)">
+            <summary>
+            Send data block
+            </summary>
+            <param name="Text">Text block</param>
+        </member>
+        <member name="M:UziSecureSmtpClient.SecureSmtpPart.TransferEncodingText(System.Net.Mime.TransferEncoding)">
+            <summary>
+            Transfer encoding to text
+            </summary>
+            <param name="TransEncoding">Transfer encoding code</param>
+            <returns>Transfer encoding text</returns>
+        </member>
+        <member name="M:UziSecureSmtpClient.SecureSmtpPart.QuotedPrintableEncode(System.Byte[],System.Boolean)">
+            <summary>
+            Quoted Printable Encoding
+            </summary>
+            <param name="Input">Byte array input</param>
+            <returns>String output</returns>
+        </member>
+        <member name="T:UziSecureSmtpClient.SecureSmtpRefreshToken">
+            <summary>
+            The SecureSmtpRefreshToken class holds the refresh token info.
+            </summary>
+        </member>
+        <member name="F:UziSecureSmtpClient.SecureSmtpRefreshToken.ClientID">
+            <summary>
+            client ID
+            </summary>
+        </member>
+        <member name="F:UziSecureSmtpClient.SecureSmtpRefreshToken.ClientSecret">
+            <summary>
+            client secret
+            </summary>
+        </member>
+        <member name="F:UziSecureSmtpClient.SecureSmtpRefreshToken.RefreshToken">
+            <summary>
+            refresh token
+            </summary>
+        </member>
+        <member name="M:UziSecureSmtpClient.SecureSmtpRefreshToken.SaveState(System.String)">
+            <summary>
+            Save Program State
+            </summary>
+            <param name="FileName">Refresh token file name.</param>
+        </member>
+        <member name="M:UziSecureSmtpClient.SecureSmtpRefreshToken.LoadState(System.String)">
+            <summary>
+            Load Program State
+            </summary>
+            <param name="FileName">Refresh token file name</param>
+            <returns>Refresh token class</returns>
+        </member>
+    </members>
+</doc>

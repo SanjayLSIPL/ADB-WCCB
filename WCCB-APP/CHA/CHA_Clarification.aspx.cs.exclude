@@ -1,0 +1,2968 @@
+﻿using System;
+using System.Collections;
+using System.Configuration;
+using System.Data;
+using System.Linq;
+using System.Web;
+using System.Web.Security;
+using System.Web.UI;
+using System.Web.UI.HtmlControls;
+using System.Web.UI.WebControls;
+using System.Web.UI.WebControls.WebParts;
+using System.Xml.Linq;
+using System.Text.RegularExpressions;
+using System.IO;
+using System.Collections.Generic;
+using CHA;
+using System.Text;
+using System.Globalization;
+using FSSAI_ImportLogin;
+using System.Threading;
+
+public partial class CHA_CHA_Clarification : System.Web.UI.Page
+{
+    //----------------------------------------------------
+    //****************** Table/Rows ********************//
+    //trImpDetail
+    //trBOEDetail
+    //trManDetails
+    //trAddBAPrdHead
+    //trAddBAPrdValue
+    //tblAddBADetails
+    //trAddGAprdHead
+    //trAddGAprdValue
+    //trAddGADetails
+    //**************************************************//
+    //----------------------------------------------------
+    string LicenseNo = "";
+    string CID = "";
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        Page.MaintainScrollPositionOnPostBack = true;
+        if (Session["USERTYPE"] == null)
+        {
+            Page.Validate("All");
+        }
+
+        else
+        {
+            BtnClose.OnClientClick = String.Format("fnClickUpdate('{0}','{1}')", BtnClose.UniqueID, "");
+            BtnGo.OnClientClick = String.Format("fnClickUpdate('{0}','{1}')", BtnGo.UniqueID, "");
+            if (Session["CID_A"] != null)
+            {
+                CID = Session["CID_A"].ToString();
+            }
+            if (Session["LicenseNo"] != null)
+            {
+                LicenseNo = Session["LicenseNo"].ToString();
+            }
+            else
+            {
+                Response.Redirect("../logout.aspx");
+            }
+            if (!IsPostBack)
+            {
+                if (Session["USERID"] != null)
+                {
+                    string UID = Session["USERID"].ToString();
+                }
+                else
+                {
+                    Response.Redirect("../logout.aspx");
+                }
+
+                btnSubmitApplication.ValidationGroup.Insert(0, "All");
+                btnSubmitApplication.ValidationGroup.Insert(1, "GA");
+                URLRandomNumber randomnumber = new URLRandomNumber();
+                Session["AdminRandomNumber"] = randomnumber.GenerateRandomCode();
+                lnkAddImprter.Visible = false;
+                
+                BindUnits();
+                BindSourceCountry();
+                BindPortEntry();
+                BindPortsCFS((DataTable)Session["CFS"], drpdwn_PortofEntry.SelectedValue);
+                
+                Import_Purpose();
+                //Bind_TempDetails();
+                //BindCHARepresentative();
+                GetAppForClarify();
+                Check_Radio();
+                //AjaxControlToolkit.AutoCompleteExtender AutoCompRepresentative = new AjaxControlToolkit.AutoCompleteExtender();
+                //AutoCompRepresentative = (AjaxControlToolkit.AutoCompleteExtender)GVCHARepresentative.FooterRow.FindControl("AutoCompRepresentative");
+                //AutoCompRepresentative.ContextKey = Session["LicenseNo"].ToString();
+            }
+
+        }
+    }
+
+    protected void Port_Change(object sender, EventArgs e)
+    {
+        BindPortsCFS((DataTable)Session["CFS"], drpdwn_PortofEntry.SelectedValue);
+    }
+    protected void btnSubmitApplication_Click(object sender, EventArgs e)
+    {
+        if (ValidateFormDetails() == false)
+        {
+            lblAppMsg.Text = sErrMsg;
+            Div2.Visible = true;
+        }
+        else
+        {
+            InsertApplication();
+            Div2.Visible = false;
+        }
+    }
+    string sErrMsg = "";
+    bool ValidateFormDetails()
+    {
+        bool flag = true;
+
+        //sErrMsg = " The application could not be submited because of the following errors: ";
+        if (ddlSourceCountry.SelectedValue == "0")
+        {
+            flag = false;
+            lblErrImpSrcCntry.Text = "Select Import Exporting Country.";
+            sErrMsg = sErrMsg + " Select Import Source Country.";
+        }
+        else
+            lblErrImpSrcCntry.Text = "";
+
+        if (gvProducts.Rows.Count == 0 && GVProductGA.Rows.Count == 0)
+        {
+            flag = false;
+            lblMessage.Text = "Please Enter Product`s details.";
+            lblMessageGA.Text = "Please Enter Product`s details.";
+            sErrMsg = sErrMsg + " Please Enter Product`s details.";
+        }
+        else
+        {
+            lblMessage.Text = "";
+            lblMessageGA.Text = "";
+        }
+
+        if (GVCHARepresentative.Rows.Count == 1 && GVCHARepresentative.Rows[0].Visible == false)
+        {
+            flag = false;
+            lblAppMsg.Text = "Please enter CHA's representative details for sampling.";
+            sErrMsg = sErrMsg + " Please enter CHA`s representative details for sampling.";
+        }
+        else
+            lblAppMsg.Text = "";
+
+
+        DateTimeFormatInfo formatNew = new DateTimeFormatInfo();
+        formatNew.ShortDatePattern = "dd/MM/yyyy";
+
+        string PrefDate = txtPrefferedDate.Text.ToString();
+        string CurDateA = DateTime.Today.ToString("dd/MM/yyyy");
+
+
+        DateTime PrefDateA = DateTime.Parse(PrefDate, formatNew);
+        DateTime CurrentDateA = DateTime.Parse(CurDateA, formatNew);
+
+        if (PrefDateA < CurrentDateA)
+        {
+            flag = false;
+            //lblErrPrefDate.Visible = true;
+            //lblErrPrefDate.Text = "Preferred Date of Sampling cannot be earlier than today's date.";
+            sErrMsg = sErrMsg + " Preferred Date of Sampling cannot be earlier than today`s date.";
+        }
+        else
+        {
+            //lblErrPrefDate.Visible = false;
+        }
+
+        Check_Radio();
+        if (rbtn_Regular.Checked == true || rbtn_ReImp.Checked == true || rbtn_Partial.Checked == true)
+        {
+            if (txtIECODEGA.Text.Trim() == "")
+            {
+                lblErrIECGA.Visible = true;
+                lblErrIECGA.Text = "Enter IECODE.";
+                sErrMsg = sErrMsg + " Enter IECODE.";
+            }
+            else if (txtNameThreeGA.Text.Trim() == "")
+            {
+                lblErrNameGA.Visible = true;
+                lblErrNameGA.Text = "Enter First Three Letters of Importer Name.";
+                sErrMsg = sErrMsg + " Enter First Three Letters of Importer Name.";
+            }
+            else if (CheckImporterFromImporterMaster(txtIECODEGA.Text) || BindIECodeDATAFromDGFT(txtIECODEGA.Text, txtNameThreeGA.Text))
+            {
+                lblErrIECGA.Visible = false;
+                lblErrNameGA.Visible = false;
+            }
+            else
+            {
+                flag = false;
+                lblErrIECGA.Visible = true;
+                lblErrNameGA.Visible = true;
+                lblErrIECGA.Text = "Invalid IECODE.";
+                lblErrNameGA.Text = "Invalid Name.";
+                sErrMsg = sErrMsg + " Invalid IECODE/Name.";
+            }
+
+            if (txtBOEGA.Text.Trim() == "")
+            {
+                flag = false;
+                lblErrBOEGA.Visible = true;
+            }
+            else
+                lblErrBOEGA.Visible = false;
+
+            if (txtBOEDateGA.Text.Trim() == "")
+            {
+                flag = false;
+                lblBOEDtGAErr.Visible = true;
+            }
+            else
+            {
+                DateTimeFormatInfo format = new DateTimeFormatInfo();
+                format.ShortDatePattern = "dd/MM/yyyy";
+
+                string BOEDate = txtBOEDateGA.Text.ToString();
+                string CurDate = DateTime.Today.ToString("dd/MM/yyyy");
+
+
+                DateTime BOEDt = DateTime.Parse(BOEDate, format);
+                DateTime CurrentDate = DateTime.Parse(CurDate, format);
+
+                if (BOEDt > CurrentDate)
+                {
+                    flag = false;
+                    lblBOEDtGAErr.Visible = true;
+                    lblBOEDtGAErr.Text = "Bill of Entry date cannot be later than today's date.";
+                    sErrMsg = sErrMsg + " Bill of Entry date cannot be later than today`s date.";
+                }
+                else
+                {
+                    lblBOEDtGAErr.Visible = false;
+                }
+            }
+
+            if (inpFileBOEGA.Visible == true)
+            {
+                flag = false;
+                lblErrBOEAttGA.Visible = true;
+                lblErrBOEAttGA.Text = "Attach Bill of Entry.";
+                sErrMsg = sErrMsg + " Attach Bill of Entry.";
+            }
+            else
+                lblErrBOEAttGA.Visible = false;
+
+            if (inpFileEOGA.Visible == true)
+            {
+                flag = false;
+                lblErrEOAttGA.Visible = true;
+                lblErrEOAttGA.Text = "Attach Examination Order.";
+                sErrMsg = sErrMsg + " Attach Examination Order.";
+            }
+            else
+                lblErrEOAttGA.Visible = false;
+        }
+        else
+        {
+            if (txtManDetails.Text.Trim() == "")
+            {
+                flag = false;
+                lblManDetErr.Visible = true;
+            }
+            else
+                lblManDetErr.Visible = false;
+
+            if (txtTotQty.Text.Trim() == "")
+            {
+                lblTotQtyErr.Text = "Enter Total Quantity";
+                sErrMsg = sErrMsg + " Enter Total Quantity.";
+                lblTotQtyErr.Visible = true;
+                flag = false;
+            }
+            else
+            {
+
+                lblTotQtyErr.Visible = false;
+
+            }
+        }
+        return flag;
+    }
+
+    void GetAppForClarify()
+    { 
+        CHAClient client = new CHAClient();
+        CommonFunctions CF = new CommonFunctions();
+        FSSAI_ImportLoginClient LGN = new FSSAI_ImportLoginClient();
+        DataSet ds = new DataSet();
+        try
+        {
+            client.Open();
+            ds = client.GetAppClarify(CID, LicenseNo);
+            client.Close();
+            
+                gvProducts.DataSource = ds;
+                gvProducts.DataBind();
+
+                GVProductGA.DataSource = ds;
+                GVProductGA.DataBind();
+
+            hdnItemCodeGA.Value = Convert.ToString(GVProductGA.Rows.Count + 1);
+
+            if (ds.Tables[0].Rows.Count > 0)
+            {
+
+                td_Radio.Disabled = true;
+                // rdlBulk.Visible = false;
+                //rbtn_Bulk.Visible = false;
+                //rbtn_Partial.Visible = false;
+                //rbtn_Regular.Visible = false;
+                //rbtn_ReImp.Visible = false;
+                lblImpType.Visible = true;
+
+                if (ds.Tables[0].Rows[0]["AppType"].ToString() == "G")
+                {
+
+                    //  rdlBulk.SelectedValue = "G";
+                    trImpDetail.Visible = true;
+                    trBOEDetail.Visible = true;
+                    trBOEAttach.Visible = true;
+                    trEOAttach.Visible = true;
+                    trManDetails.Visible = false;
+                    trAddBAPrdHead.Visible = false;
+                    trAddBAPrdValue.Visible = false;
+                    tblAddBADetails.Visible = false;
+                    trAddGAprdHead.Visible = true;
+                    trAddGAprdValue.Visible = true;
+                    trAddGADetails.Visible = false;
+                    trPrdDetails.Visible = false;
+                    rbtn_Regular.Checked = true;
+
+                }
+                else if (ds.Tables[0].Rows[0]["AppType"].ToString() == "B")
+                {
+
+                    //txtitmDesc.Text = ds.Tables[0].Rows[0]["ItemDesc"].ToString();
+                    //txtitmDesc.Visible = false;
+                    lnkAddImprter.Visible = true;
+                    //  rdlBulk.SelectedValue = "B";
+                    trImpDetail.Visible = false;
+                    trBOEDetail.Visible = false;
+                    trBOEAttach.Visible = false;
+                    trEOAttach.Visible = false;
+                    trManDetails.Visible = true;
+                    trAddBAPrdHead.Visible = true;
+                    trAddBAPrdValue.Visible = true;
+                    tblAddBADetails.Visible = false;
+                    trAddGAprdHead.Visible = false;
+                    trAddGAprdValue.Visible = false;
+                    trAddGADetails.Visible = false;
+                    trPrdDetails.Visible = true;
+                    rbtn_Bulk.Checked = true;
+
+                }
+                else if (ds.Tables[0].Rows[0]["AppType"].ToString() == "P")
+                {
+
+                    //  rdlBulk.SelectedValue = "P";
+                    trImpDetail.Visible = true;
+                    trBOEDetail.Visible = true;
+                    trBOEAttach.Visible = true;
+                    trEOAttach.Visible = true;
+                    trManDetails.Visible = false;
+                    trAddBAPrdHead.Visible = false;
+                    trAddBAPrdValue.Visible = false;
+                    tblAddBADetails.Visible = false;
+                    trAddGAprdHead.Visible = true;
+                    trAddGAprdValue.Visible = true;
+                    trAddGADetails.Visible = false;
+                    trPrdDetails.Visible = false;
+                    rbtn_Partial.Checked = true;
+                }
+                else if (ds.Tables[0].Rows[0]["AppType"].ToString() == "R")
+                {
+
+                    //  rdlBulk.SelectedValue = "P";
+                    trImpDetail.Visible = true;
+                    trBOEDetail.Visible = true;
+                    trBOEAttach.Visible = true;
+                    trEOAttach.Visible = true;
+                    trManDetails.Visible = false;
+                    trAddBAPrdHead.Visible = false;
+                    trAddBAPrdValue.Visible = false;
+                    tblAddBADetails.Visible = false;
+                    trAddGAprdHead.Visible = true;
+                    trAddGAprdValue.Visible = true;
+                    trAddGADetails.Visible = false;
+                    trPrdDetails.Visible = false;
+                    rbtn_ReImp.Checked = true;
+                }
+                lnkCancel.Visible = true;
+                lnkCancelGA.Visible = true;
+            }
+            else
+            {
+
+                //  lblBulk.Visible = true;
+                //  rdlBulk.Visible = true;
+                //rbtn_Bulk.Visible = true;
+                //rbtn_Partial.Visible = true;
+                //rbtn_Regular.Visible = true;
+                //rbtn_ReImp.Visible = true;
+                td_Radio.Disabled = false;
+                //lblImpType.Visible = false;
+                //rdlBulk.SelectedValue = "G";
+                lnkAddImprter.Visible = false;
+
+                trImpDetail.Visible = true;
+                trBOEDetail.Visible = true;
+                trManDetails.Visible = false;
+                trBOEAttach.Visible = true;
+                trEOAttach.Visible = true;
+                trAddBAPrdHead.Visible = false;
+                trAddBAPrdValue.Visible = false;
+                tblAddBADetails.Visible = false;
+                trAddGAprdHead.Visible = false;
+                trAddGAprdValue.Visible = false;
+                trAddGADetails.Visible = true;
+                trManDetails.Visible = false;
+                trPrdDetails.Visible = false;
+
+
+                lnkCancel.Visible = false;
+                lnkCancelGA.Visible = false;
+
+            }
+            if (ds.Tables[1].Rows.Count > 0)
+            {
+                txtIGMNo.Text = ds.Tables[1].Rows[0]["IGMNumber"].ToString();
+                txtConsDesc.Text = ds.Tables[1].Rows[0]["Description"].ToString();
+                txtImpDet.Text = ds.Tables[1].Rows[0]["PurposeRemark"].ToString();
+                txtTotQty.Text = ds.Tables[1].Rows[0]["TotalQuantity"].ToString();
+
+                ddlSourceCountry.SelectedValue = ds.Tables[1].Rows[0]["SourceCountry"].ToString();
+                drpdwn_Importpurpose.SelectedValue = ds.Tables[1].Rows[0]["ImportPurpose"].ToString();
+                drpdwn_PortofEntry.SelectedValue = ds.Tables[1].Rows[0]["PortofEntry"].ToString();
+                drpdwn_ModeofEntry.SelectedValue = ds.Tables[1].Rows[0]["ModeofEntry"].ToString();
+                lst_TransitCountry.SelectedValue = ds.Tables[1].Rows[0]["TransitCountry"].ToString();
+                txtPrefferedDate.Text = ds.Tables[1].Rows[0]["PS_DATE"].ToString();
+                drpTimegap.SelectedValue = ds.Tables[1].Rows[0]["PS_TIME"].ToString();
+                if (ds.Tables[0].Rows.Count > 0)
+                {
+                    txtIECODEGA.Text = ds.Tables[0].Rows[0]["IECODE"].ToString();
+                    txtNameThreeGA.Text = ds.Tables[0].Rows[0]["ComapnyName"].ToString();
+                    txtBOEGA.Text = ds.Tables[0].Rows[0]["BillofEntry"].ToString();
+                    txtBOEDateGA.Text = ds.Tables[0].Rows[0]["BillofEntryDate1"].ToString();
+                    txtitmDesc.Text = ds.Tables[0].Rows[0]["ItemDesc"].ToString();
+                    txtManDetails.Text = ds.Tables[0].Rows[0]["MnfDtl"].ToString();
+                    txtHSCODE.Text = ds.Tables[0].Rows[0]["HSCode"].ToString();
+                }
+            }
+
+            if (ds.Tables[2].Rows.Count > 0 && (rbtn_Regular.Checked == true || rbtn_Bulk.Checked == true))
+            {
+
+                string myDocURL = "../writereaddata/" + ds.Tables[2].Rows[0]["DocFile"].ToString();
+                hypDoc.Visible = true;
+                hypDoc.Attributes.Add("href", "javascript:void(0);");
+                hypDoc.Attributes.Add("onclick", "javascript:OpenWindowBig('" + myDocURL + "', 'Document')");
+                inpFileBOEGA.Visible = false;
+                RequiredFieldValidator11.Visible = false;
+                btnAttachBOEGA.Visible = false;
+                lnk_DeleteFile.Visible = true;
+            }
+
+            if (ds.Tables[3].Rows.Count > 0 && (rbtn_Regular.Checked == true || rbtn_Bulk.Checked == true))
+            {
+
+                string myDocURL = "../writereaddata/" + ds.Tables[3].Rows[0]["DocFile"].ToString();
+                hypDocEO.Visible = true;
+                hypDocEO.Attributes.Add("href", "javascript:void(0);");
+                hypDocEO.Attributes.Add("onclick", "javascript:OpenWindowBig('" + myDocURL + "', 'Document')");
+                inpFileEOGA.Visible = false;
+                RequiredFieldValidator16.Visible = false;
+                RequiredFieldValidator16.Visible = false;
+                btnAttachEOGA.Visible = false;
+                lnk_DeleteEOFile.Visible = true;
+
+            }
+
+            DataTable dtAOPerson = new DataTable();
+
+            
+            if (ds.Tables[4].Rows.Count == 0)
+            {
+                DataColumn CHA_LicenceNo = new DataColumn("CHA_LicenceNo", typeof(string));
+                dtAOPerson.Columns.Add(CHA_LicenceNo);
+                DataColumn CHA_AuthID = new DataColumn("CHA_AuthID", typeof(string));
+                dtAOPerson.Columns.Add(CHA_AuthID);
+                DataColumn CHA_AuthPerson = new DataColumn("NM", typeof(string));
+                dtAOPerson.Columns.Add(CHA_AuthPerson);
+                DataColumn Designation = new DataColumn("DE", typeof(string));
+                dtAOPerson.Columns.Add(Designation);
+                DataColumn Email = new DataColumn("AD", typeof(string));
+                dtAOPerson.Columns.Add(Email);
+                DataColumn Mobile = new DataColumn("MB", typeof(string));
+                dtAOPerson.Columns.Add(Mobile);
+                DataColumn City = new DataColumn("ID", typeof(string));
+                dtAOPerson.Columns.Add(City);
+                dtAOPerson.Rows.Add("", "", "", "", "", "", "");
+                GVCHARepresentative.DataSource = dtAOPerson;
+                GVCHARepresentative.DataBind();
+            }
+            else
+            {
+                GVCHARepresentative.DataSource = ds.Tables[4];
+                GVCHARepresentative.DataBind();
+            }
+
+        }
+        catch (Exception Ex)
+        {
+            string PageName = System.IO.Path.GetFileName(Request.Path);
+            string Method_name = new System.Diagnostics.StackTrace().GetFrame(0).GetMethod().Name;
+            string ssn = Session["USERTYPE"].ToString();
+            LGN.Open();
+            int a = LGN.ErrorLog(PageName, Method_name, Ex.Message, ssn);
+            LGN.Close();
+        }
+
+        finally
+        {
+            CF.WCFProxyHandlingContracts(ref client);
+            CF.WCFProxyHandlingContracts(ref LGN);
+        }
+    }
+
+    void InsertApplication()
+    {
+        CHAClient client = new CHAClient();
+        CommonFunctions CF = new CommonFunctions();
+        FSSAI_ImportLoginClient LGN = new FSSAI_ImportLoginClient();
+        try
+        {
+
+            client.Open();
+            string TransitCountry = "";
+            //foreach (Obout.ListBox.ListBoxItem Item in lst_TransitCountry.Items)
+            //{
+            //    if (Item.Selected == true)
+            //    {
+            //        TransitCountry = TransitCountry + Item.Text + ", ";
+            //    }
+            //}
+            if (lst_TransitCountry.SelectedIndex == 0)
+            {
+                TransitCountry = "NA";
+            }
+            else
+            {
+                TransitCountry = lst_TransitCountry.SelectedItem.Text.Replace("'", "''");
+            }
+
+            int len = TransitCountry.Length;
+            if (len > 3)
+            {
+                TransitCountry = TransitCountry.Substring(0, len - 2);
+            }
+
+            CompositeDataTypes objProp = new CompositeDataTypes();
+            objProp.CHA_LicenceNo = LicenseNo;
+            objProp.ModeofEntry = drpdwn_ModeofEntry.SelectedItem.Text.Replace("'", "''");
+            objProp.PortofEntry = drpdwn_PortofEntry.SelectedValue.Replace("'", "''");
+            objProp.IGMNumber = txtIGMNo.Text.Replace("'", "''");
+            objProp.Description = txtConsDesc.Text.Replace("'", "''");
+            objProp.SourceCountry = ddlSourceCountry.SelectedValue.Replace("'", "''");
+
+            objProp.TransitCountry = TransitCountry.Replace("'", "''");
+            objProp.ImportPurpose = drpdwn_Importpurpose.SelectedItem.Text.Replace("'", "''");
+            objProp.ImportPurposeDetils = txtImpDet.Text.Replace("'", "''");
+            objProp.TotalQuantity = txtTotQty.Text.Replace("'", "''");
+            objProp.PrefferedDateForSampling = txtPrefferedDate.Text.Replace("'", "''");
+            objProp.PrefferedTimeForSampling = drpTimegap.SelectedItem.Text.Replace("'", "''");
+            Check_Radio();
+            if (rbtn_Bulk.Checked == true)
+            {
+                objProp.AppType = "B";
+                objProp.ManufacturerDetails = txtManDetails.Text.Replace("'", "''");
+                objProp.HSCode = txtHSCODE.Text.Replace("'", "''");
+                objProp.ItemDesc = txtitmDesc.Text.Replace("'", "''");
+            }
+            else if (rbtn_Regular.Checked == true)
+            {
+                objProp.AppType = "G";
+                objProp.IECODE = txtIECODEGA.Text.Replace("'", "''");
+                objProp.ImporterName = txtNameThreeGA.Text.Replace("'", "''");
+                objProp.BillofEntry = txtBOEGA.Text.Replace("'", "''");
+                objProp.BillofEntryDate = txtBOEDateGA.Text.Replace("'", "''");
+            }
+            else if (rbtn_Partial.Checked == true)
+            {
+                objProp.AppType = "P";
+                objProp.IECODE = txtIECODEGA.Text.Replace("'", "''");
+                objProp.ImporterName = txtNameThreeGA.Text.Replace("'", "''");
+                objProp.BillofEntry = txtBOEGA.Text.Replace("'", "''");
+                objProp.BillofEntryDate = txtBOEDateGA.Text.Replace("'", "''");
+            }
+            else if (rbtn_ReImp.Checked == true)
+            {
+                objProp.AppType = "R";
+                objProp.IECODE = txtIECODEGA.Text.Replace("'", "''");
+                objProp.ImporterName = txtNameThreeGA.Text.Replace("'", "''");
+                objProp.BillofEntry = txtBOEGA.Text.Replace("'", "''");
+                objProp.BillofEntryDate = txtBOEDateGA.Text.Replace("'", "''");
+            }
+            //objProp.PrefferedDateForSampling = txtPrefferedDate.Text;
+            //objProp.PrefferedTimeForSampling = drpTimegap.SelectedValue;
+
+            string AppID = client.insert_TempApplication(objProp);
+            client.Close();
+            Response.Redirect("Docs_Entry.aspx");
+        }
+        catch (ThreadAbortException)
+        {
+
+        }
+        catch (Exception Ex)
+        {
+            string PageName = System.IO.Path.GetFileName(Request.Path);
+            string Method_name = new System.Diagnostics.StackTrace().GetFrame(0).GetMethod().Name;
+            string ssn = Session["USERTYPE"].ToString();
+            LGN.Open();
+            int a = LGN.ErrorLog(PageName, Method_name, Ex.Message, ssn);
+            LGN.Close();
+
+        }
+
+        finally
+        {
+            CF.WCFProxyHandlingContracts(ref client);
+            CF.WCFProxyHandlingContracts(ref LGN);
+        }
+
+
+    }
+    protected void lnkAdd_Click(object sender, EventArgs e)
+    {
+        if (ValidateProductsDetails())
+        {
+            if (CheckImporterFromImporterMaster(txtIECODE.Text) || BindIECodeDATAFromDGFT(txtIECODE.Text, txtNameThree.Text))
+            {
+                InsertTempProductDetailsForBulkApp();
+                Bind_TempDetails();
+
+                txtIECODE.Text = "";
+                txtNameThree.Text = "";
+                txtBOE.Text = "";
+                txtBOEDate.Text = "";
+                //drpProduct.SelectedIndex = 0;
+                txtQty.Text = "";
+                drpUnit.SelectedIndex = 0;
+
+                txtNoofCont.Text = "";
+                drpCFSLocation.SelectedIndex = 0;
+
+                txtIECODE.Enabled = true;
+                txtNameThree.Enabled = true;
+                txtBOE.Enabled = true;
+                txtBOEDate.Enabled = true;
+
+
+                tblAddBADetails.Visible = false;
+                lblMessage.Text = "";
+            }
+            else
+            {
+                lblMessage.Text = "Invalid Importer.";
+            }
+        }
+        Check_Radio();
+    }
+
+
+    bool ValidateProductsDetails()
+    {
+        bool flag = true;
+        if (txtIECODE.Text.Trim() == "")
+        {
+            lblIECODEErr.Visible = true;
+            flag = false;
+        }
+        else
+            lblIECODEErr.Visible = false;
+
+        if (txtNameThree.Text.Trim() == "")
+        {
+            lblNameErr.Visible = true;
+            flag = false;
+        }
+        else
+            lblNameErr.Visible = false;
+        if (txtBOE.Text.Trim() == "")
+        {
+            lblBOEErr.Visible = true;
+            flag = false;
+        }
+        else
+            lblBOEErr.Visible = false;
+        if (txtBOEDate.Text.Trim() == "")
+        {
+            lblBOEDateErr.Visible = true;
+            flag = false;
+        }
+        else
+        {
+            lblBOEDateErr.Visible = false;
+            DateTimeFormatInfo format = new DateTimeFormatInfo();
+            format.ShortDatePattern = "dd/MM/yyyy";
+
+            string BOEDate = txtBOEDate.Text.ToString();
+            string CurDate = DateTime.Today.ToString("dd/MM/yyyy");
+
+
+            DateTime BOEDt = DateTime.Parse(BOEDate, format);
+            DateTime CurrentDate = DateTime.Parse(CurDate, format);
+
+            if (BOEDt > CurrentDate)
+            {
+                flag = false;
+                lblMessage.Text = "Bill of Entry date cannot be later than today's date.";
+            }
+        }
+
+        if (txtQty.Text.Trim() == "")
+        {
+            lblQtyErr.Visible = true;
+            flag = false;
+        }
+        else
+        {
+            if (!IsNumberValidated(txtQty.Text))
+            {
+                lblQtyErr.Visible = true;
+                flag = false;
+            }
+            else
+                lblQtyErr.Visible = false;
+        }
+        if (drpUnit.SelectedIndex == 0)
+        {
+            lblUnitErr.Visible = true;
+            flag = false;
+        }
+        else
+            lblUnitErr.Visible = false;
+
+        if (txtNoofCont.Text.Trim() == "")
+        {
+            lblNoofContErr.Visible = true;
+            flag = false;
+        }
+        else
+        {
+            lblNoofContErr.Visible = false;
+        }
+        if (drpCFSLocation.SelectedIndex == 0)
+        {
+            lblCFSLocationErr.Visible = true;
+            flag = false;
+        }
+        else
+            lblCFSLocationErr.Visible = false;
+        if (ExporterAlreadyAdded())
+        {
+            flag = false;
+            lblMessage.Text = "Exporter Already Added.";
+        }
+        if (BOEAlreadyAdded())
+        {
+            flag = false;
+            lblMessage.Text = "Bill of Entry Already Added.";
+        }
+
+
+        return flag;
+    }
+
+    bool ExporterAlreadyAdded()
+    {
+        bool flag = false;
+        foreach (GridViewRow row in gvProducts.Rows)
+        {
+            HiddenField hdnIECODE = (HiddenField)row.FindControl("hdnIECODE");
+            if (hdnIECODE.Value.Trim() == txtIECODE.Text.Trim())
+            {
+                flag = true;
+                break;
+            }
+        }
+        return flag;
+    }
+    bool BOEAlreadyAdded()
+    {
+        bool flag = false;
+        foreach (GridViewRow row in gvProducts.Rows)
+        {
+            HiddenField hdnBOE = (HiddenField)row.FindControl("hdnBOE");
+            if (hdnBOE.Value.Trim() == txtBOE.Text.Trim())
+            {
+                flag = true;
+                break;
+            }
+        }
+        return flag;
+    }
+
+    bool CheckImporterFromImporterMaster(string IECODE)
+    {
+        DataSet ds = new DataSet();
+        CHAClient client = new CHAClient();
+        CommonFunctions CF = new CommonFunctions();
+        FSSAI_ImportLoginClient LGN = new FSSAI_ImportLoginClient();
+        try
+        {
+            client.Open();
+            ds = client.Check_ImporterMaster(IECODE);
+            client.Close();
+            if (ds.Tables[0].Rows.Count > 0)
+                return true;
+            else
+                return false;
+        }
+        catch (Exception Ex)
+        {
+            string PageName = System.IO.Path.GetFileName(Request.Path);
+            string Method_name = new System.Diagnostics.StackTrace().GetFrame(0).GetMethod().Name;
+            string ssn = Session["USERTYPE"].ToString();
+            LGN.Open();
+            int a = LGN.ErrorLog(PageName, Method_name, Ex.Message, ssn);
+            LGN.Close();
+            if (ds.Tables[0].Rows.Count > 0)
+                return true;
+            else
+                return false;
+
+        }
+
+        finally
+        {
+            CF.WCFProxyHandlingContracts(ref client);
+            CF.WCFProxyHandlingContracts(ref LGN);
+        }
+
+    }
+
+    bool CheckProductsFromProductMaster(string HSCode)
+    {
+        DataSet ds = new DataSet();
+        CHAClient client = new CHAClient();
+        CommonFunctions CF = new CommonFunctions();
+        FSSAI_ImportLoginClient LGN = new FSSAI_ImportLoginClient();
+        try
+        {
+            client.Open();
+            ds = client.Check_ProductMaster(HSCode);
+            client.Close();
+            if (ds.Tables[0].Rows.Count > 0)
+                return true;
+            else
+                return false;
+        }
+        catch (Exception Ex)
+        {
+            string PageName = System.IO.Path.GetFileName(Request.Path);
+            string Method_name = new System.Diagnostics.StackTrace().GetFrame(0).GetMethod().Name;
+            string ssn = Session["USERTYPE"].ToString();
+            LGN.Open();
+            int a = LGN.ErrorLog(PageName, Method_name, Ex.Message, ssn);
+            LGN.Close();
+            if (ds.Tables[0].Rows.Count > 0)
+                return true;
+            else
+                return false;
+        }
+
+        finally
+        {
+            CF.WCFProxyHandlingContracts(ref client);
+            CF.WCFProxyHandlingContracts(ref LGN);
+        }
+
+    }
+    void InsertTempProductDetailsForBulkApp()
+    {
+        CHAClient client = new CHAClient();
+        CommonFunctions CF = new CommonFunctions();
+        FSSAI_ImportLoginClient LGN = new FSSAI_ImportLoginClient();
+        try
+        {
+            CompositeDataTypes objCHA = new CompositeDataTypes();
+            objCHA.IECODE = txtIECODE.Text.Replace("'", "''");
+            objCHA.ImporterName = txtNameThree.Text.Replace("'", "''");
+            objCHA.BillofEntry = txtBOE.Text.Replace("'", "''");
+            objCHA.BillofEntryDate = txtBOEDate.Text.Replace("'", "''");
+            objCHA.CreatedBy = LicenseNo;
+            objCHA.HSCode = txtHSCODE.Text.Replace("'", "''");
+            objCHA.ManufacturerDetails = txtManDetails.Text.Replace("'", "''");
+            objCHA.Qty = txtQty.Text.Replace("'", "''");
+            objCHA.ItemDesc = txtitmDesc.Text.Replace("'", "''");
+            objCHA.Unit = drpUnit.SelectedValue.Replace("'", "''");
+            objCHA.NoofContainer = txtNoofCont.Text.Replace("'", "''");
+            objCHA.CFSLocation = drpCFSLocation.SelectedItem.Text.Replace("'", "''");
+            objCHA.AppType = "B";
+            objCHA.InvoiceValue = txtInvoice.Text.Replace("'", "''");
+            objCHA.ExRate = "";//txtExRate.Text.Replace("'", "''");
+
+            DataTable dtContainer = new DataTable("Container");
+
+            DataColumn HSCode = new DataColumn("HSCode", typeof(string));
+            dtContainer.Columns.Add(HSCode);
+
+            DataColumn ItemCode = new DataColumn("ItemCode", typeof(string));
+            dtContainer.Columns.Add(ItemCode);
+
+            DataColumn ContainerID = new DataColumn("ContainerID", typeof(string));
+            dtContainer.Columns.Add(ContainerID);
+
+            DataColumn IECODE = new DataColumn("IECODE", typeof(string));
+            dtContainer.Columns.Add(IECODE);
+
+
+            string[] ContinerID = txtNoofCont.Text.Split(',');
+
+            foreach (string itm in ContinerID)
+            {
+                if (itm != "")
+                {
+                    dtContainer.Rows.Add(txtHSCODE.Text.Replace("'", "''"), "1", itm.Trim().Replace("'", "''"), txtIECODE.Text.Replace("'", "''"));
+                }
+            }
+
+            DataSet dsContainer = new DataSet();
+            dsContainer.Tables.Add(dtContainer.Copy());
+            string xmlContainer = dsContainer.GetXml();
+
+            objCHA.xmlContainer = xmlContainer;
+
+
+            client.Open();
+            client.InsertTempDetails(objCHA);
+            client.Close();
+
+            client = new CHAClient();
+            client.Open();
+            string doc_ID = client.Get_DocumentID();
+            client.Close();
+            string path = Server.MapPath("../writereaddata");
+            string fileName = doc_ID + Path.GetFileName(inpFileBOE.PostedFile.FileName);
+            string fileName1 = doc_ID + Path.GetFileName(inpFileEO.PostedFile.FileName);
+            inpFileBOE.PostedFile.SaveAs(path + "\\" + fileName);
+            inpFileEO.PostedFile.SaveAs(path + "\\" + fileName1);
+
+            client = new CHAClient();
+            client.Open();
+            client.insert_BOE_DocumentDetails("0", "Bill of Entry", fileName, LicenseNo.ToString(), txtBOE.Text);
+            client.insert_BOE_DocumentDetails("1", "Examination Order", fileName1, LicenseNo.ToString(), txtBOE.Text);
+            client.Close();
+        }
+        catch (Exception Ex)
+        {
+            string PageName = System.IO.Path.GetFileName(Request.Path);
+            string Method_name = new System.Diagnostics.StackTrace().GetFrame(0).GetMethod().Name;
+            string ssn = Session["USERTYPE"].ToString();
+            LGN.Open();
+            int a = LGN.ErrorLog(PageName, Method_name, Ex.Message, ssn);
+            LGN.Close();
+
+        }
+
+        finally
+        {
+            CF.WCFProxyHandlingContracts(ref client);
+            CF.WCFProxyHandlingContracts(ref LGN);
+        }
+    }
+    void InsertTempProductDetailsForGeneralApp()
+    {
+        CHAClient client = new CHAClient();
+        CommonFunctions CF = new CommonFunctions();
+        FSSAI_ImportLoginClient LGN = new FSSAI_ImportLoginClient();
+        try
+        {
+            CompositeDataTypes objCHA = new CompositeDataTypes();
+            objCHA.IECODE = txtIECODEGA.Text.Replace("'", "''");
+            objCHA.ImporterName = txtNameThreeGA.Text.Replace("'", "''");
+            objCHA.BillofEntry = txtBOEGA.Text.Replace("'", "''");
+            objCHA.BillofEntryDate = txtBOEDateGA.Text.Replace("'", "''");
+            objCHA.ConsignmentID = CID;
+            objCHA.CHA_LicenceNo = LicenseNo;
+            objCHA.HSCode = txtHSCODEGA.Text.Substring(0, 8).Replace("'", "''");
+            objCHA.ManufacturerDetails = txtManDetailsGA.Text.Replace("'", "''");
+            objCHA.Qty = txtQtyGA.Text.Replace("'", "''");
+            objCHA.ItemDesc = txt_ItemDBOE.Text.Replace("'", "''");
+            objCHA.Unit = drpUnitGA.SelectedValue.Replace("'", "''");
+            objCHA.NoofContainer = txtNoofContGA.Text.Replace("'", "''");
+            objCHA.CFSLocation = drpCFSGA.SelectedItem.Text.Replace("'", "''");
+            objCHA.ItemCode = hdnItemCodeGA.Value.Replace("'", "''");
+            Check_Radio();
+            if (rbtn_Regular.Checked == true)
+                objCHA.AppType = "G";
+            else if (rbtn_ReImp.Checked == true)
+                objCHA.AppType = "R";
+            else if (rbtn_Partial.Checked == true)
+                objCHA.AppType = "P";
+            objCHA.InvoiceValue = txtInvoiceGA.Text.Replace("'", "''");
+            objCHA.ExRate = "";//txtExRateGA.Text.Replace("'", "''");
+
+            DataTable dtContainer = new DataTable("Container");
+
+            DataColumn HSCode = new DataColumn("HSCode", typeof(string));
+            dtContainer.Columns.Add(HSCode);
+
+            DataColumn ItemCode = new DataColumn("ItemCode", typeof(string));
+            dtContainer.Columns.Add(ItemCode);
+
+            DataColumn ContainerID = new DataColumn("ContainerID", typeof(string));
+            dtContainer.Columns.Add(ContainerID);
+
+            DataColumn IECODE = new DataColumn("IECODE", typeof(string));
+            dtContainer.Columns.Add(IECODE);
+
+            string[] ContinerID = txtNoofContGA.Text.Split(',');
+
+            foreach (string itm in ContinerID)
+            {
+                if (itm != "")
+                {
+                    dtContainer.Rows.Add(txtHSCODEGA.Text.Substring(0, 8), hdnItemCodeGA.Value, itm.Trim(), txtIECODEGA.Text);
+                }
+            }
+            DataSet dsContainer = new DataSet();
+            dsContainer.Tables.Add(dtContainer.Copy());
+            string xmlContainer = dsContainer.GetXml();
+
+            objCHA.xmlContainer = xmlContainer;
+
+
+            client.Open();
+            client.InsertProductDetails(objCHA);
+            client.Close();
+        }
+        catch (Exception Ex)
+        {
+            string PageName = System.IO.Path.GetFileName(Request.Path);
+            string Method_name = new System.Diagnostics.StackTrace().GetFrame(0).GetMethod().Name;
+            string ssn = Session["USERTYPE"].ToString();
+            LGN.Open();
+            int a = LGN.ErrorLog(PageName, Method_name, Ex.Message, ssn);
+            LGN.Close();
+
+        }
+
+        finally
+        {
+            CF.WCFProxyHandlingContracts(ref client);
+            CF.WCFProxyHandlingContracts(ref LGN);
+        }
+    }
+    void Bind_TempDetails()
+    {
+
+        CHAClient client = new CHAClient();
+        CommonFunctions CF = new CommonFunctions();
+        FSSAI_ImportLoginClient LGN = new FSSAI_ImportLoginClient();
+        try
+        {
+            client.Open();
+            DataSet ds = client.GetTempDetails(LicenseNo.ToString());
+            client.Close();
+
+            gvProducts.DataSource = ds;
+            gvProducts.DataBind();
+
+            GVProductGA.DataSource = ds;
+            GVProductGA.DataBind();
+
+            hdnItemCodeGA.Value = Convert.ToString(GVProductGA.Rows.Count + 1);
+
+            if (ds.Tables[0].Rows.Count > 0)
+            {
+
+                td_Radio.Disabled = true;
+                // rdlBulk.Visible = false;
+                //rbtn_Bulk.Visible = false;
+                //rbtn_Partial.Visible = false;
+                //rbtn_Regular.Visible = false;
+                //rbtn_ReImp.Visible = false;
+                lblImpType.Visible = true;
+
+                if (ds.Tables[0].Rows[0]["AppType"].ToString() == "G")
+                {
+
+                    //  rdlBulk.SelectedValue = "G";
+                    trImpDetail.Visible = true;
+                    trBOEDetail.Visible = true;
+                    trBOEAttach.Visible = true;
+                    trEOAttach.Visible = true;
+                    trManDetails.Visible = false;
+                    trAddBAPrdHead.Visible = false;
+                    trAddBAPrdValue.Visible = false;
+                    tblAddBADetails.Visible = false;
+                    trAddGAprdHead.Visible = true;
+                    trAddGAprdValue.Visible = true;
+                    trAddGADetails.Visible = false;
+                    trPrdDetails.Visible = false;
+                    rbtn_Regular.Checked = true;
+
+                }
+                else if (ds.Tables[0].Rows[0]["AppType"].ToString() == "B")
+                {
+
+                    //txtitmDesc.Text = ds.Tables[0].Rows[0]["ItemDesc"].ToString();
+                    //txtitmDesc.Visible = false;
+                    lnkAddImprter.Visible = true;
+                    //  rdlBulk.SelectedValue = "B";
+                    trImpDetail.Visible = false;
+                    trBOEDetail.Visible = false;
+                    trBOEAttach.Visible = false;
+                    trEOAttach.Visible = false;
+                    trManDetails.Visible = true;
+                    trAddBAPrdHead.Visible = true;
+                    trAddBAPrdValue.Visible = true;
+                    tblAddBADetails.Visible = false;
+                    trAddGAprdHead.Visible = false;
+                    trAddGAprdValue.Visible = false;
+                    trAddGADetails.Visible = false;
+                    trPrdDetails.Visible = true;
+                    rbtn_Bulk.Checked = true;
+
+                }
+                else if (ds.Tables[0].Rows[0]["AppType"].ToString() == "P")
+                {
+
+                    //  rdlBulk.SelectedValue = "P";
+                    trImpDetail.Visible = true;
+                    trBOEDetail.Visible = true;
+                    trBOEAttach.Visible = true;
+                    trEOAttach.Visible = true;
+                    trManDetails.Visible = false;
+                    trAddBAPrdHead.Visible = false;
+                    trAddBAPrdValue.Visible = false;
+                    tblAddBADetails.Visible = false;
+                    trAddGAprdHead.Visible = true;
+                    trAddGAprdValue.Visible = true;
+                    trAddGADetails.Visible = false;
+                    trPrdDetails.Visible = false;
+                    rbtn_Partial.Checked = true;
+                }
+                else if (ds.Tables[0].Rows[0]["AppType"].ToString() == "R")
+                {
+
+                    //  rdlBulk.SelectedValue = "P";
+                    trImpDetail.Visible = true;
+                    trBOEDetail.Visible = true;
+                    trBOEAttach.Visible = true;
+                    trEOAttach.Visible = true;
+                    trManDetails.Visible = false;
+                    trAddBAPrdHead.Visible = false;
+                    trAddBAPrdValue.Visible = false;
+                    tblAddBADetails.Visible = false;
+                    trAddGAprdHead.Visible = true;
+                    trAddGAprdValue.Visible = true;
+                    trAddGADetails.Visible = false;
+                    trPrdDetails.Visible = false;
+                    rbtn_ReImp.Checked = true;
+                }
+                lnkCancel.Visible = true;
+                lnkCancelGA.Visible = true;
+            }
+            else
+            {
+                
+                //  lblBulk.Visible = true;
+                //  rdlBulk.Visible = true;
+                //rbtn_Bulk.Visible = true;
+                //rbtn_Partial.Visible = true;
+                //rbtn_Regular.Visible = true;
+                //rbtn_ReImp.Visible = true;
+                td_Radio.Disabled = false;
+                //lblImpType.Visible = false;
+                //rdlBulk.SelectedValue = "G";
+                lnkAddImprter.Visible = false;
+
+                trImpDetail.Visible = true;
+                trBOEDetail.Visible = true;
+                trManDetails.Visible = false;
+                trBOEAttach.Visible = true;
+                trEOAttach.Visible = true;
+                trAddBAPrdHead.Visible = false;
+                trAddBAPrdValue.Visible = false;
+                tblAddBADetails.Visible = false;
+                trAddGAprdHead.Visible = false;
+                trAddGAprdValue.Visible = false;
+                trAddGADetails.Visible = true;
+                trManDetails.Visible = false;
+                trPrdDetails.Visible = false;
+
+
+                lnkCancel.Visible = false;
+                lnkCancelGA.Visible = false;
+
+            }
+            if (ds.Tables[1].Rows.Count > 0)
+            {
+                txtIGMNo.Text = ds.Tables[1].Rows[0]["IGMNumber"].ToString();
+                txtConsDesc.Text = ds.Tables[1].Rows[0]["Description"].ToString();
+                txtImpDet.Text = ds.Tables[1].Rows[0]["PurposeRemark"].ToString();
+                txtTotQty.Text = ds.Tables[1].Rows[0]["TotalQuantity"].ToString();
+
+                ddlSourceCountry.SelectedValue = ds.Tables[1].Rows[0]["SourceCountry"].ToString();
+                drpdwn_Importpurpose.SelectedValue = ds.Tables[1].Rows[0]["ImportPurpose"].ToString();
+                drpdwn_PortofEntry.SelectedValue = ds.Tables[1].Rows[0]["PortofEntry"].ToString();
+                drpdwn_ModeofEntry.SelectedValue = ds.Tables[1].Rows[0]["ModeofEntry"].ToString();
+
+                txtPrefferedDate.Text = ds.Tables[1].Rows[0]["PS_DATE"].ToString();
+                //drpTimegap.SelectedValue = ds.Tables[1].Rows[0]["PS_TIME"].ToString();
+                if (ds.Tables[0].Rows.Count > 0)
+                {
+                    txtIECODEGA.Text = ds.Tables[0].Rows[0]["IECODE"].ToString();
+                    txtNameThreeGA.Text = ds.Tables[0].Rows[0]["ComapnyName"].ToString();
+                    txtBOEGA.Text = ds.Tables[0].Rows[0]["BillofEntry"].ToString();
+                    txtBOEDateGA.Text = ds.Tables[0].Rows[0]["BillofEntryDate1"].ToString();
+                    txtitmDesc.Text = ds.Tables[0].Rows[0]["ItemDesc"].ToString();
+                    txtManDetails.Text = ds.Tables[0].Rows[0]["MnfDtl"].ToString();
+                    txtHSCODE.Text = ds.Tables[0].Rows[0]["HSCode"].ToString();
+                }
+            }
+
+            if (ds.Tables[2].Rows.Count > 0 && (rbtn_Regular.Checked == true || rbtn_Bulk.Checked == true))
+            {
+
+                string myDocURL = "../writereaddata/" + ds.Tables[2].Rows[0]["DocFile"].ToString();
+                hypDoc.Visible = true;
+                hypDoc.Attributes.Add("href", "javascript:void(0);");
+                hypDoc.Attributes.Add("onclick", "javascript:OpenWindowBig('" + myDocURL + "', 'Document')");
+                inpFileBOEGA.Visible = false;
+                RequiredFieldValidator11.Visible = false;
+                btnAttachBOEGA.Visible = false;
+                lnk_DeleteFile.Visible = true;
+            }
+
+            if (ds.Tables[3].Rows.Count > 0 && (rbtn_Regular.Checked == true || rbtn_Bulk.Checked == true))
+            {
+
+                string myDocURL = "../writereaddata/" + ds.Tables[3].Rows[0]["DocFile"].ToString();
+                hypDocEO.Visible = true;
+                hypDocEO.Attributes.Add("href", "javascript:void(0);");
+                hypDocEO.Attributes.Add("onclick", "javascript:OpenWindowBig('" + myDocURL + "', 'Document')");
+                inpFileEOGA.Visible = false;
+                RequiredFieldValidator16.Visible = false;
+                RequiredFieldValidator16.Visible = false;
+                btnAttachEOGA.Visible = false;
+                lnk_DeleteEOFile.Visible = true;
+
+            }
+        }
+        catch (Exception Ex)
+        {
+            string PageName = System.IO.Path.GetFileName(Request.Path);
+            string Method_name = new System.Diagnostics.StackTrace().GetFrame(0).GetMethod().Name;
+            string ssn = Session["USERTYPE"].ToString();
+            LGN.Open();
+            int a = LGN.ErrorLog(PageName, Method_name, Ex.Message, ssn);
+            LGN.Close();
+
+        }
+
+        finally
+        {
+            CF.WCFProxyHandlingContracts(ref client);
+            CF.WCFProxyHandlingContracts(ref LGN);
+        }
+    }
+    protected void GVProductGA_DataBound(object sender, EventArgs e)
+    {
+        #region Merge Cell
+        //for (int rowIndex = GVProductGA.Rows.Count - 2; rowIndex >= 0; rowIndex--)
+        //{
+        //    GridViewRow gvRow = GVProductGA.Rows[rowIndex];
+        //    GridViewRow gvPreviousRow = GVProductGA.Rows[rowIndex + 1];
+
+        //    LinkButton lnkPrdAdd = (LinkButton)gvRow.Cells[6].FindControl("lnkPrdAdd");
+
+        //    if (gvPreviousRow.Cells[7].RowSpan < 2)
+        //    {
+        //        gvRow.Cells[7].RowSpan = 2;
+        //    }
+        //    else
+        //    {
+        //        gvRow.Cells[7].RowSpan = gvPreviousRow.Cells[7].RowSpan + 1;
+        //    }
+        //    gvPreviousRow.Cells[7].Visible = false;
+        //}
+        #endregion
+    }
+    private bool IsNumberValidated(string strTextEntry)
+    {
+        Regex objNotWholePattern = new Regex("^-?(?:\\d+(?:\\.\\d*)?|\\.\\d+)$");
+        return objNotWholePattern.IsMatch(strTextEntry);
+    }
+    private bool IsIntValidated(string strTextEntry)
+    {
+        Regex objNotWholePattern = new Regex("^[0-9]*$");
+        return objNotWholePattern.IsMatch(strTextEntry);
+    }
+    #region IECODE Validation From DGFT
+    bool BindIECodeDATAFromDGFT(string IECODE, string Name)
+    {
+        //IecValidation objiec = new IecValidation();
+        //string MyData = objiec.RequestValidation(IECODE, Name.Substring(0, 3));
+        //if (MyData.ToString() == "SERVER NOT AVAILABLE")
+        //{
+        //    lblAppMsg.Visible = true;
+        //    if (rbtn_Bulk.Checked == true)
+        //        lblMessage.Text = "Sorry! DGFT Server to validate your IE CODE is currently not available , please try after some time.";
+        //    else
+        //        lblAppMsg.Text = "Sorry! DGFT Server to validate your IE CODE is currently not available , please try after some time.";
+
+        //    return false;
+        //}
+        //else
+        //{
+        //    return FilterAndSave(MyData);
+        //}
+
+
+        CHAClient client = new CHAClient();
+        CommonFunctions CF = new CommonFunctions();
+        FSSAI_ImportLoginClient LGN = new FSSAI_ImportLoginClient();
+        try
+        {
+            client.Open();
+            client.Update_ImporterMaster(IECODE, Name);
+            client.Close();
+        }
+        catch (Exception Ex)
+        {
+            string PageName = System.IO.Path.GetFileName(Request.Path);
+            string Method_name = new System.Diagnostics.StackTrace().GetFrame(0).GetMethod().Name;
+            string ssn = Session["USERTYPE"].ToString();
+            LGN.Open();
+            int a = LGN.ErrorLog(PageName, Method_name, Ex.Message, ssn);
+            LGN.Close();
+
+        }
+
+        finally
+        {
+            CF.WCFProxyHandlingContracts(ref client);
+            CF.WCFProxyHandlingContracts(ref LGN);
+        }
+        return true;
+    }
+    public bool FilterAndSave(string strResHTML)
+    {
+        IecValidation objie = new IecValidation();
+        string strHtmlRemove = RemoveHTML(strResHTML);
+        if (strHtmlRemove == "Invalid")
+        {
+            return false;
+        }
+        else
+        {
+            //Extract data from string
+            Regex r = new Regex(@"\s+");
+            strHtmlRemove = r.Replace(strHtmlRemove, @" ");
+            return SaveDetailToDB(strHtmlRemove);
+        }
+    }
+    private string RemoveHTML(string strHTML)
+    {
+        string strOutput = "Invalid";
+
+        try
+        {
+            int searchIndex = strHTML.IndexOf("Importer Exporter Code");
+            int readUpToIndex = strHTML.IndexOf("Directors");
+            int charToRead = (readUpToIndex - searchIndex);
+            if (searchIndex < 0 || readUpToIndex < 0)
+            {
+                strOutput = "Invalid";
+                lblMessage.Text = "No Data Available With DGFT For The Given IEC " + txtIECODE.Text;
+            }
+            else
+            {
+                strHTML = strHTML.Substring(searchIndex, charToRead).Replace("<BR>", "~");
+
+                Regex objregex = new Regex("<(.|\n)+?>");
+
+                strOutput = objregex.Replace(strHTML, " ");
+            }
+        }
+        catch (Exception ex)
+        {
+
+        }
+
+        return strOutput;
+    }
+    public bool SaveDetailToDB(string strResult)
+    {
+        CHAClient client = new CHAClient();
+        CommonFunctions CF = new CommonFunctions();
+        FSSAI_ImportLoginClient LGN = new FSSAI_ImportLoginClient();
+        List<string> strDataList = new List<string>();
+
+        bool flag = true, flagName = true;
+        try
+        {
+            int startIndex = 0;
+            int endIndex = 0;
+            int charToRead = 0;
+            string strData = "";
+
+
+            //Get IEC Code
+            startIndex = strResult.IndexOf("IEC");
+            endIndex = strResult.IndexOf("IEC Allotment Date");
+            charToRead = endIndex - startIndex;
+
+            if (startIndex < 0 || endIndex < 0)
+            {
+                //strDataList.Add(null);
+                txtIECODE.Text = "";
+                flag = false;
+            }
+            else
+            {
+                strData = strResult.Substring((startIndex + "IEC :".Length), (charToRead - "IEC :".Length));
+                //strDataList.Add(strData);
+                txtIECODE.Text = strData.TrimEnd().TrimStart();
+                strData = "";
+            }
+
+            //Importer Name
+            startIndex = strResult.IndexOf("Party Name and Address");
+            endIndex = strResult.LastIndexOf("Phone No");
+            charToRead = endIndex - startIndex;
+
+            if (startIndex < 0 || endIndex < 0)
+            {
+                flagName = false;
+            }
+            else
+            {
+                strData = strResult.Substring((startIndex + "Party Name and Address :".Length), (charToRead - "Party Name and Address :".Length));
+                endIndex = strData.IndexOf('~');
+                string name = strData.Substring(0, strData.IndexOf('~'));
+                hdnImporter.Value = name;
+
+            }
+
+            if (flag && flagName)
+            {
+
+                client.Open();
+                client.Update_ImporterMaster(txtIECODE.Text, hdnImporter.Value);
+                client.Close();
+            }
+
+            strData = "";
+        }
+        catch (Exception Ex)
+        {
+            string PageName = System.IO.Path.GetFileName(Request.Path);
+            string Method_name = new System.Diagnostics.StackTrace().GetFrame(0).GetMethod().Name;
+            string ssn = Session["USERTYPE"].ToString();
+            LGN.Open();
+            int a = LGN.ErrorLog(PageName, Method_name, Ex.Message, ssn);
+            LGN.Close();
+
+        }
+
+        finally
+        {
+            CF.WCFProxyHandlingContracts(ref client);
+            CF.WCFProxyHandlingContracts(ref LGN);
+        }
+
+        return flag;
+    }
+    #endregion
+    #region Bind Deails on Form
+    void BindSourceCountry()
+    {
+        //Function to get country list : Created By Mukesh Kr.
+        CHAClient client = new CHAClient();
+        FSSAI_ImportLoginClient LGN = new FSSAI_ImportLoginClient();
+        CommonFunctions CF = new CommonFunctions();
+        try
+        {
+            client.Open();
+            DataSet ds = client.BindSourceCountry();
+            //ddlSourceCountry.DataSource = ds;
+            //ddlSourceCountry.DataTextField = "Country_Name";
+            //ddlSourceCountry.DataValueField = "Country_Code";
+            //ddlSourceCountry.DataBind();
+            //ddlSourceCountry.Items.Insert(0, new ListItem("-Select-", "0"));
+            DataTable dt = ds.Tables[0];
+            DataRow dr = dt.NewRow();
+            dr[0] = "0";
+            dr[1] = "0";
+            dr[2] = "0";
+            dr[3] = "-Select-";
+            dt.Rows.InsertAt(dr, 0);
+            ddlSourceCountry.DataSource = dt;
+            ddlSourceCountry.DataTextField = "Country_Name";
+            ddlSourceCountry.DataValueField = "Country_Code";
+            ddlSourceCountry.DataBind();
+            ddlSourceCountry.Items.Insert(0, new ListItem("-Select-", "0"));
+
+            ddlSourceCountry.SelectedValue = "0";
+
+
+            lst_TransitCountry.DataSource = ds;
+            lst_TransitCountry.DataTextField = "Country_Name";
+            lst_TransitCountry.DataValueField = "Country_Code";
+            lst_TransitCountry.DataBind();
+            client.Close();
+        }
+        catch (Exception Ex)
+        {
+            string PageName = System.IO.Path.GetFileName(Request.Path);
+            string Method_name = new System.Diagnostics.StackTrace().GetFrame(0).GetMethod().Name;
+            string ssn = Session["USERTYPE"].ToString();
+            LGN.Open();
+            int a = LGN.ErrorLog(PageName, Method_name, Ex.Message, ssn);
+            LGN.Close();
+
+        }
+
+        finally
+        {
+            CF.WCFProxyHandlingContracts(ref client);
+            CF.WCFProxyHandlingContracts(ref LGN);
+        }
+    }
+    void BindPortEntry()
+    {
+        //Function to get Port list : Created By Mukesh Kr.
+        CHAClient client = new CHAClient();
+        FSSAI_ImportLoginClient LGN = new FSSAI_ImportLoginClient();
+        CommonFunctions CF = new CommonFunctions();
+        try
+        {
+            client.Open();
+            DataSet ds = client.BindPortEntry(LicenseNo.ToString());
+            drpdwn_PortofEntry.DataSource = ds;
+            drpdwn_PortofEntry.DataTextField = "port_name";
+            drpdwn_PortofEntry.DataValueField = "port_id";
+            drpdwn_PortofEntry.DataBind();
+            //drpdwn_PortofEntry.Items.Insert(0, new ListItem("Please Select", "0"));
+            client.Close();
+        }
+        catch (Exception Ex)
+        {
+            string PageName = System.IO.Path.GetFileName(Request.Path);
+            string Method_name = new System.Diagnostics.StackTrace().GetFrame(0).GetMethod().Name;
+            string ssn = Session["USERTYPE"].ToString();
+            LGN.Open();
+            int a = LGN.ErrorLog(PageName, Method_name, Ex.Message, ssn);
+            LGN.Close();
+
+        }
+
+        finally
+        {
+            CF.WCFProxyHandlingContracts(ref client);
+            CF.WCFProxyHandlingContracts(ref LGN);
+        }
+
+    }
+    
+    void Import_Purpose()
+    {
+        //Function to get Import Purpose List : Created By Mukesh Kr.
+        CHAClient client = new CHAClient();
+        FSSAI_ImportLoginClient LGN = new FSSAI_ImportLoginClient();
+        CommonFunctions CF = new CommonFunctions();
+        try
+        {
+            client.Open();
+            DataSet ds = client.BindImportPurpose();
+            drpdwn_Importpurpose.DataSource = ds;
+            drpdwn_Importpurpose.DataTextField = "ImportPurpose";
+            drpdwn_Importpurpose.DataValueField = "ImportPurpose";
+            drpdwn_Importpurpose.DataBind();
+            drpdwn_Importpurpose.Items.Insert(0, new ListItem("-Select-", "0"));
+            client.Close();
+        }
+        catch (Exception Ex)
+        {
+            string PageName = System.IO.Path.GetFileName(Request.Path);
+            string Method_name = new System.Diagnostics.StackTrace().GetFrame(0).GetMethod().Name;
+            string ssn = Session["USERTYPE"].ToString();
+            LGN.Open();
+            int a = LGN.ErrorLog(PageName, Method_name, Ex.Message, ssn);
+            LGN.Close();
+
+        }
+
+        finally
+        {
+            CF.WCFProxyHandlingContracts(ref client);
+            CF.WCFProxyHandlingContracts(ref LGN);
+        }
+    }
+
+    void BindPortsCFS(DataTable dt, string port)
+    {
+        DataTable dtCFS = new DataTable();
+        DataRow[] foundrow = dt.Select("PortID = '" + drpdwn_PortofEntry.SelectedValue + "'");
+
+        DataColumn dcName = new DataColumn("CFSName");
+        dtCFS.Columns.Add(dcName);
+
+        DataColumn dcId = new DataColumn("CFSId");
+        dtCFS.Columns.Add(dcId);
+
+        for (int i = 0; i < foundrow.Length; i++)
+        {
+            dtCFS.Rows.Add(foundrow[i]["CFSName"].ToString(), foundrow[i]["CFSId"].ToString());
+        }
+
+        drpCFSLocation.DataSource = dtCFS;
+        drpCFSLocation.DataTextField = "CFSName";
+        drpCFSLocation.DataValueField = "CFSId";
+        drpCFSLocation.DataBind();
+        drpCFSLocation.Items.Insert(0, new ListItem("-Select-", "0"));
+
+        drpCFSGA.DataSource = dtCFS;
+        drpCFSGA.DataTextField = "CFSName";
+        drpCFSGA.DataValueField = "CFSId";
+        drpCFSGA.DataBind();
+        drpCFSGA.Items.Insert(0, new ListItem("-Select-", "0"));
+    }
+    void BindUnits()
+    {
+        CHAClient client = new CHAClient();
+        CommonFunctions CF = new CommonFunctions();
+        FSSAI_ImportLoginClient LGN = new FSSAI_ImportLoginClient();
+        try
+        {
+            client.Open();
+            DataSet ds = client.GetUnits();
+            Session["CFS"] = ds.Tables[1];
+            drpUnit.DataSource = ds;
+            drpUnit.DataTextField = "Unit";
+            drpUnit.DataValueField = "Unit";
+            drpUnit.DataBind();
+            drpUnit.Items.Insert(0, new ListItem("-Select-", "0"));
+
+            drpUnitGA.DataSource = ds;
+            drpUnitGA.DataTextField = "Unit";
+            drpUnitGA.DataValueField = "Unit";
+            drpUnitGA.DataBind();
+            drpUnitGA.Items.Insert(0, new ListItem("-Select-", "0"));
+
+            drpUnitAll.DataSource = ds;
+            drpUnitAll.DataTextField = "Unit";
+            drpUnitAll.DataValueField = "Unit";
+            drpUnitAll.DataBind();
+            //drpUnitAll.Items.Insert(0, new ListItem("-Select-", "0"));
+
+            client.Close();
+        }
+        catch (Exception Ex)
+        {
+            string PageName = System.IO.Path.GetFileName(Request.Path);
+            string Method_name = new System.Diagnostics.StackTrace().GetFrame(0).GetMethod().Name;
+            string ssn = Session["USERTYPE"].ToString();
+            LGN.Open();
+            int a = LGN.ErrorLog(PageName, Method_name, Ex.Message, ssn);
+            LGN.Close();
+
+        }
+
+        finally
+        {
+            CF.WCFProxyHandlingContracts(ref client);
+            CF.WCFProxyHandlingContracts(ref LGN);
+        }
+
+    }
+    #endregion
+    protected void lnkPrdAdd_OnClick(object sender, EventArgs e)
+    {
+        LinkButton lnkPrdAd = (LinkButton)sender;//Gets id of the button clicked
+        GridViewRow row1 = (GridViewRow)lnkPrdAd.NamingContainer;//get the gridview row of the button.
+
+
+        //trAddBAPrdHead.Visible = false;
+        //trAddBAPrdValue.Visible = false;
+        //tblAddBADetails.Visible = false;
+        //trAddGAprdHead.Visible = false;
+        //trAddGAprdValue.Visible = false;
+        trAddGADetails.Visible = true;
+        txtHSCODEGA.Text = "";
+        txt_ItemDBOE.Text = "";
+        txtManDetailsGA.Text = "";
+        txtQtyGA.Text = "";
+        txtInvoiceGA.Text = "";
+        txtNoofContGA.Text = "";
+        txtItemDescGA.Text = "";
+
+    }
+    protected void lnkAddImprter_Click(object sender, EventArgs e)
+    {
+        txtIECODE.Text = "";
+        txtNameThree.Text = "";
+        txtBOE.Text = "";
+        txtBOEDate.Text = "";
+        //drpProduct.SelectedIndex = 0;
+        txtQty.Text = "";
+        drpUnit.SelectedIndex = 0;
+        txtNoofCont.Text = "";
+        drpCFSLocation.SelectedIndex = 0;
+
+        txtIECODE.Enabled = true;
+        txtNameThree.Enabled = true;
+
+
+        //tdtxtBOEDateHead.Visible = true;
+        //tdtxtBOEDateVal.Visible = true;
+        tdTxtBOEHead.Visible = true;
+        tdtxtBOEVal.Visible = true;
+        tdtxtIECHead.Visible = true;
+        tdtxtIECVal.Visible = true;
+        tdtxtImpHead.Visible = true;
+        tdtxtImpVal.Visible = true;
+
+        tblAddBADetails.Visible = true;
+    }
+    protected void lnkCancel_Click(object sender, EventArgs e)
+    {
+        txtIECODE.Text = "";
+        txtNameThree.Text = "";
+        txtBOE.Text = "";
+        txtBOEDate.Text = "";
+        //drpProduct.SelectedIndex = 0;
+        txtQty.Text = "";
+        drpUnit.SelectedIndex = 0;
+        txtNoofCont.Text = "";
+        drpCFSLocation.SelectedIndex = 0;
+        tblAddBADetails.Visible = false;
+    }
+    
+    protected void btnAttach_Click(object sender, EventArgs e)
+    {
+        CHAClient client = new CHAClient();
+        CommonFunctions CF = new CommonFunctions();
+        FSSAI_ImportLoginClient LGN = new FSSAI_ImportLoginClient();
+        try
+        {
+            //Finds the controls in the gridview row.
+            if ((inpFileBOEGA.FileName == ""))
+            {
+                lblMessage.Text = "Error - a file name must be specified.";
+            }
+            else
+            {
+
+                client.Open();
+                string doc_ID = client.Get_DocumentID();
+                client.Close();
+                string path = Server.MapPath("../writereaddata");
+                string datetime = System.DateTime.Now.Day.ToString() + System.DateTime.Now.Month.ToString() + System.DateTime.Now.Year.ToString() + System.DateTime.Now.Minute.ToString() + System.DateTime.Now.Second.ToString() + System.DateTime.Now.Millisecond.ToString();
+                string ext = Path.GetExtension(Path.GetFileName(inpFileBOEGA.PostedFile.FileName));
+                string fileName = "BOE_" + doc_ID + "_" + Session["USERID"].ToString() + "_" + datetime + ext;
+
+                inpFileBOEGA.PostedFile.SaveAs(path + "\\" + fileName);
+
+                client = new CHAClient();
+                client.Open();
+                client.insert_BOE_DocDetails("0", "Bill of Entry", fileName, CID.ToString(), "");
+                client.Close();
+
+                string myDocURL = "../writereaddata/" + fileName;
+                hypDoc.Visible = true;
+                hypDoc.Attributes.Add("href", "javascript:void(0);");
+                hypDoc.Attributes.Add("onclick", "javascript:OpenWindowBig('" + myDocURL + "', 'Document')");
+                
+                inpFileBOEGA.Visible = false;
+                RequiredFieldValidator11.Visible = false;
+                btnAttachBOEGA.Visible = false;
+                lnk_DeleteFile.Visible = true;
+            }
+        }
+        catch (Exception Ex)
+        {
+            string PageName = System.IO.Path.GetFileName(Request.Path);
+            string Method_name = new System.Diagnostics.StackTrace().GetFrame(0).GetMethod().Name;
+            string ssn = Session["USERTYPE"].ToString();
+            LGN.Open();
+            int a = LGN.ErrorLog(PageName, Method_name, Ex.Message, ssn);
+            LGN.Close();
+
+        }
+
+        finally
+        {
+            CF.WCFProxyHandlingContracts(ref client);
+            CF.WCFProxyHandlingContracts(ref LGN);
+        }
+
+    }
+
+    protected void btnAttachEOGA_Click(object sender, EventArgs e)
+    {
+        CHAClient client = new CHAClient();
+        CommonFunctions CF = new CommonFunctions();
+        FSSAI_ImportLoginClient LGN = new FSSAI_ImportLoginClient();
+        try
+        {
+            //Finds the controls in the gridview row.
+            if ((inpFileEOGA.FileName == ""))
+            {
+                lblMessage.Text = "Error - a file name must be specified.";
+            }
+            else
+            {
+
+                client.Open();
+                string doc_ID = client.Get_DocumentID();
+                client.Close();
+
+                string path = Server.MapPath("../writereaddata");
+                string datetime = System.DateTime.Now.Day.ToString() + System.DateTime.Now.Month.ToString() + System.DateTime.Now.Year.ToString() + System.DateTime.Now.Minute.ToString() + System.DateTime.Now.Second.ToString() + System.DateTime.Now.Millisecond.ToString();
+
+                string ext = Path.GetExtension(Path.GetFileName(inpFileEOGA.PostedFile.FileName));
+                string fileName = "EXOR_" + doc_ID + "_" + Session["USERID"].ToString() + "_" + datetime + ext;
+                inpFileEOGA.PostedFile.SaveAs(path + "\\" + fileName);
+
+                client = new CHAClient();
+                client.Open();
+                client.insert_BOE_DocDetails("1", "Examination Order", fileName, CID.ToString(), "");
+                client.Close();
+
+                string myDocURL = "../writereaddata/" + fileName;
+                hypDocEO.Visible = true;
+                hypDocEO.Attributes.Add("href", "javascript:void(0);");
+                hypDocEO.Attributes.Add("onclick", "javascript:OpenWindowBig('" + myDocURL + "', 'Document')");
+                
+                inpFileEOGA.Visible = false;
+                RequiredFieldValidator16.Visible = false;
+                btnAttachEOGA.Visible = false;
+                lnk_DeleteEOFile.Visible = true;
+            }
+        }
+        catch (Exception Ex)
+        {
+            string PageName = System.IO.Path.GetFileName(Request.Path);
+            string Method_name = new System.Diagnostics.StackTrace().GetFrame(0).GetMethod().Name;
+            string ssn = Session["USERTYPE"].ToString();
+            LGN.Open();
+            int a = LGN.ErrorLog(PageName, Method_name, Ex.Message, ssn);
+            LGN.Close();
+        }
+
+        finally
+        {
+            CF.WCFProxyHandlingContracts(ref client);
+            CF.WCFProxyHandlingContracts(ref LGN);
+        }
+    }
+
+    //protected void GV_Document_DataBound(object sender, EventArgs e)
+    //{
+    //    #region Merge Cell
+    //    for (int rowIndex = GV_Document.Rows.Count - 2; rowIndex >= 0; rowIndex--)
+    //    {
+    //        GridViewRow DL_Row = GV_Document.Rows[rowIndex];
+    //        GridViewRow DL_PreviousRow = GV_Document.Rows[rowIndex + 1];
+
+    //        if (DL_Row.Cells[0].Text == DL_PreviousRow.Cells[0].Text)
+    //        {
+    //            if (DL_PreviousRow.Cells[0].RowSpan < 2)
+    //            {
+    //                DL_Row.Cells[0].RowSpan = 2;
+    //            }
+    //            else
+    //            {
+    //                DL_Row.Cells[0].RowSpan = DL_PreviousRow.Cells[0].RowSpan + 1;
+    //            }
+    //            DL_PreviousRow.Cells[0].Visible = false;
+
+    //            if (DL_PreviousRow.Cells[2].RowSpan < 2)
+    //            {
+    //                DL_Row.Cells[2].RowSpan = 2;
+    //            }
+    //            else
+    //            {
+    //                DL_Row.Cells[2].RowSpan = DL_PreviousRow.Cells[2].RowSpan + 1;
+    //            }
+    //            DL_PreviousRow.Cells[2].Visible = false;
+
+    //        }
+
+    //    }
+    //    #endregion
+    //}
+    protected void GV_Document_RowDataBound(object sender, GridViewRowEventArgs e)
+    {
+        if (e.Row.RowType == DataControlRowType.DataRow)
+        {
+            HiddenField hdnDocFile = (HiddenField)e.Row.FindControl("hdnDocFile");
+            HiddenField hdnUpFlag = (HiddenField)e.Row.FindControl("hdnUpFlag");
+            HyperLink hypDoc = (HyperLink)e.Row.FindControl("hypDoc");
+            Label lblDoc = (Label)e.Row.FindControl("lblDoc");
+
+            if (hdnUpFlag.Value.Trim() == "U")
+            {
+                hypDoc.Visible = true;
+                e.Row.Cells[1].Visible = true;
+                string myDocURL = "../writereaddata/" + hdnDocFile.Value;
+                hypDoc.Attributes.Add("href", "javascript:void(0);");
+                hypDoc.Attributes.Add("onclick", "javascript:OpenWindowBig('" + myDocURL + "', 'Document')");
+                lblDoc.Visible = false;
+            }
+            else
+            {
+                hypDoc.Visible = false;
+            }
+        }
+    }
+
+    protected void lnkAddGA_Click(object sender, EventArgs e)
+    {
+        if (ValidateProductsDetailsForGenaralApplication())
+        {
+
+            InsertTempProductDetailsForGeneralApp();
+            GetAppForClarify();
+
+            txtHSCODEGA.Text = "";
+            txtQtyGA.Text = "";
+            drpUnitGA.SelectedIndex = 0;
+            txtItemDescGA.Text = "";
+            txtNoofContGA.Text = "";
+            drpCFSGA.SelectedIndex = 0;
+
+            tblAddBADetails.Visible = false;
+            lblMessage.Text = "";
+        }
+        Check_Radio();
+    }
+    protected void lnkCancelGA_Click(object sender, EventArgs e)
+    {
+        txtHSCODEGA.Text = "";
+        txtQtyGA.Text = "";
+        drpUnitGA.SelectedIndex = 0;
+        txtItemDescGA.Text = "";
+        txtNoofContGA.Text = "";
+        drpCFSGA.SelectedIndex = 0;
+        trAddGADetails.Visible = false;
+    }
+    bool ValidateProductsDetailsForGenaralApplication()
+    {
+        bool flag = true;
+        //if (txtIECODEGA.Text.Trim() == "")
+        //{
+        //    lblErrIECGA.Visible = true;
+        //    flag = false;
+        //}
+        //else
+        //    lblErrIECGA.Visible = false;
+
+        //if (txtNameThreeGA.Text.Trim() == "")
+        //{
+        //    lblErrNameGA.Visible = true;
+        //    flag = false;
+        //}
+        //else
+        //    lblErrNameGA.Visible = false;
+        //if (txtBOEGA.Text.Trim() == "")
+        //{
+        //    lblErrBOEGA.Visible = true;
+        //    flag = false;
+        //}
+        //else
+        //    lblErrBOEGA.Visible = false;
+        //if (txtBOEDateGA.Text.Trim() == "")
+        //{
+        //    lblBOEDtGAErr.Visible = true;
+        //    flag = false;
+        //}
+        //else
+        //{
+
+
+        //    DateTimeFormatInfo format = new DateTimeFormatInfo();
+        //    format.ShortDatePattern = "dd/MM/yyyy";
+
+        //    string BOEDate = txtBOEDateGA.Text.ToString();
+        //    string CurDate = DateTime.Today.ToString("dd/MM/yyyy");
+
+
+        //    DateTime BOEDt = DateTime.Parse(BOEDate, format);
+        //    DateTime CurrentDate = DateTime.Parse(CurDate, format);
+
+        //    if (BOEDt > CurrentDate)
+        //    {
+        //        flag = false;
+        //        lblBOEDtGAErr.Visible = true;
+        //        lblBOEDtGAErr.Text = "Bill of Entry date cannot be later than today's date.";
+        //    }
+        //    else
+        //    {
+        //        lblBOEDtGAErr.Visible = false;
+        //    }
+        //}
+        if (txtHSCODEGA.Text == "")
+        {
+            flag = false;
+        }
+        else
+            lblBOEErr.Visible = false;
+        if (txtQtyGA.Text.Trim() == "")
+        {
+            lblQtyErr.Visible = true;
+            flag = false;
+        }
+        else
+        {
+            if (!IsNumberValidated(txtQtyGA.Text))
+            {
+                lblQtyErr.Visible = true;
+                flag = false;
+            }
+            else
+                lblQtyErr.Visible = false;
+        }
+        if (drpUnitGA.SelectedIndex == 0)
+        {
+            lblUnitErr.Visible = true;
+            flag = false;
+        }
+        else
+            lblUnitErr.Visible = false;
+        if (txtItemDescGA.Text.Trim() == "")
+        {
+            lblErrItemDescGA.Visible = true;
+            flag = false;
+        }
+        else
+            lblErrItemDescGA.Visible = false;
+        if (txtNoofContGA.Text.Trim() == "")
+        {
+            lblNoofContErr.Visible = true;
+            flag = false;
+        }
+        else
+        {
+            lblNoofContErr.Visible = false;
+        }
+        if (drpCFSGA.SelectedIndex == 0)
+        {
+            lblCFSLocationErr.Visible = true;
+            flag = false;
+        }
+        else
+            lblCFSLocationErr.Visible = false;
+
+        if (ItemAlreadyAdded())
+        {
+            flag = false;
+            lblMessageGA.Text = "Item Alredy Added.";
+        }
+        if (!CheckProductsFromProductMaster(txtHSCODEGA.Text.Substring(0, 8)))
+        {
+            flag = false;
+            lblMessageGA.Text = "Product doesn't exists.";
+            MP_HSCode_Confirmation.Show();
+        }
+
+        return flag;
+    }
+
+    bool ItemAlreadyAdded()
+    {
+        bool flag = false;
+        foreach (GridViewRow row in GVProductGA.Rows)
+        {
+            HiddenField hdnItem = (HiddenField)row.FindControl("hdnItem");
+            if (hdnItem.Value.Trim() == txtItemDescGA.Text.Trim())
+            {
+                flag = true;
+                break;
+            }
+        }
+        return flag;
+    }
+    protected void drpdwn_Importpurpose_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        if (drpdwn_Importpurpose.SelectedItem.Text == "Special")
+        {
+            lblImpTypeHead.Visible = true;
+            //lblImpTypeHead1.Visible = true;
+            txtImpDet.Visible = true;
+            reqField0.Visible = true;
+        }
+        else
+        {
+            lblImpTypeHead.Visible = false;
+            //lblImpTypeHead1.Visible = false;
+            txtImpDet.Visible = false;
+            reqField0.Visible = false;
+        }
+    }
+
+    protected void GVProductGA_RowCommand(object sender, GridViewCommandEventArgs e)
+    {
+        CHAClient client = new CHAClient();
+        CommonFunctions CF = new CommonFunctions();
+        FSSAI_ImportLoginClient LGN = new FSSAI_ImportLoginClient();
+        try
+        {
+            if (e.CommandName == "Delete")
+            {
+                GridViewRow row = (GridViewRow)((Control)e.CommandSource).Parent.Parent;
+                HiddenField hdnProduct = (HiddenField)(row.FindControl("hdnProduct"));
+                HiddenField hdnItemCode = (HiddenField)(row.FindControl("hdnItemCode"));
+
+
+                client.Open();
+                client.DeleteTempProductForGeneralApp(LicenseNo.ToString(), hdnProduct.Value, hdnItemCode.Value);
+                client.Close();
+                Bind_TempDetails();
+            }
+        }
+        catch (Exception Ex)
+        {
+            string PageName = System.IO.Path.GetFileName(Request.Path);
+            string Method_name = new System.Diagnostics.StackTrace().GetFrame(0).GetMethod().Name;
+            string ssn = Session["USERTYPE"].ToString();
+            LGN.Open();
+            int a = LGN.ErrorLog(PageName, Method_name, Ex.Message, ssn);
+            LGN.Close();
+
+        }
+
+        finally
+        {
+            CF.WCFProxyHandlingContracts(ref client);
+            CF.WCFProxyHandlingContracts(ref LGN);
+        }
+    }
+
+
+    protected void gvProducts_RowCommand(object sender, GridViewCommandEventArgs e)
+    {
+        CHAClient client = new CHAClient();
+        CommonFunctions CF = new CommonFunctions();
+        FSSAI_ImportLoginClient LGN = new FSSAI_ImportLoginClient();
+        try
+        {
+            if (e.CommandName == "Delete")
+            {
+                GridViewRow row = (GridViewRow)((Control)e.CommandSource).Parent.Parent;
+                HiddenField hdnProduct = (HiddenField)(row.FindControl("hdnProduct"));
+                HiddenField hdnIECODE = (HiddenField)(row.FindControl("hdnIECODE"));
+                HiddenField hdnBOE = (HiddenField)(row.FindControl("hdnBOE"));
+
+
+                client.Open();
+                client.DeleteTempProductForBulkApp(LicenseNo.ToString(), hdnProduct.Value, hdnIECODE.Value, hdnBOE.Value);
+                client.Close();
+                Bind_TempDetails();
+            }
+        }
+        catch (Exception Ex)
+        {
+            string PageName = System.IO.Path.GetFileName(Request.Path);
+            string Method_name = new System.Diagnostics.StackTrace().GetFrame(0).GetMethod().Name;
+            string ssn = Session["USERTYPE"].ToString();
+            LGN.Open();
+            int a = LGN.ErrorLog(PageName, Method_name, Ex.Message, ssn);
+            LGN.Close();
+
+        }
+
+        finally
+        {
+            CF.WCFProxyHandlingContracts(ref client);
+            CF.WCFProxyHandlingContracts(ref LGN);
+        }
+    }
+
+    protected void lnkGADelete_Click(object sender, EventArgs e)
+    {
+        CHAClient client = new CHAClient();
+        CommonFunctions CF = new CommonFunctions();
+        FSSAI_ImportLoginClient LGN = new FSSAI_ImportLoginClient();
+        try
+        {
+            LinkButton lnkGADelete = (LinkButton)sender;
+            GridViewRow row = (GridViewRow)lnkGADelete.NamingContainer;
+            HiddenField hdnProduct = (HiddenField)(row.FindControl("hdnProduct"));
+            HiddenField hdnItemCode = (HiddenField)(row.FindControl("hdnItemCode"));
+
+
+            client.Open();
+            client.DeleteProductForGeneralApp(CID.ToString(), hdnProduct.Value, hdnItemCode.Value);
+            client.Close();
+            GetAppForClarify();
+            //lnkAddImprter.Visible = true;
+            //tblAddBADetails.Visible = true;
+            //trAddGADetails.Visible = false;
+
+            trImpDetail.Visible = true;
+            trBOEDetail.Visible = true;
+            trBOEAttach.Visible = true;
+            trEOAttach.Visible = true;
+            rbtn_Regular.Checked = true;
+            //trManDetails.Visible = true;
+            //trPrdDetails.Visible = true;
+        }
+        catch (Exception Ex)
+        {
+            string PageName = System.IO.Path.GetFileName(Request.Path);
+            string Method_name = new System.Diagnostics.StackTrace().GetFrame(0).GetMethod().Name;
+            string ssn = Session["USERTYPE"].ToString();
+            LGN.Open();
+            int a = LGN.ErrorLog(PageName, Method_name, Ex.Message, ssn);
+            LGN.Close();
+
+        }
+
+        finally
+        {
+            CF.WCFProxyHandlingContracts(ref client);
+            CF.WCFProxyHandlingContracts(ref LGN);
+        }
+
+    }
+
+    protected void lnkBADelete_Click(object sender, EventArgs e)
+    {
+        CHAClient client = new CHAClient();
+        CommonFunctions CF = new CommonFunctions();
+        FSSAI_ImportLoginClient LGN = new FSSAI_ImportLoginClient();
+        try
+        {
+            LinkButton lnkBADelete = (LinkButton)sender;
+            GridViewRow row = (GridViewRow)lnkBADelete.NamingContainer;
+            HiddenField hdnProduct = (HiddenField)(row.FindControl("hdnProduct"));
+            HiddenField hdnIECODE = (HiddenField)(row.FindControl("hdnIECODE"));
+            HiddenField hdnBOE = (HiddenField)(row.FindControl("hdnBOE"));
+
+
+            client.Open();
+            client.DeleteTempProductForBulkApp(LicenseNo.ToString(), hdnProduct.Value, hdnIECODE.Value, hdnBOE.Value);
+            client.Close();
+            Bind_TempDetails();
+            if (gvProducts.Rows.Count > 0)
+            {
+                lnkAddImprter.Visible = true;
+            }
+            else
+            {
+                lnkAddImprter.Visible = false;
+            }
+            tblAddBADetails.Visible = true;
+            trAddGADetails.Visible = false;
+            rbtn_Bulk.Checked = true;
+            trImpDetail.Visible = false;
+            trBOEDetail.Visible = false;
+            trBOEAttach.Visible = false;
+            trEOAttach.Visible = false;
+
+            trManDetails.Visible = true;
+            trPrdDetails.Visible = true;
+        }
+        catch (Exception Ex)
+        {
+            string PageName = System.IO.Path.GetFileName(Request.Path);
+            string Method_name = new System.Diagnostics.StackTrace().GetFrame(0).GetMethod().Name;
+            string ssn = Session["USERTYPE"].ToString();
+            LGN.Open();
+            int a = LGN.ErrorLog(PageName, Method_name, Ex.Message, ssn);
+            LGN.Close();
+
+        }
+
+        finally
+        {
+            CF.WCFProxyHandlingContracts(ref client);
+            CF.WCFProxyHandlingContracts(ref LGN);
+        }
+    }
+    protected void rdlBulk_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        //if (rbtn_Bulk.Checked==true)
+        //{
+        //    lnkAddImprter.Visible = true;
+        //    tblAddBADetails.Visible = true;
+        //    trAddGADetails.Visible = false;
+
+        //    trImpDetail.Visible = false;
+        //    trBOEDetail.Visible = false;
+        //    trBOEAttach.Visible = false;
+
+        //    trManDetails.Visible = true;
+        //    trPrdDetails.Visible = true;
+
+        //    DeleteBillofEntry();
+        //}
+        //else if (rbtn_Regular.Checked==true)
+        //{
+        //    lnkAddImprter.Visible = false;
+        //    tblAddBADetails.Visible = false;
+        //    trAddGADetails.Visible = true;
+
+        //    trImpDetail.Visible = true;
+        //    trBOEDetail.Visible = true;
+        //    trBOEAttach.Visible = true;
+
+        //    trManDetails.Visible = false;
+        //    trPrdDetails.Visible = false;
+
+
+        //    lblCntHeader.Text = "Container IDs";
+        //    //GVProductGA.HeaderRow.Cells[5].Text = "Container IDs";
+        //}
+        //else if (rbtn_Partial.Checked==true)
+        //{
+        //    lnkAddImprter.Visible = false;
+        //    tblAddBADetails.Visible = false;
+        //    trAddGADetails.Visible = true;
+
+        //    trImpDetail.Visible = true;
+        //    trBOEDetail.Visible = true;
+        //    trBOEAttach.Visible = true;
+
+        //    trManDetails.Visible = false;
+        //    trPrdDetails.Visible = false;
+
+
+        //    lblCntHeader.Text = "Container Details";
+        //    //GVProductGA.HeaderRow.Cells[5].Text = "Container Details";
+        //}
+    }
+
+    void DeleteBillofEntry()
+    {
+
+        CHAClient client = new CHAClient();
+        CommonFunctions CF = new CommonFunctions();
+        FSSAI_ImportLoginClient LGN = new FSSAI_ImportLoginClient();
+        try
+        {
+            client.Open();
+            client.Delete_BOE_DocumentDetails(CID.ToString());
+            hypDoc.Visible = false;
+            inpFileBOEGA.Visible = true;
+            RequiredFieldValidator11.Visible = true;
+            btnAttachBOEGA.Visible = true;
+            lnk_DeleteFile.Visible = false;
+            client.Close();
+        }
+        catch (Exception Ex)
+        {
+            string PageName = System.IO.Path.GetFileName(Request.Path);
+            string Method_name = new System.Diagnostics.StackTrace().GetFrame(0).GetMethod().Name;
+            string ssn = Session["USERTYPE"].ToString();
+            LGN.Open();
+            int a = LGN.ErrorLog(PageName, Method_name, Ex.Message, ssn);
+            LGN.Close();
+
+        }
+
+        finally
+        {
+            CF.WCFProxyHandlingContracts(ref client);
+            CF.WCFProxyHandlingContracts(ref LGN);
+        }
+    }
+
+    protected void lnk_DeleteFile_Click(object sender, EventArgs e)
+    {
+        DeleteBillofEntry();
+    }
+
+    void DeleteExaminationOrder()
+    {
+
+        CHAClient client = new CHAClient();
+        CommonFunctions CF = new CommonFunctions();
+        FSSAI_ImportLoginClient LGN = new FSSAI_ImportLoginClient();
+        try
+        {
+            client.Open();
+            client.Delete_EO_DocumentDetails(CID.ToString());
+            hypDocEO.Visible = false;
+            inpFileEOGA.Visible = true;
+            RequiredFieldValidator16.Visible = true;
+            btnAttachEOGA.Visible = true;
+            lnk_DeleteEOFile.Visible = false;
+            client.Close();
+        }
+        catch (Exception Ex)
+        {
+            string PageName = System.IO.Path.GetFileName(Request.Path);
+            string Method_name = new System.Diagnostics.StackTrace().GetFrame(0).GetMethod().Name;
+            string ssn = Session["USERTYPE"].ToString();
+            LGN.Open();
+            int a = LGN.ErrorLog(PageName, Method_name, Ex.Message, ssn);
+            LGN.Close();
+
+        }
+
+        finally
+        {
+            CF.WCFProxyHandlingContracts(ref client);
+            CF.WCFProxyHandlingContracts(ref LGN);
+        }
+
+    }
+    protected void lnk_DeleteEOFile_Click(object sender, EventArgs e)
+    {
+        DeleteExaminationOrder();
+    }
+
+
+    protected void lnkBOE_OnClick(object sender, EventArgs e)
+    {
+
+    }
+
+    protected void gvProducts_RowDataBound(object sender, GridViewRowEventArgs e)
+    {
+        if (e.Row.RowType == DataControlRowType.DataRow)
+        {
+            HiddenField hdnDocFile = (HiddenField)e.Row.FindControl("hdnDocFile");
+            HyperLink hypBOE = (HyperLink)e.Row.FindControl("hypBOE");
+
+            hypBOE.Visible = true;
+            string myDocURL = "../writereaddata/" + hdnDocFile.Value;
+            hypBOE.Attributes.Add("href", "javascript:void(0);");
+            hypBOE.Attributes.Add("onclick", "javascript:OpenWindowBig('" + myDocURL + "', 'Document')");
+        }
+    }
+    protected void txtIECODEGA_TextChanged(object sender, EventArgs e)
+    {
+        CHAClient client = new CHAClient();
+        CommonFunctions CF = new CommonFunctions();
+        FSSAI_ImportLoginClient LGN = new FSSAI_ImportLoginClient();
+        try
+        {
+            client.Open();
+            txtNameThreeGA.Text = client.BindImporterNameByIECODE(txtIECODEGA.Text);
+            //txtNameThreeGA.Text = "ABC";
+            client.Close();
+        }
+        catch (Exception Ex)
+        {
+            string PageName = System.IO.Path.GetFileName(Request.Path);
+            string Method_name = new System.Diagnostics.StackTrace().GetFrame(0).GetMethod().Name;
+            string ssn = Session["USERTYPE"].ToString();
+            LGN.Open();
+            int a = LGN.ErrorLog(PageName, Method_name, Ex.Message, ssn);
+            LGN.Close();
+
+        }
+
+        finally
+        {
+            CF.WCFProxyHandlingContracts(ref client);
+            CF.WCFProxyHandlingContracts(ref LGN);
+        }
+    }
+    protected void txtIECODE_TextChanged(object sender, EventArgs e)
+    {
+        CHAClient client = new CHAClient();
+        CommonFunctions CF = new CommonFunctions();
+        FSSAI_ImportLoginClient LGN = new FSSAI_ImportLoginClient();
+        try
+        {
+            client.Open();
+            txtNameThree.Text = client.BindImporterNameByIECODE(txtIECODE.Text);
+            client.Close();
+        }
+        catch (Exception Ex)
+        {
+            string PageName = System.IO.Path.GetFileName(Request.Path);
+            string Method_name = new System.Diagnostics.StackTrace().GetFrame(0).GetMethod().Name;
+            string ssn = Session["USERTYPE"].ToString();
+            LGN.Open();
+            int a = LGN.ErrorLog(PageName, Method_name, Ex.Message, ssn);
+            LGN.Close();
+
+        }
+
+        finally
+        {
+            CF.WCFProxyHandlingContracts(ref client);
+            CF.WCFProxyHandlingContracts(ref LGN);
+        }
+    }
+
+
+    protected void txtHSCODEGA_TextChanged(object sender, EventArgs e)
+    {
+        CHAClient client = new CHAClient();
+        CommonFunctions CF = new CommonFunctions();
+        FSSAI_ImportLoginClient LGN = new FSSAI_ImportLoginClient();
+
+        try
+        {
+            client.Open();
+            string s = txtHSCODEGA.Text;
+            if (s.Length > 8)
+            {
+                s = txtHSCODEGA.Text.Substring(0, 8);
+            }
+
+            txtItemDescGA.Text = client.BindItemDescByHSCODE(s);
+            client.Close();
+        }
+        catch (Exception Ex)
+        {
+            string PageName = System.IO.Path.GetFileName(Request.Path);
+            string Method_name = new System.Diagnostics.StackTrace().GetFrame(0).GetMethod().Name;
+            string ssn = Session["USERTYPE"].ToString();
+            LGN.Open();
+            int a = LGN.ErrorLog(PageName, Method_name, Ex.Message, ssn);
+            LGN.Close();
+
+        }
+
+        finally
+        {
+            CF.WCFProxyHandlingContracts(ref client);
+            CF.WCFProxyHandlingContracts(ref LGN);
+        }
+    }
+
+    protected void txtHSCODE_TextChanged(object sender, EventArgs e)
+    {
+        CHAClient client = new CHAClient();
+        CommonFunctions CF = new CommonFunctions();
+        FSSAI_ImportLoginClient LGN = new FSSAI_ImportLoginClient();
+        try
+        {
+            string HSDesc;
+
+            client.Open();
+            string s = txtHSCODE.Text;
+            if (s.Length > 8)
+            {
+                s = txtHSCODE.Text.Substring(0, 8);
+            }
+
+            HSDesc = client.BindItemDescByHSCODE(s);
+            if (HSDesc != "" && HSDesc != null)
+            {
+                txtitmDesc.Text = HSDesc;
+            }
+            else
+            {
+                MP_HSCode_Confirmation.Show();
+            }
+            client.Close();
+        }
+        catch (Exception Ex)
+        {
+            string PageName = System.IO.Path.GetFileName(Request.Path);
+            string Method_name = new System.Diagnostics.StackTrace().GetFrame(0).GetMethod().Name;
+            string ssn = Session["USERTYPE"].ToString();
+            LGN.Open();
+            int a = LGN.ErrorLog(PageName, Method_name, Ex.Message, ssn);
+            LGN.Close();
+
+        }
+
+        finally
+        {
+            CF.WCFProxyHandlingContracts(ref client);
+            CF.WCFProxyHandlingContracts(ref LGN);
+        }
+    }
+
+    void AutoComplete()
+    {
+        //CHAClient client = new CHAClient();
+        //client.Open();
+        //DataSet ds = client.AutoComplete();
+        //txtIECODEGA.DataSource = ds;
+        //txtIECODEGA.DataTextField = "IECODE";
+        //txtIECODEGA.DataValueField = "IECODE";
+        //txtIECODEGA.DataBind();
+        //client.Close();
+
+    }
+    protected void rbtn_Regular_CheckedChanged(object sender, EventArgs e)
+    {
+        lnkAddImprter.Visible = false;
+        tblAddBADetails.Visible = false;
+        trAddGADetails.Visible = true;
+
+        trImpDetail.Visible = true;
+        trBOEDetail.Visible = true;
+        trBOEAttach.Visible = true;
+        trEOAttach.Visible = true;
+
+        trManDetails.Visible = false;
+        trPrdDetails.Visible = false;
+
+        lblCntHeader.Text = "Container IDs";
+    }
+
+    protected void rbtn_ReImp_CheckedChanged(object sender, EventArgs e)
+    {
+        lnkAddImprter.Visible = false;
+        tblAddBADetails.Visible = false;
+        trAddGADetails.Visible = true;
+
+        trImpDetail.Visible = true;
+        trBOEDetail.Visible = true;
+        trBOEAttach.Visible = true;
+        trEOAttach.Visible = true;
+
+        trManDetails.Visible = false;
+        trPrdDetails.Visible = false;
+
+
+        lblCntHeader.Text = "Container IDs";
+    }
+    protected void rbtn_Bulk_CheckedChanged(object sender, EventArgs e)
+    {
+        lnkAddImprter.Visible = false;
+        tblAddBADetails.Visible = true;
+        trAddGADetails.Visible = false;
+
+        trImpDetail.Visible = false;
+        trBOEDetail.Visible = false;
+        trBOEAttach.Visible = false;
+        trEOAttach.Visible = false;
+
+        trManDetails.Visible = true;
+        trPrdDetails.Visible = true;
+
+        DeleteBillofEntry();
+    }
+    protected void rbtn_Partial_CheckedChanged(object sender, EventArgs e)
+    {
+        if (gvProducts.Rows.Count > 0)
+        {
+            lnkAddImprter.Visible = false;
+        }
+        else
+        {
+            lnkAddImprter.Visible = true;
+        }
+        tblAddBADetails.Visible = false;
+        trAddGADetails.Visible = true;
+
+        trImpDetail.Visible = true;
+        trBOEDetail.Visible = true;
+        trBOEAttach.Visible = true;
+        trEOAttach.Visible = true;
+
+        trManDetails.Visible = false;
+        trPrdDetails.Visible = false;
+
+        lblCntHeader.Text = "Container Details";
+    }
+
+    protected void GVCHARepresentative_RowCommand(object sender, GridViewCommandEventArgs e)
+    {
+        CHAClient client = new CHAClient();
+        CommonFunctions CF = new CommonFunctions();
+        FSSAI_ImportLoginClient LGN = new FSSAI_ImportLoginClient();
+        try
+        {
+            string CHA_Auth_Person = e.CommandArgument.ToString();
+            if (e.CommandName == "DeleteRow")
+            {
+
+                client.Open();
+                int i = client.DeleteCHARep(CHA_Auth_Person, CID.ToString());
+                client.Close();
+                GetAppForClarify();
+            }
+        }
+        catch (Exception Ex)
+        {
+            string PageName = System.IO.Path.GetFileName(Request.Path);
+            string Method_name = new System.Diagnostics.StackTrace().GetFrame(0).GetMethod().Name;
+            string ssn = Session["USERTYPE"].ToString();
+            LGN.Open();
+            int a = LGN.ErrorLog(PageName, Method_name, Ex.Message, ssn);
+            LGN.Close();
+
+        }
+
+        finally
+        {
+            CF.WCFProxyHandlingContracts(ref client);
+            CF.WCFProxyHandlingContracts(ref LGN);
+        }
+    }
+
+    protected void GVCHARepresentative_RowDataBound(object sender, GridViewRowEventArgs e)
+    {
+
+        if (e.Row.RowType == DataControlRowType.DataRow)
+        {
+            LinkButton btnDelete = (LinkButton)e.Row.FindControl("lnkDelete");
+            Label lblName = (Label)e.Row.FindControl("lblName");
+            HyperLink hypView = (HyperLink)e.Row.FindControl("hypView");
+            HiddenField idProof = (HiddenField)e.Row.FindControl("idProof");
+            if (lblName.Text.Length == 0)
+            {
+                e.Row.Visible = false;
+            }
+
+            //hypView.NavigateUrl = "../writereaddata/" + idProof.Value;
+            string myDocURL = "../writereaddata/" + idProof.Value;
+            hypView.Attributes.Add("href", "javascript:void(0);");
+            hypView.Attributes.Add("onclick", "javascript:OpenWindowBig('" + myDocURL + "', 'Document')");
+        }
+    }
+
+    protected void btnCHARepAdd_Click(object sender, EventArgs e)
+    {
+        CHAClient client = new CHAClient();
+        CommonFunctions CF = new CommonFunctions();
+        FSSAI_ImportLoginClient LGN = new FSSAI_ImportLoginClient();
+        try
+        {
+            TextBox txtRepName = (TextBox)GVCHARepresentative.FooterRow.FindControl("txtRepName");
+            TextBox txtRepDesignation = (TextBox)GVCHARepresentative.FooterRow.FindControl("txtRepDesignation");
+            TextBox txtRepAddress = (TextBox)GVCHARepresentative.FooterRow.FindControl("txtRepAddress");
+            TextBox txtRepMobile = (TextBox)GVCHARepresentative.FooterRow.FindControl("txtRepMobile");
+            //FileUpload fuPhotoIDProof = (FileUpload)GVCHARepresentative.FooterRow.FindControl("fuPhotoIDProof");
+            HtmlInputFile fuPhotoIDProof = (HtmlInputFile)GVCHARepresentative.FooterRow.FindControl("fuPhotoIDProof");
+            //DataTableAOPerson.Rows.Add(Cha_licenceNo, Cha_AuthID, txtAOName.Text, txtAODesignation.Text, txtAOEmail.Text, txtAOMobile.Text, txtAOCity.Text, Port.ToString(), PortValue.ToString());
+            //GVCHARepresentative.DataSource = DataTableAOPerson;
+            //GVCHARepresentative.DataBind();
+
+            if ((fuPhotoIDProof.PostedFile.FileName == ""))
+            {
+                //lblMessage.Text = "Error - a file name must be specified.";
+            }
+            else
+            {
+
+                client.Open();
+                string doc_ID = client.Get_DocumentID();
+                client.Close();
+                string path = Server.MapPath("../writereaddata");
+                string fileName = "CHA_REP" + doc_ID + Path.GetFileName(fuPhotoIDProof.PostedFile.FileName);
+                fuPhotoIDProof.PostedFile.SaveAs(path + "\\" + fileName);
+
+                client = new CHAClient();
+                client.Open();
+                client.InsertCHARepresentative(CID.ToString(), txtRepName.Text, txtRepAddress.Text.Replace("'", ""), txtRepMobile.Text, txtRepDesignation.Text, fileName, LicenseNo);
+                client.Close();
+                Check_Radio();
+                GetAppForClarify();
+
+            }
+
+            txtRepName.Focus();
+        }
+        catch (Exception Ex)
+        {
+            string PageName = System.IO.Path.GetFileName(Request.Path);
+            string Method_name = new System.Diagnostics.StackTrace().GetFrame(0).GetMethod().Name;
+            string ssn = Session["USERTYPE"].ToString();
+            LGN.Open();
+            int a = LGN.ErrorLog(PageName, Method_name, Ex.Message, ssn);
+            LGN.Close();
+
+        }
+
+        finally
+        {
+            CF.WCFProxyHandlingContracts(ref client);
+            CF.WCFProxyHandlingContracts(ref LGN);
+        }
+    }
+
+    void BindCHARepresentative()
+    {
+        //CHAClient client = new CHAClient();
+        //FSSAI_ImportLoginClient LGN = new FSSAI_ImportLoginClient();
+        //CommonFunctions CF = new CommonFunctions();
+        //try
+        //{
+        //    DataTable dtAOPerson = new DataTable();
+
+        //    client.Open();
+        //    DataSet ds = client.BindCHARepresentative(LicenseNo.ToString());
+        //    client.Close();
+        //    if (ds.Tables[0].Rows.Count == 0)
+        //    {
+        //        DataColumn CHA_LicenceNo = new DataColumn("CHA_LicenceNo", typeof(string));
+        //        dtAOPerson.Columns.Add(CHA_LicenceNo);
+        //        DataColumn CHA_AuthID = new DataColumn("CHA_AuthID", typeof(string));
+        //        dtAOPerson.Columns.Add(CHA_AuthID);
+        //        DataColumn CHA_AuthPerson = new DataColumn("NM", typeof(string));
+        //        dtAOPerson.Columns.Add(CHA_AuthPerson);
+        //        DataColumn Designation = new DataColumn("DE", typeof(string));
+        //        dtAOPerson.Columns.Add(Designation);
+        //        DataColumn Email = new DataColumn("AD", typeof(string));
+        //        dtAOPerson.Columns.Add(Email);
+        //        DataColumn Mobile = new DataColumn("MB", typeof(string));
+        //        dtAOPerson.Columns.Add(Mobile);
+        //        DataColumn City = new DataColumn("ID", typeof(string));
+        //        dtAOPerson.Columns.Add(City);
+        //        dtAOPerson.Rows.Add("", "", "", "", "", "", "");
+        //        GVCHARepresentative.DataSource = dtAOPerson;
+        //        GVCHARepresentative.DataBind();
+        //    }
+        //    else
+        //    {
+        //        GVCHARepresentative.DataSource = ds;
+        //        GVCHARepresentative.DataBind();
+        //    }
+        //}
+        //catch (Exception Ex)
+        //{
+        //    string PageName = System.IO.Path.GetFileName(Request.Path);
+        //    string Method_name = new System.Diagnostics.StackTrace().GetFrame(0).GetMethod().Name;
+        //    string ssn = Session["USERTYPE"].ToString();
+        //    LGN.Open();
+        //    int a = LGN.ErrorLog(PageName, Method_name, Ex.Message, ssn);
+        //    LGN.Close();
+
+        //}
+
+        //finally
+        //{
+        //    CF.WCFProxyHandlingContracts(ref client);
+        //    CF.WCFProxyHandlingContracts(ref LGN);
+        //}
+
+    }
+
+    protected void txtRepName_TextChanged(object sender, EventArgs e)
+    {
+        CHAClient client = new CHAClient();
+        FSSAI_ImportLoginClient LGN = new FSSAI_ImportLoginClient();
+        CommonFunctions CF = new CommonFunctions();
+        try
+        {
+            TextBox txtRepNam = (TextBox)sender;
+
+
+            client.Open();
+            DataSet ds = client.BindReprsentative(txtRepNam.Text, LicenseNo.ToString());
+            TextBox txtRepDesignation = (TextBox)GVCHARepresentative.FooterRow.FindControl("txtRepDesignation");
+            TextBox txtRepAddress = (TextBox)GVCHARepresentative.FooterRow.FindControl("txtRepAddress");
+            TextBox txtRepMobile = (TextBox)GVCHARepresentative.FooterRow.FindControl("txtRepMobile");
+
+            HtmlInputFile fuPhotoIDProof = (HtmlInputFile)GVCHARepresentative.FooterRow.FindControl("fuPhotoIDProof");
+
+            if (ds.Tables[0].Rows.Count > 0)
+            {
+
+                client.insert_CHARepresentative(LicenseNo.ToString(), txtRepNam.Text, ds.Tables[0].Rows[0]["Address"].ToString(), ds.Tables[0].Rows[0]["ContactNos"].ToString(), ds.Tables[0].Rows[0]["Designation"].ToString(), ds.Tables[0].Rows[0]["RepIDProof"].ToString());
+
+
+                BindCHARepresentative();
+
+                fuPhotoIDProof.Visible = true;
+                txtRepDesignation.Text = "";
+                txtRepAddress.Text = "";
+                txtRepMobile.Text = "";
+            }
+            else
+            {
+                fuPhotoIDProof.Visible = true;
+                txtRepDesignation.Text = "";
+                txtRepAddress.Text = "";
+                txtRepMobile.Text = "";
+            }
+            client.Close();
+        }
+        catch (Exception Ex)
+        {
+            string PageName = System.IO.Path.GetFileName(Request.Path);
+            string Method_name = new System.Diagnostics.StackTrace().GetFrame(0).GetMethod().Name;
+            string ssn = Session["USERTYPE"].ToString();
+            LGN.Open();
+            int a = LGN.ErrorLog(PageName, Method_name, Ex.Message, ssn);
+            LGN.Close();
+
+        }
+
+        finally
+        {
+            CF.WCFProxyHandlingContracts(ref client);
+            CF.WCFProxyHandlingContracts(ref LGN);
+        }
+
+
+    }
+    protected void BtnClose_Click(object sender, EventArgs e)
+    {
+        this.MP_HSCode_Confirmation.Hide();
+    }
+
+    protected void BtnGo_Click(object sender, EventArgs e)
+    {
+        try
+        {
+            Response.Redirect("HSCode_Approval.aspx");
+        }
+        catch (Exception)
+        {
+
+        }
+    }
+    public void Check_Radio()
+    {
+
+        if (rbtn_Bulk.Checked == true)
+        {
+            lblImpType.Text = "Selected Import Type is Bulk Import";
+            Session["Import_Type"] = "Selected Import Type is Bulk Import";
+        }
+        else if (rbtn_Partial.Checked == true)
+        {
+            lblImpType.Text = "Selected Import Type is Partial or LCL Import";
+            Session["Import_Type"] = "Selected Import Type is Partial or LCL Import";
+        }
+        else if (rbtn_Regular.Checked == true)
+        {
+            lblImpType.Text = "Selected Import Type is Regular or Containerized (FCL) Import";
+            Session["Import_Type"] = "Selected Import Type is Regular or Containerized (FCL) Import";
+        }
+        else if (rbtn_ReImp.Checked == true)
+        {
+            lblImpType.Text = "Selected Import Type is Re-Import";
+            Session["Import_Type"] = "Selected Import Type is Re-Import";
+        }
+
+        if (Session["Import_Type"] != null)
+        {
+            if (Session["Import_Type"].ToString() == "Selected Import Type is Bulk Import")
+            {
+                rbtn_Bulk.Checked = true;
+            }
+            else if (Session["Import_Type"].ToString() == "Selected Import Type is Partial or LCL Import")
+            {
+                rbtn_Partial.Checked = true;
+            }
+            else if (Session["Import_Type"].ToString() == "Selected Import Type is Regular or Containerized (FCL) Import")
+            {
+                rbtn_Regular.Checked = true;
+            }
+            else if (Session["Import_Type"].ToString() == "Selected Import Type is Re-Import")
+            {
+                rbtn_ReImp.Checked = true;
+            }
+        }
+    }
+}

@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://localhost:61393/FSSAI_Officer.svc?xsd=xsd3" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:complexType name="FSSAIProperty">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AOID" nillable="true" type="xs:string" />
+      <xs:element xmlns:q1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="AORemark" nillable="true" type="q1:ArrayOfstring" />
+      <xs:element minOccurs="0" name="AdjustedAmount" nillable="true" type="xs:string" />
+      <xs:element xmlns:q2="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="AlertMsg" nillable="true" type="q2:ArrayOfstring" />
+      <xs:element minOccurs="0" name="AnalysisEndDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="AnalysisStartDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="AppRemark" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="AppStatus" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ApplicationID" nillable="true" type="xs:string" />
+      <xs:element xmlns:q3="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ApplicationIDs" nillable="true" type="q3:ArrayOfstring" />
+      <xs:element minOccurs="0" name="AppliedBy" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="AppliedFDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="AppliedTDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="AppointmentDt" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="AppointmentTime" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ApprovedBy" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ApprovedStatus" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="BOE" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="BOED" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="BOEFromDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="BOEToDate" nillable="true" type="xs:string" />
+      <xs:element xmlns:q4="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="BillofEntry" nillable="true" type="q4:ArrayOfstring" />
+      <xs:element minOccurs="0" name="Biological" nillable="true" type="xs:string" />
+      <xs:element xmlns:q5="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="CFSLocArray" nillable="true" type="q5:ArrayOfstring" />
+      <xs:element minOccurs="0" name="CHAAdd1" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CHAAdd2" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CHACompany" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CHALicNo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CHAName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CfsLocation" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ChangeRequestID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Chemical" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="City" nillable="true" type="xs:string" />
+      <xs:element xmlns:q6="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ClarificationAccepted" nillable="true" type="q6:ArrayOfstring" />
+      <xs:element xmlns:q7="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ClarificationRequired" nillable="true" type="q7:ArrayOfstring" />
+      <xs:element xmlns:q8="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ClarificationStatus" nillable="true" type="q8:ArrayOfstring" />
+      <xs:element xmlns:q9="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="CoO" nillable="true" type="q9:ArrayOfstring" />
+      <xs:element minOccurs="0" name="ComapnyName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ConsignmentID" nillable="true" type="xs:string" />
+      <xs:element xmlns:q10="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ContainerArray" nillable="true" type="q10:ArrayOfstring" />
+      <xs:element xmlns:q11="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ContanersToBeGrounded" nillable="true" type="q11:ArrayOfstring" />
+      <xs:element minOccurs="0" name="Country" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CreatedBy" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CreatedOn" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DDNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Damages" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DateofIssue" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Discrepancy" nillable="true" type="xs:string" />
+      <xs:element xmlns:q12="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="DocID" nillable="true" type="q12:ArrayOfstring" />
+      <xs:element xmlns:q13="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="DocRemark" nillable="true" type="q13:ArrayOfstring" />
+      <xs:element minOccurs="0" name="DocsUpload" nillable="true" type="xs:string" />
+      <xs:element xmlns:q14="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="FIPS_RCMDN" nillable="true" type="q14:ArrayOfstring" />
+      <xs:element minOccurs="0" name="FoodAnalyst" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FoodAnalystQualification" nillable="true" type="xs:string" />
+      <xs:element xmlns:q15="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="FoodCategory" nillable="true" type="q15:ArrayOfstring" />
+      <xs:element minOccurs="0" name="FromTime" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="HS" nillable="true" type="xs:string" />
+      <xs:element xmlns:q16="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="HSCODE" nillable="true" type="q16:ArrayOfstring" />
+      <xs:element minOccurs="0" name="HSCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="HSCode1" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="HSCodePrdct" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="HSCodeStr" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IECode" nillable="true" type="xs:string" />
+      <xs:element xmlns:q17="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="IE_CODE" nillable="true" type="q17:ArrayOfstring" />
+      <xs:element minOccurs="0" name="IGM" nillable="true" type="xs:string" />
+      <xs:element xmlns:q18="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="INVOICE_SR_NO" nillable="true" type="q18:ArrayOfstring" />
+      <xs:element minOccurs="0" name="Importer" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Inspector" nillable="true" type="xs:string" />
+      <xs:element xmlns:q19="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="IsPhyRequired" nillable="true" type="q19:ArrayOfstring" />
+      <xs:element xmlns:q20="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="IsSampleRequired" nillable="true" type="q20:ArrayOfstring" />
+      <xs:element minOccurs="0" name="IssueLocation" nillable="true" type="xs:string" />
+      <xs:element xmlns:q21="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ItemCode" nillable="true" type="q21:ArrayOfstring" />
+      <xs:element minOccurs="0" name="ItemCodeStr" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ItemDesc" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LabCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LabID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LabName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Labelling" nillable="true" type="xs:string" />
+      <xs:element xmlns:q22="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="MANF" nillable="true" type="q22:ArrayOfstring" />
+      <xs:element minOccurs="0" name="MasterProductCategory" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Months" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NOCStatus" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NoOfSMPL" nillable="true" type="xs:string" />
+      <xs:element xmlns:q23="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="NoofSample" nillable="true" type="q23:ArrayOfstring" />
+      <xs:element xmlns:q24="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="NotVerified" nillable="true" type="q24:ArrayOfstring" />
+      <xs:element minOccurs="0" name="PADR" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PADR_ClrRequired" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PIN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PackagingConditions" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PackingType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Password" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Payment" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PhysicalConditions" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PhysicalItems" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PortID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ProductCategory" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="QType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RadSample" type="xs:int" />
+      <xs:element xmlns:q25="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="RadiationSampleNos" nillable="true" type="q25:ArrayOfstring" />
+      <xs:element xmlns:q26="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="RadiationSampleReq" nillable="true" type="q26:ArrayOfstring" />
+      <xs:element minOccurs="0" name="RegulationNo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RemDamages" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RemLabelling" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RemPhysicalConditions" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RemSpecialConditions" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Remark" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Remarks" nillable="true" type="xs:string" />
+      <xs:element xmlns:q27="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="RepetitionNo" nillable="true" type="q27:ArrayOfstring" />
+      <xs:element minOccurs="0" name="SampleColectedDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SampleCollectedBy" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SampleCollectionDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SampleCollectionTime" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SampleID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SampleReturnApprovBy" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SampleReturnApprovedRemark" nillable="true" type="xs:string" />
+      <xs:element xmlns:q28="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="SampleStatus" nillable="true" type="q28:ArrayOfstring" />
+      <xs:element minOccurs="0" name="ScrutinyDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ScrutinyStatus" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SearchType" nillable="true" type="xs:string" />
+      <xs:element xmlns:q29="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="SeqNo" nillable="true" type="q29:ArrayOfstring" />
+      <xs:element minOccurs="0" name="ShowRmrkToInsp" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ShowRmrkToLab" nillable="true" type="xs:string" />
+      <xs:element xmlns:q30="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="SlotNo" nillable="true" type="q30:ArrayOfstring" />
+      <xs:element minOccurs="0" name="SpecialConditions" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="State" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SubmissionFrmDt" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SubmissionTDt" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TCountry" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TestResult" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ToTime" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TotalDocument" type="xs:int" />
+      <xs:element minOccurs="0" name="TotalSample" type="xs:int" />
+      <xs:element minOccurs="0" name="TotalSample1" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TxnNo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TxnRefID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TxnResponseCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TxnStatus" nillable="true" type="xs:string" />
+      <xs:element xmlns:q31="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Type" nillable="true" type="q31:ArrayOfstring" />
+      <xs:element minOccurs="0" name="UpdatedBy" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ValidUpto" nillable="true" type="xs:string" />
+      <xs:element xmlns:q32="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Verified" nillable="true" type="q32:ArrayOfstring" />
+      <xs:element xmlns:q33="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="VerifiedNotOK" nillable="true" type="q33:ArrayOfstring" />
+      <xs:element minOccurs="0" name="VerifyDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="VerifyStatus" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="VerifyTime" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="XMLAssign" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="XMLLogin" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="XMLPayment" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="XmlAppInsert" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Year" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="FSSAIProperty" nillable="true" type="tns:FSSAIProperty" />
+</xs:schema>

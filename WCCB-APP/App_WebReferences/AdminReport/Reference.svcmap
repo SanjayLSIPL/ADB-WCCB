@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="8cdaf424-28d3-4a0d-a429-9a343345c77b" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost:54727/wcf-fssai/AdminReport.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="AdminReport9.xsd" MetadataType="Schema" ID="e1989b4a-a82b-4e6f-9535-7a150aa3ab26" SourceId="1" SourceUrl="http://localhost:54727/wcf-fssai/AdminReport.svc?xsd=xsd3" />
+    <MetadataFile FileName="AdminReport10.xsd" MetadataType="Schema" ID="30034b5e-3acb-41ff-aa73-57118d8e0dff" SourceId="1" SourceUrl="http://localhost:54727/wcf-fssai/AdminReport.svc?xsd=xsd2" />
+    <MetadataFile FileName="AdminReport11.xsd" MetadataType="Schema" ID="d26f4323-8888-4e71-9d33-21084ce19ab1" SourceId="1" SourceUrl="http://localhost:54727/wcf-fssai/AdminReport.svc?xsd=xsd1" />
+    <MetadataFile FileName="AdminReport12.xsd" MetadataType="Schema" ID="cb9bb6fc-029e-4eaa-8018-2b18590c8406" SourceId="1" SourceUrl="http://localhost:54727/wcf-fssai/AdminReport.svc?xsd=xsd0" />
+    <MetadataFile FileName="AdminReport13.xsd" MetadataType="Schema" ID="7c96f423-20f3-43cf-9e9b-e932e0c7cb13" SourceId="1" SourceUrl="http://localhost:54727/wcf-fssai/AdminReport.svc?xsd=xsd4" />
+    <MetadataFile FileName="AdminReport3.disco" MetadataType="Disco" ID="c7f2a78d-3c00-4b88-9965-b2b788536133" SourceId="1" SourceUrl="http://localhost:54727/wcf-fssai/AdminReport.svc?disco" />
+    <MetadataFile FileName="AdminReport3.wsdl" MetadataType="Wsdl" ID="47d8cc6e-7f83-4320-9d97-d1e41b122bd4" SourceId="1" SourceUrl="http://localhost:54727/wcf-fssai/AdminReport.svc?wsdl" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

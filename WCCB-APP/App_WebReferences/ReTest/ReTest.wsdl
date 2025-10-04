@@ -1,0 +1,876 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="ReTest" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://localhost:50503/ReTest.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://localhost:50503/ReTest.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://localhost:50503/ReTest.svc?xsd=xsd2" />
+      <xsd:import schemaLocation="http://localhost:50503/ReTest.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IReTest_DoWork_InputMessage">
+    <wsdl:part name="parameters" element="tns:DoWork" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_DoWork_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DoWorkResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_ApplyForReTest_InputMessage">
+    <wsdl:part name="parameters" element="tns:ApplyForReTest" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_ApplyForReTest_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ApplyForReTestResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_BindNewReTestCase_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindNewReTestCase" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_BindNewReTestCase_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindNewReTestCaseResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_UpdateAO_Approval_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateAO_Approval" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_UpdateAO_Approval_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateAO_ApprovalResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_BindReTestCase_forPayment_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindReTestCase_forPayment" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_BindReTestCase_forPayment_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindReTestCase_forPaymentResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_Insert_PaymentViaDD_details_InputMessage">
+    <wsdl:part name="parameters" element="tns:Insert_PaymentViaDD_details" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_Insert_PaymentViaDD_details_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Insert_PaymentViaDD_detailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_Update_PaymentViaDD_details_InputMessage">
+    <wsdl:part name="parameters" element="tns:Update_PaymentViaDD_details" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_Update_PaymentViaDD_details_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Update_PaymentViaDD_detailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_BindReTestCase_forPaymentApproval_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindReTestCase_forPaymentApproval" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_BindReTestCase_forPaymentApproval_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindReTestCase_forPaymentApprovalResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_BindApplicationForDraftPaymentDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplicationForDraftPaymentDetails" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_BindApplicationForDraftPaymentDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindApplicationForDraftPaymentDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_ApprovedDraftPayment_InputMessage">
+    <wsdl:part name="parameters" element="tns:ApprovedDraftPayment" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_ApprovedDraftPayment_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ApprovedDraftPaymentResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_ClarifyDraftPayment_InputMessage">
+    <wsdl:part name="parameters" element="tns:ClarifyDraftPayment" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_ClarifyDraftPayment_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ClarifyDraftPaymentResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_RejectDraftPayment_InputMessage">
+    <wsdl:part name="parameters" element="tns:RejectDraftPayment" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_RejectDraftPayment_OutputMessage">
+    <wsdl:part name="parameters" element="tns:RejectDraftPaymentResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_BindSample_forForwarding_toLab_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindSample_forForwarding_toLab" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_BindSample_forForwarding_toLab_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindSample_forForwarding_toLabResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_BindSample_Details_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindSample_Details" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_BindSample_Details_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindSample_DetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_ForwardSampletoLab_InputMessage">
+    <wsdl:part name="parameters" element="tns:ForwardSampletoLab" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_ForwardSampletoLab_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ForwardSampletoLabResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_BindaApplicationsInLab_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindaApplicationsInLab" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_BindaApplicationsInLab_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindaApplicationsInLabResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_BindSample_DetailsForAckn_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindSample_DetailsForAckn" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_BindSample_DetailsForAckn_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindSample_DetailsForAcknResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_InsertSampleAck_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertSampleAck" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_InsertSampleAck_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertSampleAckResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_BindPendingResults_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindPendingResults" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_BindPendingResults_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindPendingResultsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_BindPendingResults1_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindPendingResults1" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_BindPendingResults1_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindPendingResults1Response" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_BindTestToPerform_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindTestToPerform" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_BindTestToPerform_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindTestToPerformResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_InsertFileName_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertFileName" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_InsertFileName_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertFileNameResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_InsertResultFinal_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertResultFinal" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_InsertResultFinal_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertResultFinalResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_BindSample_forIssue_ofNOC_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindSample_forIssue_ofNOC" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_BindSample_forIssue_ofNOC_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindSample_forIssue_ofNOCResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_BindNOCForm_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindNOCForm" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_BindNOCForm_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindNOCFormResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_IssueNOC_InputMessage">
+    <wsdl:part name="parameters" element="tns:IssueNOC" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_IssueNOC_OutputMessage">
+    <wsdl:part name="parameters" element="tns:IssueNOCResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_BindNOCCerificate_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindNOCCerificate" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_BindNOCCerificate_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindNOCCerificateResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_Bind_Issued_NOC_InputMessage">
+    <wsdl:part name="parameters" element="tns:Bind_Issued_NOC" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_Bind_Issued_NOC_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Bind_Issued_NOCResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_Bind_Rejected_NOC_InputMessage">
+    <wsdl:part name="parameters" element="tns:Bind_Rejected_NOC" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_Bind_Rejected_NOC_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Bind_Rejected_NOCResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_ReTest_InserParameter_InputMessage">
+    <wsdl:part name="parameters" element="tns:ReTest_InserParameter" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_ReTest_InserParameter_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ReTest_InserParameterResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_ReTest_GetTestedPara_InputMessage">
+    <wsdl:part name="parameters" element="tns:ReTest_GetTestedPara" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_ReTest_GetTestedPara_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ReTest_GetTestedParaResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_ReTest_DelTestPara_InputMessage">
+    <wsdl:part name="parameters" element="tns:ReTest_DelTestPara" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_ReTest_DelTestPara_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ReTest_DelTestParaResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_BindPaymentDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindPaymentDetails" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_BindPaymentDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindPaymentDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_ReTestBindAllTestedForUploadFile_InputMessage">
+    <wsdl:part name="parameters" element="tns:ReTestBindAllTestedForUploadFile" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_ReTestBindAllTestedForUploadFile_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ReTestBindAllTestedForUploadFileResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_Insert_SignedPDFReTest_InputMessage">
+    <wsdl:part name="parameters" element="tns:Insert_SignedPDFReTest" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_Insert_SignedPDFReTest_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Insert_SignedPDFReTestResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_Delele_SignedPDFReTest_InputMessage">
+    <wsdl:part name="parameters" element="tns:Delele_SignedPDFReTest" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_Delele_SignedPDFReTest_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Delele_SignedPDFReTestResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_ReTestBindAllDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:ReTestBindAllDetails" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_ReTestBindAllDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ReTestBindAllDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_ReTestBindChemTestedDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:ReTestBindChemTestedDetails" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_ReTestBindChemTestedDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ReTestBindChemTestedDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_ReTestBindBioTestedDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:ReTestBindBioTestedDetails" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_ReTestBindBioTestedDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ReTestBindBioTestedDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_BindPendingResults1_Retest_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindPendingResults1_Retest" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_BindPendingResults1_Retest_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindPendingResults1_RetestResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_BindSampleListSubmittedToLab_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindSampleListSubmittedToLab" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_BindSampleListSubmittedToLab_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindSampleListSubmittedToLabResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_BindSampleListSubmittedToLabSearch_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindSampleListSubmittedToLabSearch" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_BindSampleListSubmittedToLabSearch_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindSampleListSubmittedToLabSearchResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_RetestBinSampleDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:RetestBinSampleDetails" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_RetestBinSampleDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:RetestBinSampleDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_InsertPayment_Retest_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertPayment_Retest" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_InsertPayment_Retest_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertPayment_RetestResponse" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_CheckPaymentTimeStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckPaymentTimeStatus" />
+  </wsdl:message>
+  <wsdl:message name="IReTest_CheckPaymentTimeStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckPaymentTimeStatusResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IReTest">
+    <wsdl:operation name="DoWork">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/DoWork" message="tns:IReTest_DoWork_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/DoWorkResponse" message="tns:IReTest_DoWork_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ApplyForReTest">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/ApplyForReTest" message="tns:IReTest_ApplyForReTest_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/ApplyForReTestResponse" message="tns:IReTest_ApplyForReTest_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindNewReTestCase">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/BindNewReTestCase" message="tns:IReTest_BindNewReTestCase_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/BindNewReTestCaseResponse" message="tns:IReTest_BindNewReTestCase_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateAO_Approval">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/UpdateAO_Approval" message="tns:IReTest_UpdateAO_Approval_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/UpdateAO_ApprovalResponse" message="tns:IReTest_UpdateAO_Approval_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindReTestCase_forPayment">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/BindReTestCase_forPayment" message="tns:IReTest_BindReTestCase_forPayment_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/BindReTestCase_forPaymentResponse" message="tns:IReTest_BindReTestCase_forPayment_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Insert_PaymentViaDD_details">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/Insert_PaymentViaDD_details" message="tns:IReTest_Insert_PaymentViaDD_details_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/Insert_PaymentViaDD_detailsResponse" message="tns:IReTest_Insert_PaymentViaDD_details_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Update_PaymentViaDD_details">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/Update_PaymentViaDD_details" message="tns:IReTest_Update_PaymentViaDD_details_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/Update_PaymentViaDD_detailsResponse" message="tns:IReTest_Update_PaymentViaDD_details_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindReTestCase_forPaymentApproval">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/BindReTestCase_forPaymentApproval" message="tns:IReTest_BindReTestCase_forPaymentApproval_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/BindReTestCase_forPaymentApprovalResponse" message="tns:IReTest_BindReTestCase_forPaymentApproval_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindApplicationForDraftPaymentDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/BindApplicationForDraftPaymentDetails" message="tns:IReTest_BindApplicationForDraftPaymentDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/BindApplicationForDraftPaymentDetailsResponse" message="tns:IReTest_BindApplicationForDraftPaymentDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ApprovedDraftPayment">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/ApprovedDraftPayment" message="tns:IReTest_ApprovedDraftPayment_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/ApprovedDraftPaymentResponse" message="tns:IReTest_ApprovedDraftPayment_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ClarifyDraftPayment">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/ClarifyDraftPayment" message="tns:IReTest_ClarifyDraftPayment_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/ClarifyDraftPaymentResponse" message="tns:IReTest_ClarifyDraftPayment_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="RejectDraftPayment">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/RejectDraftPayment" message="tns:IReTest_RejectDraftPayment_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/RejectDraftPaymentResponse" message="tns:IReTest_RejectDraftPayment_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindSample_forForwarding_toLab">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/BindSample_forForwarding_toLab" message="tns:IReTest_BindSample_forForwarding_toLab_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/BindSample_forForwarding_toLabResponse" message="tns:IReTest_BindSample_forForwarding_toLab_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindSample_Details">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/BindSample_Details" message="tns:IReTest_BindSample_Details_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/BindSample_DetailsResponse" message="tns:IReTest_BindSample_Details_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ForwardSampletoLab">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/ForwardSampletoLab" message="tns:IReTest_ForwardSampletoLab_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/ForwardSampletoLabResponse" message="tns:IReTest_ForwardSampletoLab_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindaApplicationsInLab">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/BindaApplicationsInLab" message="tns:IReTest_BindaApplicationsInLab_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/BindaApplicationsInLabResponse" message="tns:IReTest_BindaApplicationsInLab_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindSample_DetailsForAckn">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/BindSample_DetailsForAckn" message="tns:IReTest_BindSample_DetailsForAckn_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/BindSample_DetailsForAcknResponse" message="tns:IReTest_BindSample_DetailsForAckn_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertSampleAck">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/InsertSampleAck" message="tns:IReTest_InsertSampleAck_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/InsertSampleAckResponse" message="tns:IReTest_InsertSampleAck_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindPendingResults">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/BindPendingResults" message="tns:IReTest_BindPendingResults_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/BindPendingResultsResponse" message="tns:IReTest_BindPendingResults_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindPendingResults1">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/BindPendingResults1" message="tns:IReTest_BindPendingResults1_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/BindPendingResults1Response" message="tns:IReTest_BindPendingResults1_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindTestToPerform">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/BindTestToPerform" message="tns:IReTest_BindTestToPerform_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/BindTestToPerformResponse" message="tns:IReTest_BindTestToPerform_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertFileName">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/InsertFileName" message="tns:IReTest_InsertFileName_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/InsertFileNameResponse" message="tns:IReTest_InsertFileName_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertResultFinal">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/InsertResultFinal" message="tns:IReTest_InsertResultFinal_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/InsertResultFinalResponse" message="tns:IReTest_InsertResultFinal_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindSample_forIssue_ofNOC">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/BindSample_forIssue_ofNOC" message="tns:IReTest_BindSample_forIssue_ofNOC_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/BindSample_forIssue_ofNOCResponse" message="tns:IReTest_BindSample_forIssue_ofNOC_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindNOCForm">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/BindNOCForm" message="tns:IReTest_BindNOCForm_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/BindNOCFormResponse" message="tns:IReTest_BindNOCForm_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="IssueNOC">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/IssueNOC" message="tns:IReTest_IssueNOC_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/IssueNOCResponse" message="tns:IReTest_IssueNOC_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindNOCCerificate">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/BindNOCCerificate" message="tns:IReTest_BindNOCCerificate_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/BindNOCCerificateResponse" message="tns:IReTest_BindNOCCerificate_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Bind_Issued_NOC">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/Bind_Issued_NOC" message="tns:IReTest_Bind_Issued_NOC_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/Bind_Issued_NOCResponse" message="tns:IReTest_Bind_Issued_NOC_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Bind_Rejected_NOC">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/Bind_Rejected_NOC" message="tns:IReTest_Bind_Rejected_NOC_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/Bind_Rejected_NOCResponse" message="tns:IReTest_Bind_Rejected_NOC_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ReTest_InserParameter">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/ReTest_InserParameter" message="tns:IReTest_ReTest_InserParameter_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/ReTest_InserParameterResponse" message="tns:IReTest_ReTest_InserParameter_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ReTest_GetTestedPara">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/ReTest_GetTestedPara" message="tns:IReTest_ReTest_GetTestedPara_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/ReTest_GetTestedParaResponse" message="tns:IReTest_ReTest_GetTestedPara_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ReTest_DelTestPara">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/ReTest_DelTestPara" message="tns:IReTest_ReTest_DelTestPara_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/ReTest_DelTestParaResponse" message="tns:IReTest_ReTest_DelTestPara_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindPaymentDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/BindPaymentDetails" message="tns:IReTest_BindPaymentDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/BindPaymentDetailsResponse" message="tns:IReTest_BindPaymentDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ReTestBindAllTestedForUploadFile">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/ReTestBindAllTestedForUploadFile" message="tns:IReTest_ReTestBindAllTestedForUploadFile_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/ReTestBindAllTestedForUploadFileResponse" message="tns:IReTest_ReTestBindAllTestedForUploadFile_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Insert_SignedPDFReTest">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/Insert_SignedPDFReTest" message="tns:IReTest_Insert_SignedPDFReTest_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/Insert_SignedPDFReTestResponse" message="tns:IReTest_Insert_SignedPDFReTest_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Delele_SignedPDFReTest">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/Delele_SignedPDFReTest" message="tns:IReTest_Delele_SignedPDFReTest_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/Delele_SignedPDFReTestResponse" message="tns:IReTest_Delele_SignedPDFReTest_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ReTestBindAllDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/ReTestBindAllDetails" message="tns:IReTest_ReTestBindAllDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/ReTestBindAllDetailsResponse" message="tns:IReTest_ReTestBindAllDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ReTestBindChemTestedDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/ReTestBindChemTestedDetails" message="tns:IReTest_ReTestBindChemTestedDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/ReTestBindChemTestedDetailsResponse" message="tns:IReTest_ReTestBindChemTestedDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ReTestBindBioTestedDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/ReTestBindBioTestedDetails" message="tns:IReTest_ReTestBindBioTestedDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/ReTestBindBioTestedDetailsResponse" message="tns:IReTest_ReTestBindBioTestedDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindPendingResults1_Retest">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/BindPendingResults1_Retest" message="tns:IReTest_BindPendingResults1_Retest_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/BindPendingResults1_RetestResponse" message="tns:IReTest_BindPendingResults1_Retest_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindSampleListSubmittedToLab">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/BindSampleListSubmittedToLab" message="tns:IReTest_BindSampleListSubmittedToLab_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/BindSampleListSubmittedToLabResponse" message="tns:IReTest_BindSampleListSubmittedToLab_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindSampleListSubmittedToLabSearch">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/BindSampleListSubmittedToLabSearch" message="tns:IReTest_BindSampleListSubmittedToLabSearch_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/BindSampleListSubmittedToLabSearchResponse" message="tns:IReTest_BindSampleListSubmittedToLabSearch_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="RetestBinSampleDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/RetestBinSampleDetails" message="tns:IReTest_RetestBinSampleDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/RetestBinSampleDetailsResponse" message="tns:IReTest_RetestBinSampleDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertPayment_Retest">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/InsertPayment_Retest" message="tns:IReTest_InsertPayment_Retest_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/InsertPayment_RetestResponse" message="tns:IReTest_InsertPayment_Retest_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckPaymentTimeStatus">
+      <wsdl:input wsaw:Action="http://tempuri.org/IReTest/CheckPaymentTimeStatus" message="tns:IReTest_CheckPaymentTimeStatus_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IReTest/CheckPaymentTimeStatusResponse" message="tns:IReTest_CheckPaymentTimeStatus_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_IReTest" type="tns:IReTest">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="DoWork">
+      <soap:operation soapAction="http://tempuri.org/IReTest/DoWork" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ApplyForReTest">
+      <soap:operation soapAction="http://tempuri.org/IReTest/ApplyForReTest" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindNewReTestCase">
+      <soap:operation soapAction="http://tempuri.org/IReTest/BindNewReTestCase" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateAO_Approval">
+      <soap:operation soapAction="http://tempuri.org/IReTest/UpdateAO_Approval" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindReTestCase_forPayment">
+      <soap:operation soapAction="http://tempuri.org/IReTest/BindReTestCase_forPayment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Insert_PaymentViaDD_details">
+      <soap:operation soapAction="http://tempuri.org/IReTest/Insert_PaymentViaDD_details" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Update_PaymentViaDD_details">
+      <soap:operation soapAction="http://tempuri.org/IReTest/Update_PaymentViaDD_details" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindReTestCase_forPaymentApproval">
+      <soap:operation soapAction="http://tempuri.org/IReTest/BindReTestCase_forPaymentApproval" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindApplicationForDraftPaymentDetails">
+      <soap:operation soapAction="http://tempuri.org/IReTest/BindApplicationForDraftPaymentDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ApprovedDraftPayment">
+      <soap:operation soapAction="http://tempuri.org/IReTest/ApprovedDraftPayment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ClarifyDraftPayment">
+      <soap:operation soapAction="http://tempuri.org/IReTest/ClarifyDraftPayment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RejectDraftPayment">
+      <soap:operation soapAction="http://tempuri.org/IReTest/RejectDraftPayment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindSample_forForwarding_toLab">
+      <soap:operation soapAction="http://tempuri.org/IReTest/BindSample_forForwarding_toLab" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindSample_Details">
+      <soap:operation soapAction="http://tempuri.org/IReTest/BindSample_Details" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ForwardSampletoLab">
+      <soap:operation soapAction="http://tempuri.org/IReTest/ForwardSampletoLab" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindaApplicationsInLab">
+      <soap:operation soapAction="http://tempuri.org/IReTest/BindaApplicationsInLab" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindSample_DetailsForAckn">
+      <soap:operation soapAction="http://tempuri.org/IReTest/BindSample_DetailsForAckn" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertSampleAck">
+      <soap:operation soapAction="http://tempuri.org/IReTest/InsertSampleAck" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindPendingResults">
+      <soap:operation soapAction="http://tempuri.org/IReTest/BindPendingResults" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindPendingResults1">
+      <soap:operation soapAction="http://tempuri.org/IReTest/BindPendingResults1" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindTestToPerform">
+      <soap:operation soapAction="http://tempuri.org/IReTest/BindTestToPerform" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertFileName">
+      <soap:operation soapAction="http://tempuri.org/IReTest/InsertFileName" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertResultFinal">
+      <soap:operation soapAction="http://tempuri.org/IReTest/InsertResultFinal" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindSample_forIssue_ofNOC">
+      <soap:operation soapAction="http://tempuri.org/IReTest/BindSample_forIssue_ofNOC" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindNOCForm">
+      <soap:operation soapAction="http://tempuri.org/IReTest/BindNOCForm" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IssueNOC">
+      <soap:operation soapAction="http://tempuri.org/IReTest/IssueNOC" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindNOCCerificate">
+      <soap:operation soapAction="http://tempuri.org/IReTest/BindNOCCerificate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Bind_Issued_NOC">
+      <soap:operation soapAction="http://tempuri.org/IReTest/Bind_Issued_NOC" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Bind_Rejected_NOC">
+      <soap:operation soapAction="http://tempuri.org/IReTest/Bind_Rejected_NOC" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReTest_InserParameter">
+      <soap:operation soapAction="http://tempuri.org/IReTest/ReTest_InserParameter" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReTest_GetTestedPara">
+      <soap:operation soapAction="http://tempuri.org/IReTest/ReTest_GetTestedPara" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReTest_DelTestPara">
+      <soap:operation soapAction="http://tempuri.org/IReTest/ReTest_DelTestPara" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindPaymentDetails">
+      <soap:operation soapAction="http://tempuri.org/IReTest/BindPaymentDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReTestBindAllTestedForUploadFile">
+      <soap:operation soapAction="http://tempuri.org/IReTest/ReTestBindAllTestedForUploadFile" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Insert_SignedPDFReTest">
+      <soap:operation soapAction="http://tempuri.org/IReTest/Insert_SignedPDFReTest" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Delele_SignedPDFReTest">
+      <soap:operation soapAction="http://tempuri.org/IReTest/Delele_SignedPDFReTest" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReTestBindAllDetails">
+      <soap:operation soapAction="http://tempuri.org/IReTest/ReTestBindAllDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReTestBindChemTestedDetails">
+      <soap:operation soapAction="http://tempuri.org/IReTest/ReTestBindChemTestedDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReTestBindBioTestedDetails">
+      <soap:operation soapAction="http://tempuri.org/IReTest/ReTestBindBioTestedDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindPendingResults1_Retest">
+      <soap:operation soapAction="http://tempuri.org/IReTest/BindPendingResults1_Retest" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindSampleListSubmittedToLab">
+      <soap:operation soapAction="http://tempuri.org/IReTest/BindSampleListSubmittedToLab" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindSampleListSubmittedToLabSearch">
+      <soap:operation soapAction="http://tempuri.org/IReTest/BindSampleListSubmittedToLabSearch" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetestBinSampleDetails">
+      <soap:operation soapAction="http://tempuri.org/IReTest/RetestBinSampleDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertPayment_Retest">
+      <soap:operation soapAction="http://tempuri.org/IReTest/InsertPayment_Retest" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckPaymentTimeStatus">
+      <soap:operation soapAction="http://tempuri.org/IReTest/CheckPaymentTimeStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="ReTest">
+    <wsdl:port name="BasicHttpBinding_IReTest" binding="tns:BasicHttpBinding_IReTest">
+      <soap:address location="http://localhost:50503/ReTest.svc" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

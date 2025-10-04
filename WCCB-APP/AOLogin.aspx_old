@@ -1,0 +1,534 @@
+<%@ Page Title="" Language="C#" MasterPageFile="~/Site.master" AutoEventWireup="true"
+    CodeFile="AOLogin.aspx.cs" Inherits="AOLogin" %>
+
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="cc1" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="Server">
+    <asp:ScriptManager runat="server" ID="scrmgr">
+    </asp:ScriptManager>
+    <div style="margin-top: -15px;">
+        <table width="100%" cellpadding="5" cellspacing="5">
+            <tr>
+                <td align="left" style="width: 630px; height: 315px;">
+                    <div id="cyclewrap" style="margin-left: -5px;">
+                        <div id="cycleimages" style="border: 2px solid #DDDDDD;">
+                            <%--<img height="315" width="630" alt="" src="slider/images/1.gif" />--%>
+                            <img height="315" width="630" alt="" src="slider/images/3.jpg" />
+                            <img height="315" width="630" alt="" src="slider/images/5.jpg" />
+                        </div>
+                        <div id="cyclewrapnav">
+                            &nbsp;</div>
+                    </div>
+
+                    <script type="text/javascript">
+                        jQuery(document).ready(function() {
+                            if (jQuery('#cycleimages').length > 0) {
+                                jQuery('#cycleimages').cycle({
+                                    fx: 'scrollHorz',
+                                    speed: 750,
+                                    timeout: 4000,
+                                    randomizeEffects: false,
+                                    easing: 'easeOutCubic',
+                                    next: '.cyclenext',
+                                    prev: '.cycleprev',
+                                    pager: '#cyclewrapnav',
+                                    cleartypeNoBg: true
+                                });
+                            }
+                        });
+                    </script>
+
+                </td>
+                <td style="width: 24%;">
+                    <div align="right" style="margin-top: -10px;">
+                        <div align="left" style="width: 100%;">
+                            <h2>
+                                Login
+                            </h2>
+                            Please enter your username and password.
+                            <br />
+                            <%--<asp:LinkButton ID="RegisterLinkButton" ForeColor="#3B5998" Font-Bold="true" runat="server"
+                                OnClick="RegisterLinkButton_Click">Sign UP (Custom House Agent)</asp:LinkButton>
+                            <br />
+                            <asp:LinkButton ID="LinkButton1" ForeColor="#3B5998" Font-Bold="true" runat="server"
+                                OnClick="LinkButton1_Click">Sign UP (Importer)</asp:LinkButton>--%>
+                        </div>
+                        <div class="accountInfo" align="left">
+                            <fieldset runat="server" id="fld" class="login">
+                                <legend>Account Information</legend>
+                                <asp:Label ID="Label1" runat="server">Username</asp:Label>
+                                <asp:TextBox ID="txtUserid" TabIndex="1" Font-Names="tahoma" Font-Bold="true" runat="server"
+                                    ToolTip="User Name is required." CssClass="textEntry"></asp:TextBox><br />
+                                <asp:RequiredFieldValidator ID="UserNameRequired" ForeColor="#FF3399" runat="server"
+                                    ControlToValidate="txtUserid" CssClass="failureNotification" Display="Dynamic"
+                                    ErrorMessage="User Name is required." ValidationGroup="LoginUserValidationGroup"></asp:RequiredFieldValidator>
+                                <br />
+                                <asp:Label ID="PasswordLabel" runat="server">Password</asp:Label>
+                                <asp:TextBox ID="txtpwd" TabIndex="2" runat="server" ToolTip="Password is required."
+                                    CssClass="passwordEntry" TextMode="Password" onpaste="return false"></asp:TextBox><br />
+                                <asp:RequiredFieldValidator ID="PasswordRequired" ForeColor="#FF3399" runat="server"
+                                    ControlToValidate="txtpwd" CssClass="failureNotification" Display="Dynamic" ErrorMessage="Password is required."
+                                    ValidationGroup="LoginUserValidationGroup"></asp:RequiredFieldValidator>
+                                <br />
+                                <div align="center" runat="server" id="LoginFailed" visible="false" style="border: 1px solid #FF3399;
+                                    height: 15px; background-color: #FFCCFF; font-family: Tahoma; font-size: smaller;
+                                    font-weight: bold; color: #CC0066;">
+                                    Invalid Username or Password !!!
+                                </div>
+                                <div id="tblCatcha" runat="server" align="center">
+                                    <table cellpadding="1" cellspacing="2" style="border: thin dashed #C0C0C0;">
+                                        <tr>
+                                            <td align="left" style="width: 249px">
+                                                Enter the correct password above and type<br />
+                                                the characters you see in the picture below.
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td align="center" valign="top" style="width: 249px">
+                                                <img id="chapthca" runat="server" alt="Captcha" src="~/JpegImage.aspx" />
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="2" style="width: 249px">
+                                                <asp:TextBox ID="txtCaptcha" runat="server"></asp:TextBox>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="2" style="width: 249px">
+                                                <font color="red">Enter the letters as they are shown in
+                                                    <br />
+                                                    the image above </font>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                                <br />
+                                <asp:LinkButton ID="LinkButton2" ForeColor="#3B5998" Font-Bold="true" runat="server"
+                                    OnClick="LinkButton2_Click">Forgot Password?</asp:LinkButton>
+                                <p class="submitButton">
+                                    <input id="wrongCount" type="hidden" value="0" runat="server" />
+                                    <asp:Button ID="LoginButton" TabIndex="3" CssClass="button" runat="server" CommandName="Login"
+                                        OnClientClick="return convertTomd5();" Text="Sign In" ValidationGroup="LoginUserValidationGroup"
+                                        OnClick="LoginButton_Click" />
+                                    <input id="fssai" runat="server" type="hidden" />
+                                    <input type="hidden" name="challenge" value="$$CHALLENGE" />
+                                </p>
+                            </fieldset>
+                        </div>
+                           <div align="left">
+                            <asp:Label ID="LinkButton3" runat="server" ForeColor="#3B5998" Font-Bold="true"  >New User ?</asp:Label>
+                           <br />
+                            <asp:LinkButton ID="LinkButton4" ForeColor="#3B5998" Font-Bold="true" runat="server"
+                                OnClick="RegisterLinkButton_Click">Sign UP (Custom House Agent)</asp:LinkButton>
+                            <br />
+                            <asp:LinkButton ID="LinkButton5" ForeColor="#3B5998" Font-Bold="true" runat="server"
+                                OnClick="LinkButton1_Click">Sign UP (Importer)</asp:LinkButton>
+
+                        </div>
+                    </div>
+                </td>
+            </tr>
+ 	    
+	<tr style="width: 950px;">
+                <td colspan="2">
+ 		<table id="Table1" runat="server" cellpadding="0" cellspacing="0" style="border-style: none;
+                    border-color: inherit; border-width: 0px; float: right;" width="100%" >
+		 
+
+                 <%--<tr>
+                       <td class="style5" align="center" colspan="2" style="color: Red;font-size:9pt;">
+                           
+			   Reminder for CHA/Importer: If you have outstanding payments towards Food Import Clearance System (due to the <br /> hike in service tax and the implementation of Swachh Bharat Cess) please make the payment in full latest by May 9, 2016.<br/> Defaulters will be barred from FICS. 
+			   <br /><br />
+                        </td>
+                    </tr>--%>
+
+
+                    <tr>
+                       <td class="style5" align="center" colspan="2" style="color: Red;font-size:9pt;">
+                           
+			   <b>Lab testing fee has been revised from Jun 10, 2016. Please <a href="pdf/order_testing_charge_10_06_2016.pdf" target="_blank">
+                                    click here</a> for revised rates.</b>
+                          
+                                                                
+			   <br /><br />
+                        </td>
+                    </tr>
+
+
+
+                    <tr>
+                       <td class="style5" align="center" colspan="2" marque>
+                               
+                           <marquee behavior="alternate" scrolldelay="200"><span style="color: Red;font-size:10pt;" align="center"><b> 
+			   In the revised scheme of things, the Importer/CHA will only be required to upload supporting documents and any clarifications.<br/>Direct filing of Applications is disabled now. All fresh filings shall be accepted from Single Window only.</b></span> 
+			   </marquee> 
+                        </td>
+                    </tr>
+
+                  <%--  <tr>
+                       <td class="style5" align="center" colspan="2" marque>
+                               
+                           <marquee behavior="alternate" scrolldelay="200"><span style="color: Green;font-size:12pt;" align="center"><b> 
+			   Food Import Clearance System (FICS) will be under maintenance from 07:00 PM to 10:00 PM on 26/09/2016.<br /> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Inconvenience is highly regretted.</b></span> 
+			   </marquee> 
+                        </td>
+                    </tr>
+                    <tr>
+                       <td class="style5" align="center" colspan="2">
+                           <span style="color: Red;font-size:9.5pt;" align="center"> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+			   SMS alerts are suspended due to technical reasons and will resume shortly. Inconvenience caused is regretted.</span> 
+			    
+                        </td>
+                    </tr>--%>
+             <%-- <tr>
+                       <td class="style5" colspan="2">
+                           <span style="color: Red;font-size:9.5pt;" align="right"> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+			   As per the <a href="http://fssai.gov.in/Portals/0/Pdf/Affidavit_Self_Declaration_Import.pdf" target="_blank"  style="text-decoration:underline; ">Government Notification</a> dated 27.3.2015, w.e.f 1st April the FBO need not submit the Affidavit but can submit the Self Declaration Undertaking <br /> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;along with application wherever required.</span> 
+			   
+                        </td>
+                    </tr>--%>
+                </table>
+		</td>
+	    </tr>
+              <%--<tr style="width: 950px;">
+                <td colspan="2">
+                  <table id="Table2" runat="server" cellpadding="0" cellspacing="0" style="border-style: none;
+                    border-color: inherit; border-width: 0px; float: right;" width="100%">
+                    <tr>
+                       <td class="style5" align="center" colspan="2" marque>
+                                <!--<marquee behavior="alternate" scrolldelay="200"><span style="color: Red;font-size:10pt;" align="center"><b> 
+			   W.e.f 1<sup>st</sup> of April 2014, FSSAI will only be accepting payments through Credit Card/Debit Card/Net Banking for Import Clearance through FICS only.<br /> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</b></span> 
+			   </marquee> -->
+                           <marquee behavior="alternate" scrolldelay="200"><span style="color: Red;font-size:10pt;" align="center"><b> 
+			   Food Import Clearance System (FICS) will be under maintenance from 07:00 PM to 11:00 PM on 05/02/2015.<br /> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Inconvenience is highly regretted.</b></span> 
+			   </marquee> 
+                        </td>
+                    </tr>
+		  </tr>
+              <tr style="width: 950px;">
+                <td colspan="2">
+                  <table id="Table2" runat="server" cellpadding="0" cellspacing="0" style="border-style: none;
+                    border-color: inherit; border-width: 0px; float: right;" width="100%">
+                    <tr>
+                       <td  align="center" colspan="2" marque>
+                                <marquee behavior="alternate" scrolldelay="200"><span style="color: Red;font-size:10pt;" align="center"> 
+			 <span style="color: Red;font-size:10pt;" align="center"> Pre Arrival Document Scheme is now active in FICS. Pl read the user manual and scheme related document in <br />the CHA/Importer Updates section below for more details. FAQs are also available below for your understanding.</span>
+			   </marquee>
+                           
+                        </td>
+                    </tr>--%>
+		 
+                </table>
+                </td>
+	    </tr>
+                </table>
+                </td>
+	    </tr>
+		
+          <tr style="width: 950px;">
+                <td colspan="2" style="margin-left: 0px; margin-top: 0px; background-image: url(slider/images/bg.png);
+                    background-repeat: repeat-x;">
+                    <table width="930px" border="0" cellspacing="0" cellpadding="0">
+                        <tr>
+                            <td colspan="2" class="abthd style2" style="line-height: 25px; font-size: 14px; width: 950px;">
+                                CHA / Importer Updates
+                            </td>
+                        </tr>
+                        <tr>
+                            <td valign="top">
+                                <table width="480" border="0" cellspacing="0" cellpadding="0">
+                                   <%-- <tr>
+                                        <td>
+<ul>
+                                            <li><asp:LinkButton ID="btnshow" runat="server" Text="Labelling Requirements as per FSS Regulation(s) 2011"
+                                                OnClick="btnshow_Click" Font-Size="Small"></asp:LinkButton></li></ul>
+                                            <asp:Panel ID="popUpPanel" Height="490px" Width="450px" runat="server" Style="cursor: move;
+                                                background-color: #3B5998; border: solid 1px Gray; display: none; overflow: auto;
+                                                text-align: center;">
+                                                <div id="lablingRag" style="background-color: Blue; color: White;">
+                                                    <table width="450px" border="0px" cellpadding="0" cellspacing="0" bgcolor="#3B5998">
+                                                        <tr>
+                                                            <td align="right" style="width: 80%;">
+                                                                <table width="430px">
+                                                                    <tr>
+                                                                        <td align="left">
+                                                                            1. The Labelling Language should be English as per FSS Regulation 2011.
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td align="left">
+                                                                            2. The name, trade name or description of food contained in the package.
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td align="left">
+                                                                            3. The name of the ingredients used in the product in descending order of their
+                                                                            composition weight or volume as the case may be.
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td align="left">
+                                                                            4. Declaration of "Vegetarian" or "Non-Vegetarian" by affixing symbol of "Vegetarian"
+                                                                            or "Non-Vegetarian".
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td align="left">
+                                                                            5. The name and complete address of the manufacturer and manufacturing unit.
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td align="left">
+                                                                            6. In case where article of food is imported into India, The name and complete address
+                                                                            of the importer in India.
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td align="left">
+                                                                            7. The net weight or number or measure of volume of contents.
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td align="left">
+                                                                            8. Batch number or Lot number or Code number.
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td align="left">
+                                                                            9. The month and year in which the commodity is manufactured or prepared.
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td align="left">
+                                                                            10. Declaration of "Best Before" date on the package.(It can also be expressed in
+                                                                            terms of number of months before the best before date.)
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td align="left">
+                                                                            11. The nutritional information or nutritional facts per 100gm or 100ml of per serving
+                                                                            of the product shall be given in the label.
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td align="left">
+                                                                            12. Vegetable fats are not permitted in the chocolate under FSS regulations 2011.
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td align="center">
+                                                                            <asp:Button ID="btnOk" runat="server" Text="Ok" Width="50px" OnClick="btnOk_Click"
+                                                                                CssClass="button" />
+                                                                        </td>
+                                                                    </tr>
+                                                                </table>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                            </asp:Panel>
+                                            <cc1:ModalPopupExtender ID="Modalpopupextender1" runat="server" BehaviorID="Modalpopupextender1"
+                                                TargetControlID="btnshow" PopupControlID="popUpPanel" OkControlID="btnOk" BackgroundCssClass="modalBackground">
+                                            </cc1:ModalPopupExtender>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div>
+                                                <div id="11" onmouseover="copyspeed=pausespeed" onmouseout="copyspeed=marqueespeed">
+                                                    <div id="22" style="position: relative; width: 550px; text-wrap: normal;">
+                                                        <ul>
+							    <li><a href="pdf/User_Refere_ce_Manual_of_CHA_and_Importer.pdf" target="_blank">
+                                    Download User Manual for CHA / Importer (Updated on 21 May 2014)</a>
+                                                                <img alt="" src="Images/new.gif" /></li><br />
+                                                            <li><a href="pdf/Document_BriefcaseUserManual.pdf" target="_blank">Download User Manual
+                                                                for Document Briefcase</a><img alt="" src="Images/new.gif" /></li><br />
+                                                                 <li><a href="pdf/Document_BriefcaseUserManual.pdf" target="_blank">Download User Manual
+                                                                for License Validity of CHA Process</a><img alt="" src="Images/new.gif" /></li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>--%>
+                                       <tr>
+                                        <td>
+                                            <div>
+                                                <div id="11" onmouseover="copyspeed=pausespeed" onmouseout="copyspeed=marqueespeed">
+                                                    <div id="22" style="position: relative; width: 550px; text-wrap: normal;">
+                                                        <ul>
+                                                            <li><asp:LinkButton ID="btnshow" runat="server" Text="Labelling Requirements as per FSS Regulation(s) 2011"
+                                                OnClick="btnshow_Click" Font-Size="Small"></asp:LinkButton></li><br />
+
+                                                                <asp:Panel ID="popUpPanel" Height="490px" Width="450px" runat="server" Style="cursor: move;
+                                                background-color: #3B5998; border: solid 1px Gray; display: none; overflow: auto;
+                                                text-align: center;">
+                                                <div id="lablingRag" style="background-color: Blue; color: White;">
+                                                    <table width="450px" border="0px" cellpadding="0" cellspacing="0" bgcolor="#3B5998">
+                                                        <tr>
+                                                            <td align="right" style="width: 80%;">
+                                                                <table width="430px">
+                                                                    <tr>
+                                                                        <td align="left">
+                                                                            1. The Labelling Language should be as per FSS Regulation 2011.
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td align="left">
+                                                                            2. The name, trade name or description of food contained in the package.
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td align="left">
+                                                                            3. The name of the ingredients used in the product in descending order of their
+                                                                            composition by weight or volume as the case may be.
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td align="left">
+                                                                            4. Declaration of "Vegetarian" or "Non-Vegetarian" by symbol of "Vegetarian"
+                                                                            or "Non-Vegetarian".
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td align="left">
+                                                                            5. The name and complete address of the manufacturer and manufacturing unit.
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td align="left">
+                                                                            6. In case where article of food is imported into India, The name and complete address
+                                                                            of the importer in India.
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td align="left">
+                                                                            7. The net weight or number or measure of volume of contents.
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td align="left">
+                                                                            8. Batch number or Lot number or Code number.
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td align="left">
+                                                                            9. The month and year in which the commodity is manufactured or packed.
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td align="left">
+                                                                            10. Declaration of "Best Before" date on the package. It can also be expressed in
+                                                                            terms of number of months before the best before date.
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td align="left">
+                                                                            11. The nutritional information or nutritional facts per 100gm or 100ml of per serving
+                                                                            of the product shall be given in the label.
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td align="left">
+                                                                            12. Vegetable fats are not permitted in the chocolate under FSS Regulations 2011.
+                                                                        </td>
+                                                                    </tr>
+
+                                                                        <tr>
+                                                                        <td align="left">
+                                                                            13. For more information on packaging/labelling <a href="http://fssai.gov.in/Portals/0/Pdf/Food%20Safety%20and%20standards%20%28Packaging%20and%20Labelling%29%20regulation,%202011.pdf" style="color:red; font-weight:bold">click here.</a>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td align="center">
+                                                                            <asp:Button ID="btnOk" runat="server" Text="Ok" Width="50px" OnClick="btnOk_Click"
+                                                                                CssClass="button" />
+                                                                        </td>
+                                                                    </tr>
+                                                                </table>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                            </asp:Panel>
+                                                <cc1:ModalPopupExtender ID="Modalpopupextender1" runat="server" BehaviorID="Modalpopupextender1"
+                                                TargetControlID="btnshow" PopupControlID="popUpPanel" OkControlID="btnOk" BackgroundCssClass="modalBackground">
+                                            </cc1:ModalPopupExtender>
+							     <%--<li><a href="pdf/PADS_DETAILS.pdf" target="_blank">Scheme of Pre-Arrival Document Scrutiny (PADS) </a><img alt="" src="Images/new.gif" /></li>
+
+							    <br />
+<li><a href="pdf/faqs_pads.pdf" target="_blank">Download FAQs
+                                                                for Pre-Arrival Document Scrutiny (PADS) </a><img alt="" src="Images/new.gif" /></li>
+
+							    <br />--%>
+<li><a href="pdf/User Reference Manual of FICS for CHA and Importer.pdf" target="_blank">Download User Manual
+                                                                for CHA / Importer</a>
+                                                                </li><br />
+                                                           <%-- <li><a href="pdf/FICSv3_Updatefor_CHA_IMPORTER.pdf" target="_blank">Find out what's
+                                                                new in FICS Version 3 </a>
+                                                                <img alt="" src="Images/new.gif" /></li><br />--%>
+                                                           <%-- <li><a href="pdf/VI_UserManual_forCHA_IMPORTER.pdf" target="_blank">Download User Manual
+                                                                for Visual Inspection New Process</a><img alt="" src="Images/new.gif" /></li><br />--%>
+                                                            <li><a href="pdf/Document_BriefcaseUserManual.pdf" target="_blank">Download User Manual
+                                                                for Document Briefcase</a></li><br />
+                                                            <li><a href="pdf/User Reference Manual_License Validity of CHA.docx" target="_blank">Download User Manual
+                                                                for License Validity of CHA Process</a></li>
+<%--<br />
+                                                             <li><a href="pdf/PADS_USER_MANUAL.pdf" target="_blank">Download User Manual
+                                                                for Pre-Arrival Document Scrutiny (PADS) </a><img alt="" src="Images/new.gif" /></li>--%>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                            <td valign="middle">
+                                <div align="center">
+                                    <img src="slider/images/cont.png" alt=" " width="400" height="183" /></div>
+                            </td>
+                        </tr>
+                    </table>
+
+                </td>
+            </tr>
+        </table>
+        <%--<table>
+            <tr>
+                <td>
+                    <asp:Panel ID="PanelModal" runat="server" Style="cursor: move; background-color: #DDDDDD;
+                        border: solid 1px Gray; color: Black; display: none;">
+                        <table width="450px" height="200px" border="0" bordercolor="gray" cellpadding="0"
+                            cellspacing="0">
+                            <tr>
+                                <td style="font-family: Cambria; text-align: justify; font-size: medium; margin: 7px;
+                                    padding: 7px; font-style: italic; color: #800000; font-weight: bold">
+                                    During the registration process a scanned copy of CHA license in .pdf format and
+                                    any other photo ID proof such as driving license,passport or PAN card in image format
+                                    will be needed for upload, Please be sure to have these two files ready for upload
+                                    before proceeding with registration.
+                                    <br />
+                                    <center>
+                                        Thank You</center>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="center">
+                                    <cc1:OboutButton ID="OboutButton1" runat="server" Text="OK" CssClass="button" OnClick="OboutButton1_Click">
+                                    </cc1:OboutButton>&nbsp;&nbsp;&nbsp;
+                                    <cc1:OboutButton ID="BtnClose" runat="server" Text="Cancel" CssClass="button" OnClick="BtnClose_Click">
+                                    </cc1:OboutButton>
+                                </td>
+                            </tr>
+                        </table>
+                    </asp:Panel>
+                    <cc2:ModalPopupExtender ID="MPE1" runat="server" TargetControlID="PanelModal" PopupControlID="PanelModal"
+                        DropShadow="false" Animations="" RepositionMode="RepositionOnWindowResize" BackgroundCssClass="modalBackground"
+                        Drag="false">
+                    </cc2:ModalPopupExtender>
+                </td>
+            </tr>
+        </table>--%>
+    </div>
+</asp:Content>

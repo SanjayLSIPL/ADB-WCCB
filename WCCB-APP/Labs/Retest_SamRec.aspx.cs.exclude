@@ -1,0 +1,79 @@
+﻿using System;
+using System.Collections;
+using System.Configuration;
+using System.Data;
+using System.Linq;
+using System.Web;
+using System.Web.Security;
+using System.Web.UI;
+using System.Web.UI.HtmlControls;
+using System.Web.UI.WebControls;
+using System.Web.UI.WebControls.WebParts;
+using System.Xml.Linq;
+using ReTest;
+using FSSAI_ImportLogin;
+
+public partial class Labs_Retest_SamRec : System.Web.UI.Page
+{
+    string LabID;
+    protected void Page_Init(object sender, EventArgs e)
+    {
+        ViewStateUserKey = Session.SessionID;
+    }
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        if (Session["LabID"] == null)
+        {
+            Response.Redirect("~/AOLogin.aspx");
+        }
+        else
+        {
+            LabID = Session["LabID"].ToString();
+            BindApplications("Home");
+        }
+    }
+    void BindApplications(string Sender)
+    {
+        ReTestClient Client = new ReTestClient();
+        CommonFunctions CF = new CommonFunctions();
+        FSSAI_ImportLoginClient LGN = new FSSAI_ImportLoginClient();
+
+        try
+        {
+            Client.Open();
+            DataSet ds = Client.BindaApplicationsInLab(LabID);
+            gv_Appication.DataSource = ds;
+            gv_Appication.DataBind();
+            Client.Close();
+        }
+        catch (Exception Ex)
+        {
+            string PageName = System.IO.Path.GetFileName(Request.Path);
+            string Method_name = new System.Diagnostics.StackTrace().GetFrame(0).GetMethod().Name;
+            string ssn = Session["USERTYPE"].ToString();
+            LGN.Open();
+            int a = LGN.ErrorLog(PageName, Method_name, Ex.Message, ssn);
+            LGN.Close();
+
+        }
+
+        finally
+        {
+            CF.WCFProxyHandlingContracts(ref Client);
+            CF.WCFProxyHandlingContracts(ref LGN);
+        }
+
+
+    }
+    protected void lnk_Process_Click(object sender, EventArgs e)
+    {
+        LinkButton lnk = (LinkButton)sender;
+        Label lbl = (Label)lnk.FindControl("lbl_SampleID");
+        Label lbl1 = (Label)lnk.FindControl("lbl_Mode");
+        HiddenField HID = (HiddenField)lnk.FindControl("hid_ConsignmentID");
+        Session["ConsignmentID"] = HID.Value;
+        Session["SampleID"] = lbl.Text;
+        Session["Mode"] = lbl1.Text;
+        Response.Redirect("~/Labs/ReTest_LabTestDetails.aspx?Sender=Home");
+    }
+}

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://localhost:58988/wcf-fssai/AdminReport.svc?xsd=xsd4" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:complexType name="ReportProp">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AOID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="AppStsDtType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="AppSubmitOn" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="AppSubmitType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ApplicationCreateFrmDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ApplicationCreateToDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="BillOfEntry" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CHA_IECode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ConsignSts" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ConsignmentID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Country" nillable="true" type="xs:string" />
+      <xs:element xmlns:q1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="CountryName" nillable="true" type="q1:ArrayOfstring" />
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FlagStatus" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Food_Category" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Food_Country_Origin" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FromDate" nillable="true" type="xs:string" />
+      <xs:element xmlns:q2="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="HSCodes" nillable="true" type="q2:ArrayOfstring" />
+      <xs:element minOccurs="0" name="HsCode_New" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Hscode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IECode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Id" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LabID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Manf_Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Months" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NOCIssueToDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NOCIssuefrmDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NoOfDays" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NocStatus" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PmtType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Port" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="QType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Result" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ToDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Unit" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Year" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ReportProp" nillable="true" type="tns:ReportProp" />
+</xs:schema>

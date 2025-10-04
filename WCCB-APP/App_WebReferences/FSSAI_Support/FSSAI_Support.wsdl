@@ -1,0 +1,496 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="FSSAI_Support" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://localhost:49492/FSSAI_Support.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://localhost:49492/FSSAI_Support.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://localhost:49492/FSSAI_Support.svc?xsd=xsd2" />
+      <xsd:import schemaLocation="http://localhost:49492/FSSAI_Support.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IFSSAI_Support_Search_CHA_List_InputMessage">
+    <wsdl:part name="parameters" element="tns:Search_CHA_List" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_Search_CHA_List_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Search_CHA_ListResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_Search_IMPORTER_List_InputMessage">
+    <wsdl:part name="parameters" element="tns:Search_IMPORTER_List" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_Search_IMPORTER_List_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Search_IMPORTER_ListResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_Bind_CHA_Single_InputMessage">
+    <wsdl:part name="parameters" element="tns:Bind_CHA_Single" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_Bind_CHA_Single_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Bind_CHA_SingleResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_Bind_Port_Active_InputMessage">
+    <wsdl:part name="parameters" element="tns:Bind_Port_Active" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_Bind_Port_Active_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Bind_Port_ActiveResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_Insert_Cha_Port_InputMessage">
+    <wsdl:part name="parameters" element="tns:Insert_Cha_Port" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_Insert_Cha_Port_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Insert_Cha_PortResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_Delete_Cha_Port_InputMessage">
+    <wsdl:part name="parameters" element="tns:Delete_Cha_Port" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_Delete_Cha_Port_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Delete_Cha_PortResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_Update_Cha_Master_Contact_InputMessage">
+    <wsdl:part name="parameters" element="tns:Update_Cha_Master_Contact" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_Update_Cha_Master_Contact_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Update_Cha_Master_ContactResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_Update_Cha_password_InputMessage">
+    <wsdl:part name="parameters" element="tns:Update_Cha_password" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_Update_Cha_password_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Update_Cha_passwordResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_Bind_Importer_Single_InputMessage">
+    <wsdl:part name="parameters" element="tns:Bind_Importer_Single" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_Bind_Importer_Single_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Bind_Importer_SingleResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_Update_Importer_Contact_InputMessage">
+    <wsdl:part name="parameters" element="tns:Update_Importer_Contact" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_Update_Importer_Contact_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Update_Importer_ContactResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_Search_InputMessage">
+    <wsdl:part name="parameters" element="tns:Search" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_Search_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SearchResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_Bind_Importer_Security_InputMessage">
+    <wsdl:part name="parameters" element="tns:Bind_Importer_Security" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_Bind_Importer_Security_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Bind_Importer_SecurityResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_UpdateBasicConsigmentDetail_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateBasicConsigmentDetail" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_UpdateBasicConsigmentDetail_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateBasicConsigmentDetailResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_Update_PartialProductDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:Update_PartialProductDetails" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_Update_PartialProductDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Update_PartialProductDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_CheckDuplicateBOEByConsID_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckDuplicateBOEByConsID" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_CheckDuplicateBOEByConsID_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckDuplicateBOEByConsIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_GetCFSByConsID_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCFSByConsID" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_GetCFSByConsID_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCFSByConsIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_Update_CFSLocation_InputMessage">
+    <wsdl:part name="parameters" element="tns:Update_CFSLocation" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_Update_CFSLocation_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Update_CFSLocationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_GetProducts_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetProducts" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_GetProducts_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetProductsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_BindDetailsforProduct_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindDetailsforProduct" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_BindDetailsforProduct_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindDetailsforProductResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_Update_ProductDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:Update_ProductDetails" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_Update_ProductDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Update_ProductDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_BindAppDetailsForCHAConsignment_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindAppDetailsForCHAConsignment" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_BindAppDetailsForCHAConsignment_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindAppDetailsForCHAConsignmentResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_BindSourceCountry_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindSourceCountry" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_BindSourceCountry_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindSourceCountryResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_Re_Assign_InputMessage">
+    <wsdl:part name="parameters" element="tns:Re_Assign" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_Re_Assign_OutputMessage">
+    <wsdl:part name="parameters" element="tns:Re_AssignResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_BindDuplicateBoe_InputMessage">
+    <wsdl:part name="parameters" element="tns:BindDuplicateBoe" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_BindDuplicateBoe_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BindDuplicateBoeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_InsertDuplicateBOE_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertDuplicateBOE" />
+  </wsdl:message>
+  <wsdl:message name="IFSSAI_Support_InsertDuplicateBOE_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertDuplicateBOEResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IFSSAI_Support">
+    <wsdl:operation name="Search_CHA_List">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_Support/Search_CHA_List" message="tns:IFSSAI_Support_Search_CHA_List_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_Support/Search_CHA_ListResponse" message="tns:IFSSAI_Support_Search_CHA_List_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Search_IMPORTER_List">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_Support/Search_IMPORTER_List" message="tns:IFSSAI_Support_Search_IMPORTER_List_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_Support/Search_IMPORTER_ListResponse" message="tns:IFSSAI_Support_Search_IMPORTER_List_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Bind_CHA_Single">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_Support/Bind_CHA_Single" message="tns:IFSSAI_Support_Bind_CHA_Single_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_Support/Bind_CHA_SingleResponse" message="tns:IFSSAI_Support_Bind_CHA_Single_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Bind_Port_Active">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_Support/Bind_Port_Active" message="tns:IFSSAI_Support_Bind_Port_Active_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_Support/Bind_Port_ActiveResponse" message="tns:IFSSAI_Support_Bind_Port_Active_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Insert_Cha_Port">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_Support/Insert_Cha_Port" message="tns:IFSSAI_Support_Insert_Cha_Port_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_Support/Insert_Cha_PortResponse" message="tns:IFSSAI_Support_Insert_Cha_Port_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Delete_Cha_Port">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_Support/Delete_Cha_Port" message="tns:IFSSAI_Support_Delete_Cha_Port_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_Support/Delete_Cha_PortResponse" message="tns:IFSSAI_Support_Delete_Cha_Port_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Update_Cha_Master_Contact">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_Support/Update_Cha_Master_Contact" message="tns:IFSSAI_Support_Update_Cha_Master_Contact_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_Support/Update_Cha_Master_ContactResponse" message="tns:IFSSAI_Support_Update_Cha_Master_Contact_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Update_Cha_password">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_Support/Update_Cha_password" message="tns:IFSSAI_Support_Update_Cha_password_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_Support/Update_Cha_passwordResponse" message="tns:IFSSAI_Support_Update_Cha_password_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Bind_Importer_Single">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_Support/Bind_Importer_Single" message="tns:IFSSAI_Support_Bind_Importer_Single_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_Support/Bind_Importer_SingleResponse" message="tns:IFSSAI_Support_Bind_Importer_Single_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Update_Importer_Contact">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_Support/Update_Importer_Contact" message="tns:IFSSAI_Support_Update_Importer_Contact_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_Support/Update_Importer_ContactResponse" message="tns:IFSSAI_Support_Update_Importer_Contact_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Search">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_Support/Search" message="tns:IFSSAI_Support_Search_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_Support/SearchResponse" message="tns:IFSSAI_Support_Search_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Bind_Importer_Security">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_Support/Bind_Importer_Security" message="tns:IFSSAI_Support_Bind_Importer_Security_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_Support/Bind_Importer_SecurityResponse" message="tns:IFSSAI_Support_Bind_Importer_Security_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateBasicConsigmentDetail">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_Support/UpdateBasicConsigmentDetail" message="tns:IFSSAI_Support_UpdateBasicConsigmentDetail_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_Support/UpdateBasicConsigmentDetailResponse" message="tns:IFSSAI_Support_UpdateBasicConsigmentDetail_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Update_PartialProductDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_Support/Update_PartialProductDetails" message="tns:IFSSAI_Support_Update_PartialProductDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_Support/Update_PartialProductDetailsResponse" message="tns:IFSSAI_Support_Update_PartialProductDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckDuplicateBOEByConsID">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_Support/CheckDuplicateBOEByConsID" message="tns:IFSSAI_Support_CheckDuplicateBOEByConsID_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_Support/CheckDuplicateBOEByConsIDResponse" message="tns:IFSSAI_Support_CheckDuplicateBOEByConsID_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCFSByConsID">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_Support/GetCFSByConsID" message="tns:IFSSAI_Support_GetCFSByConsID_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_Support/GetCFSByConsIDResponse" message="tns:IFSSAI_Support_GetCFSByConsID_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Update_CFSLocation">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_Support/Update_CFSLocation" message="tns:IFSSAI_Support_Update_CFSLocation_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_Support/Update_CFSLocationResponse" message="tns:IFSSAI_Support_Update_CFSLocation_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetProducts">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_Support/GetProducts" message="tns:IFSSAI_Support_GetProducts_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_Support/GetProductsResponse" message="tns:IFSSAI_Support_GetProducts_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindDetailsforProduct">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_Support/BindDetailsforProduct" message="tns:IFSSAI_Support_BindDetailsforProduct_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_Support/BindDetailsforProductResponse" message="tns:IFSSAI_Support_BindDetailsforProduct_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Update_ProductDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_Support/Update_ProductDetails" message="tns:IFSSAI_Support_Update_ProductDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_Support/Update_ProductDetailsResponse" message="tns:IFSSAI_Support_Update_ProductDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindAppDetailsForCHAConsignment">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_Support/BindAppDetailsForCHAConsignment" message="tns:IFSSAI_Support_BindAppDetailsForCHAConsignment_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_Support/BindAppDetailsForCHAConsignmentResponse" message="tns:IFSSAI_Support_BindAppDetailsForCHAConsignment_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindSourceCountry">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_Support/BindSourceCountry" message="tns:IFSSAI_Support_BindSourceCountry_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_Support/BindSourceCountryResponse" message="tns:IFSSAI_Support_BindSourceCountry_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Re_Assign">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_Support/Re_Assign" message="tns:IFSSAI_Support_Re_Assign_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_Support/Re_AssignResponse" message="tns:IFSSAI_Support_Re_Assign_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BindDuplicateBoe">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_Support/BindDuplicateBoe" message="tns:IFSSAI_Support_BindDuplicateBoe_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_Support/BindDuplicateBoeResponse" message="tns:IFSSAI_Support_BindDuplicateBoe_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertDuplicateBOE">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFSSAI_Support/InsertDuplicateBOE" message="tns:IFSSAI_Support_InsertDuplicateBOE_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFSSAI_Support/InsertDuplicateBOEResponse" message="tns:IFSSAI_Support_InsertDuplicateBOE_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_IFSSAI_Support" type="tns:IFSSAI_Support">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="Search_CHA_List">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_Support/Search_CHA_List" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Search_IMPORTER_List">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_Support/Search_IMPORTER_List" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Bind_CHA_Single">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_Support/Bind_CHA_Single" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Bind_Port_Active">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_Support/Bind_Port_Active" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Insert_Cha_Port">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_Support/Insert_Cha_Port" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Delete_Cha_Port">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_Support/Delete_Cha_Port" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Update_Cha_Master_Contact">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_Support/Update_Cha_Master_Contact" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Update_Cha_password">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_Support/Update_Cha_password" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Bind_Importer_Single">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_Support/Bind_Importer_Single" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Update_Importer_Contact">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_Support/Update_Importer_Contact" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Search">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_Support/Search" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Bind_Importer_Security">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_Support/Bind_Importer_Security" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateBasicConsigmentDetail">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_Support/UpdateBasicConsigmentDetail" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Update_PartialProductDetails">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_Support/Update_PartialProductDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckDuplicateBOEByConsID">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_Support/CheckDuplicateBOEByConsID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCFSByConsID">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_Support/GetCFSByConsID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Update_CFSLocation">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_Support/Update_CFSLocation" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetProducts">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_Support/GetProducts" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindDetailsforProduct">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_Support/BindDetailsforProduct" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Update_ProductDetails">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_Support/Update_ProductDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindAppDetailsForCHAConsignment">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_Support/BindAppDetailsForCHAConsignment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindSourceCountry">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_Support/BindSourceCountry" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Re_Assign">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_Support/Re_Assign" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BindDuplicateBoe">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_Support/BindDuplicateBoe" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertDuplicateBOE">
+      <soap:operation soapAction="http://tempuri.org/IFSSAI_Support/InsertDuplicateBOE" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="FSSAI_Support">
+    <wsdl:port name="BasicHttpBinding_IFSSAI_Support" binding="tns:BasicHttpBinding_IFSSAI_Support">
+      <soap:address location="http://localhost:49492/FSSAI_Support.svc" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

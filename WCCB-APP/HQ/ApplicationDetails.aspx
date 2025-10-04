@@ -1,0 +1,923 @@
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/SiteOuter.master" AutoEventWireup="true" CodeFile="ApplicationDetails.aspx.cs" Inherits="ApplicationDetails" %>
+
+
+
+
+
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="cc1" %>
+<%@ Register Src="~/UserControl/VisualInspectionHistory.ascx" TagName="VIH" TagPrefix="HISTORY" %>
+<%@ Register Src="~/UserControl/ConsignmentDetails.ascx" TagName="ConsignmentDetails"
+    TagPrefix="CD" %>
+<%@ Register Src="~/UserControl/ConsignmentProducts.ascx" TagName="ConsignmentPRD"
+    TagPrefix="PRD" %>
+<%@ Register Src="~/UserControl/CHADetails.ascx" TagName="chadetails" TagPrefix="cha" %>
+<%@ Register Src="~/UserControl/ChaRepDetails.ascx" TagName="CHAREP" TagPrefix="REP" %>
+<%@ Register Src="~/UserControl/ConsignmentDocs.ascx" TagName="ConsignmentDocs" TagPrefix="CDocs" %>
+<%@ Register Src="~/UserControl/ClarificationHist.ascx" TagName="Clarification" TagPrefix="CLAR" %>
+<%@ Register Src="~/UserControl/ScrutinyByAo.ascx" TagName="Scrutiny" TagPrefix="SCR" %>
+<%@ Register Src="~/UserControl/PaymentDetails.ascx" TagName="Payment" TagPrefix="PMT" %>
+<%--Added by jitendra as on 20-Feb-2014****--%>
+<%@ Register Src="~/UserControl/InspAssignCHAackHistory.ascx" TagName="ICAH" TagPrefix="InspCHAHistory" %>
+<%----************************************----%>
+
+<%@ Register Src="~/UserControl/NOC.ascx" TagName="NOCDt" TagPrefix="NOC" %>
+<%@ Register Src="~/UserControl/LabDeatial.ascx" TagName="Lab" TagPrefix="LabDetails" %>
+<%@ Register Src="~/UserControl/LabClarification.ascx" TagName="clar" TagPrefix="LabCalDetails" %>
+<%@ Register Src="~/UserControl/Retest.ascx" TagName="Re" TagPrefix="ReTest" %>
+
+<asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="Server">
+    <table width="100%" cellpadding="2" cellspacing="2" style="margin: 0;">
+        <tr>
+            <td style="width: 100%;">
+                <fieldset runat="server" id="Fieldset3" style="padding-top: 2px; padding-bottom: 2px;
+                    padding-left: 2px; padding-right: 2px;">
+                    <legend style="margin: 0;">Custom House Agent's Details</legend>
+                    <cha:chadetails runat="server" ID="CHA" />
+                </fieldset>
+            </td>
+        </tr>
+        <tr>
+            <td style="width: 100%;">
+                <asp:ScriptManager runat="server" ID="scr">
+                </asp:ScriptManager>
+                <fieldset runat="server" id="Fieldset2" style="padding-top: 2px; padding-bottom: 2px;
+                    padding-left: 2px; padding-right: 2px;">
+                    <legend style="margin: 0;">Basic Consignment Details</legend>
+                    <CD:ConsignmentDetails ID="ConD" runat="server" />
+                </fieldset>
+            </td>
+        </tr>
+        <tr>
+            <td style="width: 100%;">
+                <fieldset runat="server" id="Fieldset4" style="padding-top: 2px; padding-bottom: 2px;
+                    padding-left: 2px; padding-right: 2px;">
+                    <legend style="margin: 0;">Consignment Product(s) Details </legend>
+                    <PRD:ConsignmentPRD runat="server" ID="prd" />
+                </fieldset>
+            </td>
+        </tr>
+        <tr>
+            <td style="width: 100%;">
+                <fieldset runat="server" id="Fieldset1" style="padding-top: 2px; padding-bottom: 2px;
+                    padding-left: 2px; padding-right: 2px;">
+                    <legend style="margin: 0;">Consignment Document Details </legend>
+                    <CDocs:ConsignmentDocs runat="server" ID="Cdocs" />
+                </fieldset>
+            </td>
+        </tr>
+        <tr>
+            <td style="width: 100%;">
+                <fieldset runat="server" id="Fieldset5" style="padding-top: 2px; padding-bottom: 2px;
+                    padding-left: 2px; padding-right: 2px;">
+                    <legend style="margin: 0;">CHA's Representative For Sampling Details </legend>
+                    <REP:CHAREP runat="server" ID="CHAREP" />
+                </fieldset>
+            </td>
+        </tr>
+        <tr>
+            <td style="width: 100%;">
+                <fieldset runat="server" id="Fieldset7" style="padding-top: 2px; padding-bottom: 2px;
+                    padding-left: 2px; padding-right: 2px;">
+                    <legend style="margin: 0;">Scrutiny By Authorized Officer Details</legend>
+                    <SCR:Scrutiny runat="server" ID="scrutiny" />
+                </fieldset>
+            </td>
+        </tr>
+        <tr>
+            <td style="width: 100%;">
+                <fieldset runat="server" id="Fieldset6" style="padding-top: 2px; padding-bottom: 2px;
+                    padding-left: 2px; padding-right: 2px;">
+                    <legend style="margin: 0;">Clarification History</legend>
+                    <CLAR:Clarification runat="server" ID="ghg" />
+                </fieldset>
+            </td>
+        </tr>
+        <tr>
+        <td style="width:100%;">
+        <fieldset style="padding-top: 2px; padding-bottom: 2px;padding-left: 2px; padding-right: 2px;">
+        <legend style="margin:0;">Payment Details</legend>
+        <PMT:Payment ID="pmtDtls" runat="server" />
+        </fieldset>
+        </td>
+        </tr>
+       <%-- *************Added  by jitendra as on 20-Feb-2013-**************--%>
+          <tr>
+            <td style="width: 100%;">
+                <fieldset runat="server" id="Fieldset9" style="padding-top: 2px; padding-bottom: 2px;
+                    padding-left: 2px; padding-right: 2px;">
+                    <legend style="margin: 0;"> Inspector Assignment/CHA Acknowledgement History</legend>
+                    <InspCHAHistory:ICAH runat="server" ID="ICAH" />
+                </fieldset>
+            </td>
+        </tr>
+  <%--      *************************************************************--%>
+        <tr>
+            <td style="width: 100%;">
+                <fieldset runat="server" id="Fieldset8" style="padding-top: 2px; padding-bottom: 2px;
+                    padding-left: 2px; padding-right: 2px;">
+                    <legend style="margin: 0;">Visual Inspection History</legend>
+                    <HISTORY:VIH runat="server" ID="history" />
+                </fieldset>
+            </td>
+        </tr>
+              <tr>
+
+
+            <td style="width: 100%;">
+                <fieldset runat="server" id="Fieldset11" style="padding-top: 2px; padding-bottom: 2px;
+                    padding-left: 2px; padding-right: 2px;">
+                    <legend style="margin: 0;">Lab Details</legend>
+                  <LabDetails:Lab runat="server" id="labb"></LabDetails:Lab>
+                </fieldset>
+            </td>
+        </tr>
+
+
+          <tr>
+
+
+            <td style="width: 100%;">
+                <fieldset runat="server" id="Fieldset12" style="padding-top: 2px; padding-bottom: 2px;
+                    padding-left: 2px; padding-right: 2px;">
+                    <legend style="margin: 0;">Lab Clarification</legend>
+                <LabCalDetails:clar runat="server" ID ="labcal" />
+                </fieldset>
+            </td>
+        </tr>
+        <tr>
+
+
+            <td style="width: 100%;">
+                <fieldset runat="server" id="Fieldset10" style="padding-top: 2px; padding-bottom: 2px;
+                    padding-left: 2px; padding-right: 2px;">
+                    <legend style="margin: 0;">NOC/NCC Details</legend>
+                    <NOC:NOCDt runat="server" ID="nocdt" />
+                </fieldset>
+            </td>
+        </tr>
+
+<tr>
+
+
+            <td style="width: 100%;">
+                <fieldset runat="server" id="Fieldset13" style="padding-top: 2px; padding-bottom: 2px;
+                    padding-left: 2px; padding-right: 2px;">
+                    <legend style="margin: 0; text-align:center">ReTest Details( If any)</legend>
+                  <ReTest:RE runat="server" ID="ReTest1" />
+                </fieldset>
+            </td>
+        </tr>
+       <%-- <tr>
+            <td style="width: 100%;">
+                <fieldset runat="server" id="Fieldset9" style="padding-top: 2px; padding-bottom: 2px;
+                    padding-left: 2px; padding-right: 2px;">
+                    <legend style="margin: 0;">Lab Clarification History</legend>
+                   
+                </fieldset>
+            </td>
+        </tr>--%>
+    </table>
+    <%-- <table width="100%" align="center" cellpadding="5" cellspacing="5">
+        <tr>
+            <td>
+                <table width="100%" cellpadding="0" cellspacing="0">
+                    <tr>
+                        <td>
+                            <center>
+                                <legend>NOC Application - Processing History (View)</legend>
+                            </center>
+                        </td>
+                    </tr>
+                    <tr id="TrBusiness" runat="server">
+                        <td>
+                            <fieldset runat="server" id="Fieldset1" class="login">
+                                <legend>CHA Details</legend>
+                                <CHA:CHA runat="server" ID="CHA_Details" />
+                            </fieldset>
+                        </td>
+                    </tr>
+                    <tr id="TrConsignment" runat="server">
+                        <td align="left">
+                            <CHACon:CHACon runat="server" ID="CHA_Con_Details" />
+                        </td>
+                    </tr>
+                    <tr id="trAddedBillHeadBA" runat="server">
+                        <td colspan="4" align="left">
+                            <fieldset runat="server" id="Fieldset3" class="login">
+                                <legend>Importer Vs Bill of Entries</legend>
+                                <table width="100%">
+                                    <tr>
+                                        <td align="center">
+                                            <asp:GridView ID="gvProductsBA" runat="server" AutoGenerateColumns="False" Width="100%"
+                                                CssClass="mGrid2" PagerStyle-CssClass="pgr">
+                                                <PagerStyle CssClass="pgr"></PagerStyle>
+                                                <Columns>
+                                                    <asp:BoundField HeaderText="Importer(s)" DataField="Importer">
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                    </asp:BoundField>
+                                                    <asp:BoundField HeaderText="Bill No." DataField="BillofEntry">
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                        <ItemStyle HorizontalAlign="Center" />
+                                                    </asp:BoundField>
+                                                    <asp:BoundField HeaderText="Bill of Entry Date" DataField="Dateofimport">
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                        <ItemStyle HorizontalAlign="Center" />
+                                                    </asp:BoundField>
+                                                    <asp:BoundField HeaderText="Product(s)" DataField="ImportType">
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                    </asp:BoundField>
+                                                    <asp:BoundField HeaderText="Total Qty" DataField="TotalQty">
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                        <ItemStyle HorizontalAlign="Center" />
+                                                    </asp:BoundField>
+                                                    <asp:BoundField HeaderText="Item Desc." DataField="ItemDesc" Visible="false">
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                    </asp:BoundField>
+                                                    <asp:BoundField HeaderText="Container Numbers" DataField="NoofContainer">
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                        <ItemStyle HorizontalAlign="Center" />
+                                                    </asp:BoundField>
+                                                    <asp:BoundField HeaderText="CFS Location" DataField="CFSLocation">
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                        <ItemStyle HorizontalAlign="Center" />
+                                                    </asp:BoundField>
+                                                </Columns>
+                                                <AlternatingRowStyle CssClass="alt1" />
+                                            </asp:GridView>
+                                            <br />
+                                            <div align="center" style="width: 100%;">
+                                                <div align="center" runat="server" id="ER1" visible="false" style="border: 1px solid #FF3399;
+                                                    height: 15px; background-color: #FFCCFF; width: 95%; font-family: Tahoma; font-size: smaller;
+                                                    font-weight: bold; color: #CC0066;">
+                                                    <asp:Label ID="lblNotAvail" runat="server" Text="No Record Available" Visible="False"></asp:Label>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </fieldset>
+                        </td>
+                    </tr>
+                    <tr id="trAddedBillHeadGA" runat="server">
+                        <td align="left" colspan="4">
+                            <fieldset runat="server" id="Fieldset4" class="login">
+                                <legend>Products Detail(s)</legend>
+                                <table width="100%">
+                                    <tr>
+                                        <td align="center">
+                                            <asp:GridView ID="gvProductsGA" runat="server" AutoGenerateColumns="False" CssClass="mGrid2"
+                                                PagerStyle-CssClass="pgr" Width="100%">
+                                                <PagerStyle CssClass="pgr" />
+                                                <Columns>
+                                                    <asp:BoundField DataField="Prd" HeaderText="Product Desc[Item Desc.]">
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                    </asp:BoundField>
+                                                    <asp:BoundField Visible="false" DataField="ItemDesc" HeaderText="Item Desc.">
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                    </asp:BoundField>
+                                                    <asp:BoundField DataField="ManDet" HeaderText=" Manufacturer/Additional Details">
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                    </asp:BoundField>
+                                                    <asp:BoundField DataField="TotalQty" HeaderText="Total Qty">
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                        <ItemStyle HorizontalAlign="Center" />
+                                                    </asp:BoundField>
+                                                    <asp:BoundField DataField="NoofContainer" HeaderText="Container Numbers">
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                        <ItemStyle HorizontalAlign="Center" />
+                                                    </asp:BoundField>
+                                                    <asp:BoundField DataField="CFSLocation" HeaderText="CFS Location">
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                        <ItemStyle HorizontalAlign="Center" />
+                                                    </asp:BoundField>
+                                                </Columns>
+                                                <AlternatingRowStyle CssClass="alt1" />
+                                            </asp:GridView>
+                                            <br />
+                                            <div align="center" runat="server" id="Div1" visible="false" style="border: 1px solid #FF3399;
+                                                height: 15px; background-color: #FFCCFF; width: 95%; font-family: Tahoma; font-size: smaller;
+                                                font-weight: bold; color: #CC0066;">
+                                                <asp:Label ID="lblProductNot" runat="server" Text="No Records Found..!"></asp:Label>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </fieldset>
+                        </td>
+                    </tr>
+                    <tr id="Tr_Scrutiny" runat="server">
+                        <td>
+                            <fieldset runat="server" id="Fieldset5" class="login">
+                                <legend>Scrutiny By Authorized Officer</legend>
+                                <table width="100%">
+                                    <tr>
+                                        <td align="center">
+                                            <asp:GridView ID="gvSampleUpdate" runat="server" AutoGenerateColumns="False" Width="100%"
+                                                CssClass="mGrid2" PagerStyle-CssClass="pgr">
+                                                <PagerStyle CssClass="pgr"></PagerStyle>
+                                                <Columns>
+                                                    <asp:TemplateField HeaderText="Product Desc.[Item Desc.]">
+                                                        <ItemTemplate>
+                                                            <asp:Label ID="lblPrd" runat="server" Text='<%#Bind("Prd")%>'></asp:Label>
+                                                        </ItemTemplate>
+                                                    </asp:TemplateField>
+                                                    <asp:TemplateField HeaderText="Status">
+                                                        <ItemTemplate>
+                                                            <asp:Label ID="lblStatus" runat="server" Text='<%#Bind("Status")%>'></asp:Label>
+                                                        </ItemTemplate>
+                                                    </asp:TemplateField>
+                                                    <asp:TemplateField HeaderText="Remark(s)">
+                                                        <ItemTemplate>
+                                                            <asp:Label ID="lblSamRemark" runat="server" Text='<%#Bind("Remark")%>'></asp:Label>
+                                                        </ItemTemplate>
+                                                    </asp:TemplateField>
+                                                    <asp:TemplateField HeaderText="No. of Sample">
+                                                        <ItemTemplate>
+                                                            <asp:Label ID="lblSample" runat="server" Text='<%#Bind("Sample")%>'></asp:Label>
+                                                        </ItemTemplate>
+                                                    </asp:TemplateField>
+                                                    <asp:TemplateField HeaderText="Containers Numbers To Be Grounded For Inspection">
+                                                        <ItemTemplate>
+                                                            <asp:Label ID="lblContainers" runat="server" Text='<%#Bind("Containers")%>'></asp:Label>
+                                                        </ItemTemplate>
+                                                    </asp:TemplateField>
+                                                </Columns>
+                                            </asp:GridView>
+                                            <br />
+                                            <div align="center" runat="server" id="Div2" visible="false" style="border: 1px solid #FF3399;
+                                                height: 15px; background-color: #FFCCFF; width: 95%; font-family: Tahoma; font-size: smaller;
+                                                font-weight: bold; color: #CC0066;">
+                                                <asp:Label ID="lblScrutiny" runat="server" Text="No Scrutiny By Authorized Officer..!"></asp:Label>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </fieldset>
+                        </td>
+                    </tr>
+                    <tr id="TrPayment" runat="server">
+                        <td>
+                            <fieldset runat="server" id="Fieldset6" class="login">
+                                <legend>Payment Detail(s)</legend>
+                                <table width="100%">
+                                    <tr>
+                                        <td align="center">
+                                            <asp:GridView ID="GV_Payment" runat="server" AutoGenerateColumns="False" CssClass="mGrid2"
+                                                PagerStyle-CssClass="pgr" Width="100%">
+                                                <PagerStyle CssClass="pgr" />
+                                                <Columns>
+                                                    <asp:BoundField DataField="AppID" HeaderText="Application ID">
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                    </asp:BoundField>
+                                                    <asp:BoundField DataField="DateofPay" HeaderText="Date of Payment">
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                    </asp:BoundField>
+                                                    <asp:BoundField DataField="Transact" HeaderText="Transaction ID">
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                        <ItemStyle HorizontalAlign="Center" />
+                                                    </asp:BoundField>
+                                                    <asp:BoundField DataField="Sample" HeaderText="No. of Sample">
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                    </asp:BoundField>
+                                                    <asp:BoundField DataField="NetAmt" HeaderText="Gross Amount">
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                        <ItemStyle HorizontalAlign="Center" />
+                                                    </asp:BoundField>
+                                                    <asp:BoundField DataField="SerTax" HeaderText="Service Tax(10.30%)">
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                        <ItemStyle HorizontalAlign="Center" />
+                                                    </asp:BoundField>
+                                                    <asp:BoundField DataField="GrossPay" HeaderText="Net Amount">
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                        <ItemStyle HorizontalAlign="Center" />
+                                                    </asp:BoundField>
+                                                </Columns>
+                                                <AlternatingRowStyle CssClass="alt1" />
+                                            </asp:GridView>
+                                            <br />
+                                            <div align="center" runat="server" id="Div3" visible="false" style="border: 1px solid #FF3399;
+                                                height: 15px; background-color: #FFCCFF; width: 95%; font-family: Tahoma; font-size: smaller;
+                                                font-weight: bold; color: #CC0066;">
+                                                <asp:Label ID="lblPaymentNot" runat="server" Text="No Payment Details Found..!"></asp:Label>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </fieldset>
+                        </td>
+                    </tr>
+                    <tr id="TrInspector" runat="server">
+                        <td>
+                            <fieldset runat="server" id="Fieldset7" class="login">
+                                <legend>Inspector Detail(s)</legend>
+                                <table width="100%">
+                                    <tr>
+                                        <td align="left" height="20" style="width: 25%">
+                                            Inspection Officer
+                                        </td>
+                                        <td align="left">
+                                            <asp:Label ID="lblInsOfficer" runat="server"></asp:Label>
+                                        </td>
+                                    </tr>
+                                    <tr class="row2">
+                                        <td align="left" height="20" style="width: 25%">
+                                            Appointment Date
+                                        </td>
+                                        <td align="left">
+                                            <asp:Label ID="lblAppointed" runat="server"></asp:Label>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td align="left" height="20" style="width: 25%">
+                                            Appointment Time From
+                                        </td>
+                                        <td align="left">
+                                            <asp:Label ID="lblAppointmentTime" runat="server"></asp:Label>
+                                        </td>
+                                    </tr>
+                                    <tr class="row2">
+                                        <td align="left" height="20" style="width: 25%">
+                                            &nbsp;Appointment Time To
+                                        </td>
+                                        <td align="left">
+                                            <asp:Label ID="lblAppointmentTimeTo" runat="server"></asp:Label>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </fieldset>
+                        </td>
+                    </tr>
+                    <tr id="TrSample" runat="server">
+                        <td>
+                            <fieldset runat="server" id="Fieldset8" class="login">
+                                <legend>Sampling Detail(s)</legend>
+                                <table width="100%">
+                                    <tr>
+                                        <td align="center">
+                                            <asp:GridView ID="GV_SampleData" runat="server" AutoGenerateColumns="False" CssClass="mGrid2"
+                                                PagerStyle-CssClass="pgr" Width="100%">
+                                                <PagerStyle CssClass="pgr" />
+                                                <Columns>
+                                                    <asp:TemplateField HeaderText="Application ID">
+                                                        <ItemTemplate>
+                                                            <asp:Label ID="lblAppNum" Text='<%#Eval("AppID") %>' runat="server"></asp:Label>
+                                                        </ItemTemplate>
+                                                        <ItemStyle />
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                    </asp:TemplateField>
+                                                    <asp:TemplateField HeaderText="Application Date">
+                                                        <ItemTemplate>
+                                                            <asp:Label ID="lblDate" Text='<%#Eval("AppDate") %>' runat="server"></asp:Label>
+                                                        </ItemTemplate>
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                    </asp:TemplateField>
+                                                    <asp:TemplateField HeaderText="Sample ID">
+                                                        <ItemTemplate>
+                                                            <asp:Label ID="lblSampleID" Text='<%#Eval("SampleID") %>' runat="server"></asp:Label>
+                                                        </ItemTemplate>
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                    </asp:TemplateField>
+                                                    <asp:TemplateField HeaderText="Product Desc.[Item Desc.]">
+                                                        <ItemTemplate>
+                                                            <asp:Label ID="lblPrd" runat="server" Text='<%#Eval("Product") %>'></asp:Label>
+                                                        </ItemTemplate>
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                        <ItemStyle HorizontalAlign="Center" />
+                                                    </asp:TemplateField>
+                                                </Columns>
+                                                <AlternatingRowStyle CssClass="alt1" />
+                                            </asp:GridView>
+                                            <br />
+                                            <div align="center" runat="server" id="Div4" visible="false" style="border: 1px solid #FF3399;
+                                                height: 15px; background-color: #FFCCFF; width: 95%; font-family: Tahoma; font-size: smaller;
+                                                font-weight: bold; color: #CC0066;">
+                                                <asp:Label ID="lblSampleData" runat="server" Text="No Sample Details Found..!"></asp:Label>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </fieldset>
+                        </td>
+                    </tr>
+                    <tr id="tr_HSND" runat="server">
+                        <td align="left">
+                            <fieldset runat="server" id="Fieldset9" class="login">
+                                <legend>Sampling Not Done</legend>
+                                <table width="100%">
+                                    <tr>
+                                        <td align="center">
+                                            <asp:GridView ID="grdSamplingNotDone" runat="server" AutoGenerateColumns="False"
+                                                CssClass="mGrid2" PagerStyle-CssClass="pgr" Width="100%">
+                                                <PagerStyle CssClass="pgr" />
+                                                <Columns>
+                                                    <asp:TemplateField HeaderText="Date">
+                                                        <ItemTemplate>
+                                                            <asp:Label ID="lblDate" Text='<%#Eval("Date1") %>' runat="server"></asp:Label>
+                                                        </ItemTemplate>
+                                                        <ItemStyle HorizontalAlign="Center" />
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                    </asp:TemplateField>
+                                                    <asp:TemplateField HeaderText="Remarks">
+                                                        <ItemTemplate>
+                                                            <asp:Label ID="lblRemark" Text='<%#Eval("Remark") %>' runat="server"></asp:Label>
+                                                        </ItemTemplate>
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                        <ItemStyle HorizontalAlign="Center" />
+                                                    </asp:TemplateField>
+                                                </Columns>
+                                            </asp:GridView>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </fieldset>
+                        </td>
+                    </tr>
+                    <tr id="TrVisual" runat="server">
+                        <td>
+                            <fieldset runat="server" id="Fieldset10" class="login">
+                                <legend>Visual Inspection Detail(s)</legend>
+                                <table runat="server" id="tblEntry" width="100%">
+                                    <tr visible="false" align="left">
+                                        <td style="width: 25%">
+                                            Consignment ID
+                                        </td>
+                                        <td style="width: 25%">
+                                            <asp:Label runat="server" ID="lbl_ConsignmentID"></asp:Label>
+                                        </td>
+                                        <td style="width: 26%">
+                                        </td>
+                                        <td>
+                                        </td>
+                                    </tr>
+                                    <tr align="left" class="row2">
+                                        <td style="width: 25%">
+                                            Special Conditions
+                                        </td>
+                                        <td style="width: 25%">
+                                            <asp:Label ID="lblSpecialCondition" runat="server"></asp:Label>
+                                        </td>
+                                        <td style="width: 26%">
+                                            Remarks About Special Conditions(If Any)
+                                        </td>
+                                        <td style="width: 25%">
+                                            <asp:Label ID="lblSpecialConditionRemark" runat="server"></asp:Label>
+                                        </td>
+                                    </tr>
+                                    <tr align="left">
+                                        <td style="width: 25%">
+                                            Damages
+                                        </td>
+                                        <td style="width: 25%">
+                                            <asp:Label ID="lblDamages" runat="server"></asp:Label>
+                                        </td>
+                                        <td style="width: 26%">
+                                            Remarks About Damages(If Any)
+                                        </td>
+                                        <td style="width: 25%">
+                                            <asp:Label ID="lblDamagesRemarks" runat="server"></asp:Label>
+                                        </td>
+                                    </tr>
+                                    <tr align="left" class="row2">
+                                        <td style="width: 25%">
+                                            Labeling
+                                        </td>
+                                        <td style="width: 25%">
+                                            <asp:Label ID="lblLabeling" runat="server"></asp:Label>
+                                        </td>
+                                        <td style="width: 26%">
+                                            Remarks About Labeling(If Any)
+                                        </td>
+                                        <td style="width: 25%">
+                                            <asp:Label ID="lblLabelingRemarks" runat="server"></asp:Label>
+                                        </td>
+                                    </tr>
+                                    <tr align="left">
+                                        <td style="width: 25%">
+                                            Physical Item(s) Found
+                                        </td>
+                                        <td style="width: 25%">
+                                            <asp:Label ID="lblPhysical" runat="server"></asp:Label>
+                                        </td>
+                                        <td style="width: 26%">
+                                            Remarks About Physical Items(If Any)
+                                        </td>
+                                        <td style="width: 25%">
+                                            <asp:Label ID="lblPhysicalRemark" runat="server"></asp:Label>
+                                        </td>
+                                    </tr>
+                                    <tr align="left">
+                                        <td style="width: 25%">
+                                            Packing Type
+                                        </td>
+                                        <td style="width: 25%">
+                                            <asp:Label ID="lblPackType" runat="server"></asp:Label>
+                                        </td>
+                                        <td style="width: 26%">
+                                            Packing Conditions
+                                        </td>
+                                        <td style="width: 25%">
+                                            <asp:Label ID="lblPackCond" runat="server"></asp:Label>
+                                        </td>
+                                    </tr>
+                                    <tr align="left">
+                                        <td style="width: 25%">
+                                            Sample Collection Date
+                                        </td>
+                                        <td style="width: 25%">
+                                            <asp:Label ID="lblSampDate" runat="server"></asp:Label>
+                                        </td>
+                                        <td style="width: 26%">
+                                            Sample Collection Time
+                                        </td>
+                                        <td style="width: 25%">
+                                            <asp:Label ID="lblSampTime" runat="server"></asp:Label>
+                                        </td>
+                                    </tr>
+                                    <tr align="left">
+                                        <td style="width: 25%">
+                                            Remarks
+                                        </td>
+                                        <td colspan="3">
+                                            <asp:Label ID="lblInspRemark" runat="server"></asp:Label>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </fieldset>
+                        </td>
+                    </tr>
+                    <tr id="TrSampleSubmit" runat="server">
+                        <td>
+                            <fieldset runat="server" id="Fieldset11" class="login">
+                                <legend>Sample Dispatch Detail(s)</legend>
+                                <table width="100%">
+                                    <tr>
+                                        <td align="center">
+                                            <asp:GridView ID="GV_Sample" Width="100%" runat="server" PageSize="20" AutoGenerateColumns="False"
+                                                CssClass="mGrid2" PagerStyle-CssClass="pgr" AlternatingRowStyle-CssClass="alt1"
+                                                EmptyDataText="No Application(s) Found...">
+                                                <Columns>
+                                                    <asp:TemplateField HeaderText="Application ID" Visible="false">
+                                                        <ItemTemplate>
+                                                            <asp:Label ID="lblAppNum" Text='<%#Eval("AppID") %>' runat="server"></asp:Label>
+                                                        </ItemTemplate>
+                                                        <ItemStyle />
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                    </asp:TemplateField>
+                                                    <asp:TemplateField HeaderText="Date of Dispatch" Visible="false">
+                                                        <ItemTemplate>
+                                                            <asp:Label ID="lblDate" Text='<%#Eval("DDate") %>' runat="server"></asp:Label>
+                                                        </ItemTemplate>
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                    </asp:TemplateField>
+                                                    <asp:TemplateField HeaderText="Sample ID">
+                                                        <ItemTemplate>
+                                                            <asp:Label ID="lblSampleID" Text='<%#Eval("SamID") %>' runat="server"></asp:Label>
+                                                        </ItemTemplate>
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                    </asp:TemplateField>
+                                                    <asp:TemplateField HeaderText="Product Desc.[Item Desc.]">
+                                                        <ItemTemplate>
+                                                            <asp:Label ID="lblPrd" runat="server" Text='<%#Eval("Prd") %>'></asp:Label>
+                                                        </ItemTemplate>
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                        <ItemStyle HorizontalAlign="Center" />
+                                                    </asp:TemplateField>
+                                                    <asp:TemplateField HeaderText="Laboratory">
+                                                        <ItemTemplate>
+                                                            <asp:Label ID="lblLab" runat="server" Text='<%#Eval("Lab") %>'></asp:Label>
+                                                        </ItemTemplate>
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                        <ItemStyle HorizontalAlign="Center" />
+                                                    </asp:TemplateField>
+                                                    <asp:TemplateField HeaderText="Mode of Dispatch">
+                                                        <ItemTemplate>
+                                                            <asp:Label ID="lblTrans" runat="server" Text='<%#Eval("Transport") %>'></asp:Label>
+                                                        </ItemTemplate>
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                        <ItemStyle HorizontalAlign="Center" />
+                                                    </asp:TemplateField>
+                                                    <asp:TemplateField HeaderText="Test To Perform">
+                                                        <ItemTemplate>
+                                                            <asp:Label ID="lblTest" runat="server" Text='<%#Eval("Test") %>'></asp:Label>
+                                                        </ItemTemplate>
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                        <ItemStyle HorizontalAlign="Center" />
+                                                    </asp:TemplateField>
+                                                </Columns>
+                                                <PagerStyle CssClass="pgr"></PagerStyle>
+                                                <AlternatingRowStyle CssClass="alt1"></AlternatingRowStyle>
+                                            </asp:GridView>
+                                            <br />
+                                            <div align="center" runat="server" id="Div5" visible="false" style="border: 1px solid #FF3399;
+                                                height: 15px; background-color: #FFCCFF; width: 95%; font-family: Tahoma; font-size: smaller;
+                                                font-weight: bold; color: #CC0066;">
+                                                <asp:Label ID="lblSampleSubmittolab" runat="server" Visible="false" Text="No Sample Submit To Laboratory Found..!"></asp:Label>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </fieldset>
+                        </td>
+                    </tr>
+                    <tr id="TrAcknowledge" runat="server">
+                        <td>
+                            <fieldset runat="server" id="Fieldset12" class="login">
+                                <legend>Sample Acknowledgement By Laboratory</legend>
+                                <table width="100%">
+                                    <tr>
+                                        <td align="center">
+                                            <asp:GridView ID="GV_SampleLaboratory" runat="server" AutoGenerateColumns="False"
+                                                CssClass="mGrid2" PagerStyle-CssClass="pgr" Width="100%">
+                                                <PagerStyle CssClass="pgr" />
+                                                <Columns>
+                                                    <asp:BoundField DataField="AppID" HeaderText="Application ID" Visible="false">
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                    </asp:BoundField>
+                                                    <asp:BoundField DataField="Sample" HeaderText="Sample ID">
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                    </asp:BoundField>
+                                                    <asp:BoundField DataField="Lab" HeaderText="Laboratory">
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                    </asp:BoundField>
+                                                    <asp:BoundField DataField="Date" HeaderText="Sample Receipt Date">
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                        <ItemStyle HorizontalAlign="Center" />
+                                                    </asp:BoundField>
+                                                    <asp:BoundField DataField="Transport" HeaderText="Mode of Dispatch">
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                        <ItemStyle HorizontalAlign="Center" />
+                                                    </asp:BoundField>
+                                                    <asp:BoundField DataField="TypePacking" HeaderText="Type of Packing">
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                        <ItemStyle HorizontalAlign="Center" />
+                                                    </asp:BoundField>
+                                                    <asp:BoundField DataField="SampleCondition" HeaderText="Sample Condition">
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                        <ItemStyle HorizontalAlign="Center" />
+                                                    </asp:BoundField>
+                                                    <asp:BoundField DataField="Packing" HeaderText="Packing Condition">
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                        <ItemStyle HorizontalAlign="Center" />
+                                                    </asp:BoundField>
+                                                    <asp:BoundField DataField="Test" HeaderText="Test to Perform">
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                        <ItemStyle HorizontalAlign="Center" />
+                                                    </asp:BoundField>
+                                                </Columns>
+                                                <AlternatingRowStyle CssClass="alt1" />
+                                            </asp:GridView>
+                                            <br />
+                                            <div align="center" runat="server" id="Div6" visible="false" style="border: 1px solid #FF3399;
+                                                height: 15px; background-color: #FFCCFF; width: 95%; font-family: Tahoma; font-size: smaller;
+                                                font-weight: bold; color: #CC0066;">
+                                                <asp:Label ID="lblSampleSubmitted" runat="server" Text="No Sample Acknowledgement By Laboratory..!"></asp:Label>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </fieldset>
+                        </td>
+                    </tr>
+                    <tr id="TrLab" runat="server">
+                        <td align="left">
+                            <fieldset runat="server" id="Fieldset13" class="login">
+                                <legend>Laboratory Result Detail(s)</legend>
+                                <table width="100%">
+                                    <tr>
+                                        <td align="center">
+                                            <asp:GridView ID="GV_Result" runat="server" AutoGenerateColumns="False" CssClass="mGrid2"
+                                                PagerStyle-CssClass="pgr" Width="100%">
+                                                <PagerStyle CssClass="pgr" />
+                                                <Columns>
+                                                    <asp:BoundField DataField="AppID" HeaderText="Application ID" Visible="false">
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                    </asp:BoundField>
+                                                    <asp:BoundField DataField="Sample" HeaderText="Sample ID">
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                    </asp:BoundField>
+                                                    <asp:BoundField DataField="Lab" HeaderText="Laboratory">
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                    </asp:BoundField>
+                                                    <asp:BoundField DataField="Date" HeaderText="Sample Receipt Date">
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                        <ItemStyle HorizontalAlign="Center" />
+                                                    </asp:BoundField>
+                                                    <asp:BoundField DataField="Labcode" HeaderText="Lab Code">
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                        <ItemStyle HorizontalAlign="Center" />
+                                                    </asp:BoundField>
+                                                    <asp:BoundField DataField="StartDate" HeaderText="Analysis Start Date">
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                        <ItemStyle HorizontalAlign="Center" />
+                                                    </asp:BoundField>
+                                                    <asp:BoundField DataField="EndDate" HeaderText="Analysis End Date">
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                        <ItemStyle HorizontalAlign="Center" />
+                                                    </asp:BoundField>
+                                                    <asp:BoundField DataField="Result" HeaderText="Result">
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                        <ItemStyle HorizontalAlign="Center" />
+                                                    </asp:BoundField>
+                                                    <asp:BoundField DataField="Remark" HeaderText="Remark(s)">
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                        <ItemStyle HorizontalAlign="Center" />
+                                                    </asp:BoundField>
+                                                </Columns>
+                                                <AlternatingRowStyle CssClass="alt1" />
+                                            </asp:GridView>
+                                            <br />
+                                            <div align="center" runat="server" id="Div7" visible="false" style="border: 1px solid #FF3399;
+                                                height: 15px; background-color: #FFCCFF; width: 95%; font-family: Tahoma; font-size: smaller;
+                                                font-weight: bold; color: #CC0066;">
+                                                <asp:Label ID="lblResult" runat="server" Text="No Result For Any Sample..!"></asp:Label>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </fieldset>
+                        </td>
+                    </tr>
+                    <tr id="Tr_Noc" runat="server">
+                        <td align="left">
+                            <fieldset runat="server" id="Fieldset14" class="login">
+                                <legend>No Objection Certificate(NOC) Detail(s)</legend>
+                                <table width="100%">
+                                    <tr>
+                                        <td align="center">
+                                            <asp:GridView ID="GV_NOC" runat="server" AutoGenerateColumns="False" CssClass="mGrid2"
+                                                PagerStyle-CssClass="pgr" Width="100%">
+                                                <PagerStyle CssClass="pgr" />
+                                                <Columns>
+                                                    <asp:TemplateField HeaderText="Importer">
+                                                        <ItemTemplate>
+                                                            <asp:Label ID="lblAppNum" Text='<%#Eval("Importer") %>' runat="server"></asp:Label>
+                                                        </ItemTemplate>
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                    </asp:TemplateField>
+                                                    <asp:TemplateField HeaderText="Bill Of Entry">
+                                                        <ItemTemplate>
+                                                            <asp:Label ID="lblBill" Text='<%#Eval("BillEntry") %>' runat="server"></asp:Label>
+                                                        </ItemTemplate>
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                    </asp:TemplateField>
+                                                    <asp:TemplateField HeaderText="Bill of Entry Date">
+                                                        <ItemTemplate>
+                                                            <asp:Label ID="lblDate" Text='<%#Eval("Date") %>' runat="server"></asp:Label>
+                                                        </ItemTemplate>
+                                                        <ItemStyle />
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                    </asp:TemplateField>
+                                                    <asp:TemplateField HeaderText="Product Desc.[Item Desc.]">
+                                                        <ItemTemplate>
+                                                            <asp:Label ID="lblProduct" Text='<%#Eval("Prd") %>' runat="server"></asp:Label>
+                                                        </ItemTemplate>
+                                                        <ItemStyle />
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                    </asp:TemplateField>
+                                                    <asp:TemplateField HeaderText="NOC Status">
+                                                        <ItemTemplate>
+                                                            <asp:Label ID="lblNOC" Text='<%#Eval("Status") %>' runat="server"></asp:Label>
+                                                        </ItemTemplate>
+                                                        <ItemStyle />
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                    </asp:TemplateField>
+                                                    <asp:TemplateField HeaderText="Remark(s)">
+                                                        <ItemTemplate>
+                                                            <asp:Label ID="lblRemark" Text='<%#Eval("Remark") %>' runat="server"></asp:Label>
+                                                        </ItemTemplate>
+                                                        <ItemStyle />
+                                                        <HeaderStyle HorizontalAlign="Center" />
+                                                    </asp:TemplateField>
+                                                </Columns>
+                                                <AlternatingRowStyle CssClass="alt1" />
+                                            </asp:GridView>
+                                            <br />
+                                            <div align="center" runat="server" id="Div8" visible="false" style="border: 1px solid #FF3399;
+                                                height: 15px; background-color: #FFCCFF; width: 95%; font-family: Tahoma; font-size: smaller;
+                                                font-weight: bold; color: #CC0066;">
+                                                <asp:Label ID="lblNOC" runat="server" Text="No NOC Issued to Custom House Agent(CHA) Till Now..!"></asp:Label>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </fieldset>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <table align="center" width="20%">
+                                <tr>
+                                    <td>
+                                        <a href="javascript:history.go(-1)" name="GoHome" id="GoHome">
+                                            <asp:Label ID="Img1" runat="server" Text="Go Home" />
+                                        </a>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>--%>
+</asp:Content>

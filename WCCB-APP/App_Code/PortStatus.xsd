@@ -1,0 +1,87 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="PortStatus" targetNamespace="http://tempuri.org/PortStatus.xsd" xmlns:mstns="http://tempuri.org/PortStatus.xsd" xmlns="http://tempuri.org/PortStatus.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="PortStatus" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="PortStatus" msprop:Generator_DataSetName="PortStatus">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="DataTable1" msprop:Generator_UserTableName="DataTable1" msprop:Generator_RowDeletedName="DataTable1RowDeleted" msprop:Generator_RowChangedName="DataTable1RowChanged" msprop:Generator_RowClassName="DataTable1Row" msprop:Generator_RowChangingName="DataTable1RowChanging" msprop:Generator_RowEvArgName="DataTable1RowChangeEvent" msprop:Generator_RowEvHandlerName="DataTable1RowChangeEventHandler" msprop:Generator_TableClassName="DataTable1DataTable" msprop:Generator_TableVarName="tableDataTable1" msprop:Generator_RowDeletingName="DataTable1RowDeleting" msprop:Generator_TablePropName="DataTable1">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Consignment" msprop:Generator_UserColumnName="Consignment" msprop:Generator_ColumnPropNameInRow="Consignment" msprop:Generator_ColumnVarNameInTable="columnConsignment" msprop:Generator_ColumnPropNameInTable="ConsignmentColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Scrutiny" msprop:Generator_UserColumnName="Scrutiny" msprop:Generator_ColumnPropNameInRow="Scrutiny" msprop:Generator_ColumnVarNameInTable="columnScrutiny" msprop:Generator_ColumnPropNameInTable="ScrutinyColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Payment" msprop:Generator_UserColumnName="Payment" msprop:Generator_ColumnPropNameInRow="Payment" msprop:Generator_ColumnVarNameInTable="columnPayment" msprop:Generator_ColumnPropNameInTable="PaymentColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="InspAppointment" msprop:Generator_UserColumnName="InspAppointment" msprop:Generator_ColumnPropNameInRow="InspAppointment" msprop:Generator_ColumnVarNameInTable="columnInspAppointment" msprop:Generator_ColumnPropNameInTable="InspAppointmentColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="VisualInsp" msprop:Generator_UserColumnName="VisualInsp" msprop:Generator_ColumnPropNameInRow="VisualInsp" msprop:Generator_ColumnVarNameInTable="columnVisualInsp" msprop:Generator_ColumnPropNameInTable="VisualInspColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="TestResult" msprop:Generator_UserColumnName="TestResult" msprop:Generator_ColumnPropNameInRow="TestResult" msprop:Generator_ColumnVarNameInTable="columnTestResult" msprop:Generator_ColumnPropNameInTable="TestResultColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="NOCDate" msprop:Generator_UserColumnName="NOCDate" msprop:Generator_ColumnPropNameInRow="NOCDate" msprop:Generator_ColumnVarNameInTable="columnNOCDate" msprop:Generator_ColumnPropNameInTable="NOCDateColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="port_name" msprop:Generator_UserColumnName="port_name" msprop:Generator_ColumnVarNameInTable="columnport_name" msprop:Generator_ColumnPropNameInRow="port_name" msprop:Generator_ColumnPropNameInTable="port_nameColumn" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="NOCReport" msprop:Generator_UserTableName="NOCReport" msprop:Generator_RowDeletedName="NOCReportRowDeleted" msprop:Generator_RowChangedName="NOCReportRowChanged" msprop:Generator_RowClassName="NOCReportRow" msprop:Generator_RowChangingName="NOCReportRowChanging" msprop:Generator_RowEvArgName="NOCReportRowChangeEvent" msprop:Generator_RowEvHandlerName="NOCReportRowChangeEventHandler" msprop:Generator_TableClassName="NOCReportDataTable" msprop:Generator_TableVarName="tableNOCReport" msprop:Generator_RowDeletingName="NOCReportRowDeleting" msprop:Generator_TablePropName="NOCReport">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ConsignmentID" msprop:Generator_UserColumnName="ConsignmentID" msprop:Generator_ColumnPropNameInRow="ConsignmentID" msprop:Generator_ColumnVarNameInTable="columnConsignmentID" msprop:Generator_ColumnPropNameInTable="ConsignmentIDColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Country_Name" msprop:Generator_UserColumnName="Country_Name" msprop:Generator_ColumnPropNameInRow="Country_Name" msprop:Generator_ColumnVarNameInTable="columnCountry_Name" msprop:Generator_ColumnPropNameInTable="Country_NameColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="PRD" msprop:Generator_UserColumnName="PRD" msprop:Generator_ColumnPropNameInRow="PRD" msprop:Generator_ColumnVarNameInTable="columnPRD" msprop:Generator_ColumnPropNameInTable="PRDColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="CompanyName" msprop:Generator_UserColumnName="CompanyName" msprop:Generator_ColumnPropNameInRow="CompanyName" msprop:Generator_ColumnVarNameInTable="columnCompanyName" msprop:Generator_ColumnPropNameInTable="CompanyNameColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="LabName" msprop:Generator_UserColumnName="LabName" msprop:Generator_ColumnPropNameInRow="LabName" msprop:Generator_ColumnVarNameInTable="columnLabName" msprop:Generator_ColumnPropNameInTable="LabNameColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="TestResult" msprop:Generator_UserColumnName="TestResult" msprop:Generator_ColumnPropNameInRow="TestResult" msprop:Generator_ColumnVarNameInTable="columnTestResult" msprop:Generator_ColumnPropNameInTable="TestResultColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="NOCStatus" msprop:Generator_UserColumnName="NOCStatus" msprop:Generator_ColumnPropNameInRow="NOCStatus" msprop:Generator_ColumnVarNameInTable="columnNOCStatus" msprop:Generator_ColumnPropNameInTable="NOCStatusColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="NOCDt" msprop:Generator_UserColumnName="NOCDt" msprop:Generator_ColumnPropNameInRow="NOCDt" msprop:Generator_ColumnVarNameInTable="columnNOCDt" msprop:Generator_ColumnPropNameInTable="NOCDtColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Remark" msprop:Generator_UserColumnName="Remark" msprop:Generator_ColumnPropNameInRow="Remark" msprop:Generator_ColumnVarNameInTable="columnRemark" msprop:Generator_ColumnPropNameInTable="RemarkColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="port_name" msprop:Generator_UserColumnName="port_name" msprop:Generator_ColumnVarNameInTable="columnport_name" msprop:Generator_ColumnPropNameInRow="port_name" msprop:Generator_ColumnPropNameInTable="port_nameColumn" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="ImportingCountry" msprop:Generator_UserTableName="ImportingCountry" msprop:Generator_RowDeletedName="ImportingCountryRowDeleted" msprop:Generator_RowChangedName="ImportingCountryRowChanged" msprop:Generator_RowClassName="ImportingCountryRow" msprop:Generator_RowChangingName="ImportingCountryRowChanging" msprop:Generator_RowEvArgName="ImportingCountryRowChangeEvent" msprop:Generator_RowEvHandlerName="ImportingCountryRowChangeEventHandler" msprop:Generator_TableClassName="ImportingCountryDataTable" msprop:Generator_TableVarName="tableImportingCountry" msprop:Generator_RowDeletingName="ImportingCountryRowDeleting" msprop:Generator_TablePropName="ImportingCountry">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Country_Name" msprop:Generator_UserColumnName="Country_Name" msprop:Generator_ColumnPropNameInRow="Country_Name" msprop:Generator_ColumnVarNameInTable="columnCountry_Name" msprop:Generator_ColumnPropNameInTable="Country_NameColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="TotValue" msprop:Generator_UserColumnName="TotValue" msprop:Generator_ColumnPropNameInRow="TotValue" msprop:Generator_ColumnVarNameInTable="columnTotValue" msprop:Generator_ColumnPropNameInTable="TotValueColumn" type="xs:long" minOccurs="0" />
+              <xs:element name="TotQty" msprop:Generator_UserColumnName="TotQty" msprop:Generator_ColumnVarNameInTable="columnTotQty" msprop:Generator_ColumnPropNameInRow="TotQty" msprop:Generator_ColumnPropNameInTable="TotQtyColumn" type="xs:long" minOccurs="0" />
+              <xs:element name="COUNTRY" msprop:Generator_UserColumnName="COUNTRY" msprop:Generator_ColumnPropNameInRow="COUNTRY" msprop:Generator_ColumnVarNameInTable="columnCOUNTRY" msprop:Generator_ColumnPropNameInTable="COUNTRYColumn" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="ImportingProduct" msprop:Generator_UserTableName="ImportingProduct" msprop:Generator_RowDeletedName="ImportingProductRowDeleted" msprop:Generator_RowChangedName="ImportingProductRowChanged" msprop:Generator_RowClassName="ImportingProductRow" msprop:Generator_RowChangingName="ImportingProductRowChanging" msprop:Generator_RowEvArgName="ImportingProductRowChangeEvent" msprop:Generator_RowEvHandlerName="ImportingProductRowChangeEventHandler" msprop:Generator_TableClassName="ImportingProductDataTable" msprop:Generator_TableVarName="tableImportingProduct" msprop:Generator_RowDeletingName="ImportingProductRowDeleting" msprop:Generator_TablePropName="ImportingProduct">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Description" msprop:Generator_UserColumnName="Description" msprop:Generator_ColumnPropNameInRow="Description" msprop:Generator_ColumnVarNameInTable="columnDescription" msprop:Generator_ColumnPropNameInTable="DescriptionColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="TotQty" msprop:Generator_UserColumnName="TotQty" msprop:Generator_ColumnPropNameInRow="TotQty" msprop:Generator_ColumnVarNameInTable="columnTotQty" msprop:Generator_ColumnPropNameInTable="TotQtyColumn" type="xs:long" minOccurs="0" />
+              <xs:element name="TotValue" msprop:Generator_UserColumnName="TotValue" msprop:Generator_ColumnPropNameInRow="TotValue" msprop:Generator_ColumnVarNameInTable="columnTotValue" msprop:Generator_ColumnPropNameInTable="TotValueColumn" type="xs:long" minOccurs="0" />
+              <xs:element name="ProductDesc" msprop:Generator_UserColumnName="ProductDesc" msprop:Generator_ColumnPropNameInRow="ProductDesc" msprop:Generator_ColumnVarNameInTable="columnProductDesc" msprop:Generator_ColumnPropNameInTable="ProductDescColumn" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Importer" msprop:Generator_UserTableName="Importer" msprop:Generator_RowDeletedName="ImporterRowDeleted" msprop:Generator_RowChangedName="ImporterRowChanged" msprop:Generator_RowClassName="ImporterRow" msprop:Generator_RowChangingName="ImporterRowChanging" msprop:Generator_RowEvArgName="ImporterRowChangeEvent" msprop:Generator_RowEvHandlerName="ImporterRowChangeEventHandler" msprop:Generator_TableClassName="ImporterDataTable" msprop:Generator_TableVarName="tableImporter" msprop:Generator_RowDeletingName="ImporterRowDeleting" msprop:Generator_TablePropName="Importer">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ComapnyName" msprop:Generator_UserColumnName="ComapnyName" msprop:Generator_ColumnPropNameInRow="ComapnyName" msprop:Generator_ColumnVarNameInTable="columnComapnyName" msprop:Generator_ColumnPropNameInTable="ComapnyNameColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="TotQty" msprop:Generator_UserColumnName="TotQty" msprop:Generator_ColumnPropNameInRow="TotQty" msprop:Generator_ColumnVarNameInTable="columnTotQty" msprop:Generator_ColumnPropNameInTable="TotQtyColumn" type="xs:long" minOccurs="0" />
+              <xs:element name="TotValue" msprop:Generator_UserColumnName="TotValue" msprop:Generator_ColumnPropNameInRow="TotValue" msprop:Generator_ColumnVarNameInTable="columnTotValue" msprop:Generator_ColumnPropNameInTable="TotValueColumn" type="xs:long" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="TopImporter" msprop:Generator_UserTableName="TopImporter" msprop:Generator_RowDeletedName="TopImporterRowDeleted" msprop:Generator_RowChangedName="TopImporterRowChanged" msprop:Generator_RowClassName="TopImporterRow" msprop:Generator_RowChangingName="TopImporterRowChanging" msprop:Generator_RowEvArgName="TopImporterRowChangeEvent" msprop:Generator_RowEvHandlerName="TopImporterRowChangeEventHandler" msprop:Generator_TableClassName="TopImporterDataTable" msprop:Generator_TableVarName="tableTopImporter" msprop:Generator_RowDeletingName="TopImporterRowDeleting" msprop:Generator_TablePropName="TopImporter">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ComapnyName" msprop:Generator_UserColumnName="ComapnyName" msprop:Generator_ColumnVarNameInTable="columnComapnyName" msprop:Generator_ColumnPropNameInRow="ComapnyName" msprop:Generator_ColumnPropNameInTable="ComapnyNameColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="TotQty" msprop:Generator_UserColumnName="TotQty" msprop:Generator_ColumnVarNameInTable="columnTotQty" msprop:Generator_ColumnPropNameInRow="TotQty" msprop:Generator_ColumnPropNameInTable="TotQtyColumn" type="xs:long" minOccurs="0" />
+              <xs:element name="TotValue" msprop:Generator_UserColumnName="TotValue" msprop:Generator_ColumnVarNameInTable="columnTotValue" msprop:Generator_ColumnPropNameInRow="TotValue" msprop:Generator_ColumnPropNameInTable="TotValueColumn" type="xs:long" minOccurs="0" />
+              <xs:element name="CompanyNm" msprop:Generator_UserColumnName="CompanyNm" msprop:Generator_ColumnPropNameInRow="CompanyNm" msprop:Generator_ColumnVarNameInTable="columnCompanyNm" msprop:Generator_ColumnPropNameInTable="CompanyNmColumn" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

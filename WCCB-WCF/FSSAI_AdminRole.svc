@@ -1,0 +1,1 @@
+﻿<%@ ServiceHost Language="C#" Debug="true" Service="FSSAI_AdminRole" CodeBehind="~/App_Code/FSSAI_AdminRole.cs" %>
